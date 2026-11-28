@@ -4,9 +4,11 @@
 [ext_resource type="Texture2D" uid="uid://cys6ei5clrkd7" path="res://Assets/Sprites/ReferenceImages/0000000100000002_2026-08-12_17-19-20.png" id="2_coavg"]
 [ext_resource type="Texture2D" uid="uid://2kfncidk8txi" path="res://Assets/Sprites/NotificationBG.svg" id="2_tg7bs"]
 [ext_resource type="FontFile" uid="uid://bnyxuus7rvhti" path="res://Assets/Fonts/FOT-Greco Std DB.ttf" id="3_sqm8t"]
-[ext_resource type="Theme" uid="uid://7e8ei8rdvfw5" path="res://Data/Themes/ButtonOutline.tres" id="4_tg7bs"]
+[ext_resource type="Theme" uid="uid://7e8ei8rdvfw5" path="res://Data/Themes/Button2.tres" id="4_tg7bs"]
 [ext_resource type="FontFile" uid="uid://cjrava8oc88hk" path="res://Assets/Fonts/CafeSTD.ttf" id="5_oha0j"]
-[ext_resource type="Script" uid="uid://cdo42w1tganwp" path="res://src/UI/Components/CustomButton.cs" id="6_uiktq"]
+[ext_resource type="Script" uid="uid://cdo42w1tganwp" path="res://src/UI/Components/Buttons/CustomButton.cs" id="6_uiktq"]
+[ext_resource type="Texture2D" uid="uid://ct5eg70axqam" path="res://Assets/Sprites/Buttons/Button_Outline.svg" id="8_uiktq"]
+[ext_resource type="Script" uid="uid://do0n2t8m2p4uo" path="res://src/UI/Components/RecolorableSprite.cs" id="9_vmhrt"]
 
 [sub_resource type="Animation" id="Animation_n8kpb"]
 resource_name = "AnimOpen"
@@ -206,6 +208,18 @@ script = ExtResource("6_uiktq")
 ClickSound = "ButtonCancel"
 metadata/_custom_type_script = "uid://cdo42w1tganwp"
 
+[node name="Outline" type="TextureRect" parent="NotificationBg/HBoxContainer/Cancel" unique_id=1481912742]
+modulate = Color(0.34901962, 0.75686276, 0.85490197, 1)
+layout_mode = 0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 336.0
+offset_bottom = 92.0
+texture = ExtResource("8_uiktq")
+expand_mode = 1
+script = ExtResource("9_vmhrt")
+_color = "LeftNotificationButtonOutline"
+
 [node name="OK" type="Button" parent="NotificationBg/HBoxContainer" unique_id=586849547]
 custom_minimum_size = Vector2(350, 95)
 layout_mode = 2
@@ -215,3 +229,15 @@ theme_override_fonts/font = ExtResource("5_oha0j")
 text = "OK"
 script = ExtResource("6_uiktq")
 metadata/_custom_type_script = "uid://cdo42w1tganwp"
+
+[node name="Outline" type="TextureRect" parent="NotificationBg/HBoxContainer/OK" unique_id=1678190080]
+modulate = Color(0.34901962, 0.75686276, 0.85490197, 1)
+layout_mode = 0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 344.0
+offset_bottom = 92.0
+texture = ExtResource("8_uiktq")
+expand_mode = 1
+script = ExtResource("9_vmhrt")
+_color = "SecondNotificationButton"

@@ -6,7 +6,7 @@ public partial class SettingsManager : Node
     public static SettingsManager Instance { get; private set; }
     public AppSaveData CurrentSettings { get; private set; } = new AppSaveData();
     public Array<string> TexturePacksList { get; private set; } = new();
-        
+
     public override void _Ready()
     {
         Instance = this;
@@ -46,7 +46,7 @@ public partial class SettingsManager : Node
 
         dir.ListDirEnd();
     }
-    
+
     public bool ApplyTexturePack(string fileName)
     {
         if (string.IsNullOrWhiteSpace(fileName))
@@ -73,31 +73,31 @@ public partial class SettingsManager : Node
 
         return true;
     }
-    
+
     public void SaveSettings()
     {
         SavingSystem.Save(CurrentSettings);
     }
-    
+
     public void LoadAndApplySettings()
     {
         CurrentSettings = SavingSystem.Load();
-        
+
         Engine.MaxFps = CurrentSettings.FPS;
         FPSCounter.Instance.Toggle(CurrentSettings.ShowFramerate);
         IsVsyncEnabled = CurrentSettings.Vsync;
         IsFullscreenEnabled = CurrentSettings.Fullscreen;
-        
+
         string path = $"user://texture_packs/{CurrentSettings.CurrentTexturePack}";
         ProjectSettings.LoadResourcePack(path, replaceFiles: true);
     }
-    
+
     public bool IsVsyncEnabled
     {
         get => DisplayServer.WindowGetVsyncMode() != DisplayServer.VSyncMode.Disabled;
         set => DisplayServer.WindowSetVsyncMode(value ? DisplayServer.VSyncMode.Enabled : DisplayServer.VSyncMode.Disabled);
     }
-    
+
     public bool IsFullscreenEnabled
     {
         get => DisplayServer.WindowGetMode() != DisplayServer.WindowMode.Windowed;

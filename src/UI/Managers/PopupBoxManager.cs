@@ -13,13 +13,13 @@ public partial class PopupBoxManager : Node
     {
         Instance = this;
     }
-    
+
     public PopupBox _popupBoxNode;
 
     public void Create(Vector2 position = default, string popupText = "TEST")
     {
         if (IsInstanceValid(_popupBoxNode)) return;
-        
+
         _popupBoxNode = ObjectHelper.Create<PopupBox>(
             "Popup",
             position,
@@ -33,7 +33,7 @@ public partial class PopupBoxManager : Node
     {
         if (!IsInstanceValid(_popupBoxNode)) return;
 
-        _popupBoxNode.AnimPlayer.Play("Hide");
+        _popupBoxNode.AnimPlayer.Play("PopupBox/Hide");
         _popupBoxNode = null;
     }
 }

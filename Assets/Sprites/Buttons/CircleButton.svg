@@ -1,33 +1,31 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 178.975 180.149">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 178.61 178.975">
   <defs>
     <style>
-      .cls-1{fill:#58b6d7;stroke:#58b6d7;stroke-width:10;stroke-miterlimit:10}
-      .cls-2{fill:#cfced2}
-      .cls-3{fill:url(#radial-gradient-1)}
-      .cls-4{fill:url(#linear-gradient-1)}
+      .cls-1{fill:#cbcbcf}
+      .cls-2{fill:url(#radial-gradient-1)}
+      .cls-3{fill:url(#linear-gradient-1)}
     </style>
     <clipPath id="clip-path-1">
-      <path d="M5.365 90.687 C5.365 44.172 43.072 6.465 89.587 6.465 C136.101 6.465 173.808 44.172 173.808 90.687 C173.808 137.201 136.101 174.908 89.587 174.908 C43.072 174.908 5.365 137.201 5.365 90.687 Z"/>
+      <path d="M5 89.754 C5 43.239 42.707 5.532 89.222 5.532 C135.736 5.532 173.443 43.239 173.443 89.754 C173.443 136.268 135.736 173.975 89.222 173.975 C42.707 173.975 5 136.268 5 89.754 Z"/>
     </clipPath>
-    <radialGradient id="radial-gradient-1" cx="0" cy="0" r="96.41" fx="-9.698" fy="2.359" gradientTransform="matrix(-0.526 -0.851 0.899 -0.555 85.436 63.779)" gradientUnits="userSpaceOnUse">
+    <radialGradient id="radial-gradient-1" cx="0" cy="0" r="96.41" fx="-9.698" fy="2.359" gradientTransform="matrix(-0.526 -0.851 0.899 -0.555 85.071 62.846)" gradientUnits="userSpaceOnUse">
       <stop offset="0.6427" stop-color="#e1e1e1" stop-opacity="0.18"/>
       <stop offset="1" stop-color="#b2afaf" stop-opacity="0.52"/>
     </radialGradient>
-    <linearGradient id="linear-gradient-1" x1="14.273" y1="108.068" x2="113.717" y2="39.588" gradientUnits="userSpaceOnUse">
+    <linearGradient id="linear-gradient-1" x1="13.908" y1="107.135" x2="113.352" y2="38.655" gradientUnits="userSpaceOnUse">
       <stop offset="0" stop-color="#e9e9e9"/>
       <stop offset="0.6436" stop-color="#d8d8d8"/>
     </linearGradient>
   </defs>
-  <title>CircleButton</title>
+  <title>Artboard 2</title>
   <g id="RefImage">
   </g>
-  <g id="Layer_2" data-name="Layer 2">
-    <path id="Outline" d="M5.365 90.687 C5.365 44.172 43.072 6.465 89.587 6.465 C136.101 6.465 173.808 44.172 173.808 90.687 C173.808 137.201 136.101 174.908 89.587 174.908 C43.072 174.908 5.365 137.201 5.365 90.687 Z" class="cls-1"/>
-    <path id="Base" d="M5.365 90.687 C5.365 44.172 43.072 6.465 89.587 6.465 C136.101 6.465 173.808 44.172 173.808 90.687 C173.808 137.201 136.101 174.908 89.587 174.908 C43.072 174.908 5.365 137.201 5.365 90.687 Z" class="cls-2"/>
+  <g id="Button">
+    <circle id="Base" cx="89.222" cy="89.754" r="84.222" class="cls-1"/>
     <g id="Gradient" data-vc-layer="sublayer" clip-path="url(#clip-path-1)">
-      <path id="Gradient-2" data-name="Gradient" d="M5.365 90.687 C5.365 44.172 43.072 6.465 89.587 6.465 C136.101 6.465 173.808 44.172 173.808 90.687 C173.808 137.201 136.101 174.908 89.587 174.908 C43.072 174.908 5.365 137.201 5.365 90.687 Z" class="cls-3"/>
+      <circle id="Gradient-2" data-name="Gradient" cx="89.222" cy="89.754" r="84.222" class="cls-2"/>
     </g>
-    <path id="Bevel" d="M36.631 122.9 L73.234 109.941 C73.234 109.941 130.829 84.023 124.111 50.904 C117.392 17.785 75.154 17.306 75.154 17.306 C75.154 17.306 0.815 48.504 20.014 97.941" class="cls-4"/>
+    <path id="Bevel" d="M36.266 121.968 L72.869 109.008 C72.869 109.008 130.464 83.09 123.746 49.971 C117.027 16.852 74.789 16.373 74.789 16.373 C74.789 16.373 0.45 47.571 19.649 97.009" class="cls-3"/>
   </g>
 </svg>

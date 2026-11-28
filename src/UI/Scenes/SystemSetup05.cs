@@ -3,6 +3,7 @@ using System.Threading.Tasks;
 using Core.Managers;
 using UI.Components;
 using Utils;
+using WSMR.Core.Managers;
 
 public partial class SystemSetup05 : SystemMenuController
 {
@@ -17,20 +18,21 @@ public partial class SystemSetup05 : SystemMenuController
 		RandomNameButton.Pressed += _onRandomNameButtonPressed;
 		ProfileNameField.TextChanged += _onProfileNameFieldUpdated;
 		NextButton.FocusEntered += _onNextButtonDisabledPressed;
+		Globals.Instance.LoadResources();
 	}
 
 	private void _onNextButtonDisabledPressed()
 	{
 		if (!NextButton.Disabled) return;
 		SoundManager.Instance.PlaySound("Wrong");
-		
+
 		var notification = ObjectHelper.Create<Notification>("Notification", Vector2.Zero, GetTree().CurrentScene.GetPath());
 		notification.Message = "Name must have more than 3 characters";
 		notification._ConfirmButtonText = "OK";
 		notification.OneButton = true;
 		notification.UpdateUI();
 	}
-	
+
 	private void _onProfileNameFieldUpdated(string text)
 	{
 		if (text.Length < 3)
@@ -42,7 +44,7 @@ public partial class SystemSetup05 : SystemMenuController
 			NextButton.Disabled = false;
 		}
 	}
-	
+
 	private void _onRandomNameButtonPressed()
 	{
 		var index = GD.RandRange(0, ProfileNames.Names.Count - 1);

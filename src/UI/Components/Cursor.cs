@@ -8,10 +8,10 @@ public partial class Cursor : Control
 	[Export] private Label PlayerNumber { get; set; }
 	[Export] private Label PlayerNumberGrabbed { get; set; }
 
-	
+
 	[Export] private TextureRect CursorSprite { get; set; }
 	[Export] private TextureRect CursorShadowSprite { get; set; }
-	
+
 	[Export] private TextureRect CursorGrabbedSprite { get; set; }
 	[Export] private TextureRect CursorGrabbedShadowSprite { get; set; }
 	[Export] private AnimationTree DanceAnimation { get; set; }
@@ -34,7 +34,7 @@ public partial class Cursor : Control
 		Position = GetViewport().GetMousePosition();
 		ReplaceColor(Color);
 	}
-	
+
 	private Vector2 _mouseDelta;
 
 	public override void _Input(InputEvent @event)
@@ -47,15 +47,15 @@ public partial class Cursor : Control
 		{
 			_mouseDelta = Vector2.Zero;
 		}
-		
+
 		if (@event.IsActionPressed("cursor_dance") && !@event.IsEcho())
 		{
 			ToggleDance();
 		}
 	}
-	
+
 	private Tween _danceTween;
-	
+
 	private void ToggleDance()
 	{
 		SoundManager.Instance.PlaySound("Click");
@@ -70,9 +70,9 @@ public partial class Cursor : Control
 				Dancing ? 1f : -1f,
 				0.25f
 			).SetTrans(Tween.TransitionType.Quad)
-			.SetEase(Tween.EaseType.InOut);	
+			.SetEase(Tween.EaseType.InOut);
 	}
-	
+
 	public override void _Process(double delta)
 	{
 		Position = Position.Lerp(GetViewport().GetMousePosition(), CursorWeight * (float)delta);
@@ -92,14 +92,14 @@ public partial class Cursor : Control
 			CursorSprite.Show();
 			CursorShadowSprite.Show();
 		}
-		
+
 		_targetRotation = _holding
 			? Mathf.Clamp(_mouseDelta.X * 0.04f + _mouseDelta.Y * 0.04f, -1f, 10f)
 			: 0f;
 		Rotation = Mathf.LerpAngle(Rotation, _targetRotation, 12f * (float)delta);
 	}
 
-	
+
 	public void ReplaceColor(string color)
 	{
 		var colorData = Colors[color];

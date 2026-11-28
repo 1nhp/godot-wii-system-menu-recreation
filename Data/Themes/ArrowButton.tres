@@ -1,31 +1,29 @@
-[gd_resource type="Theme" format=3 uid="uid://7e8ei8rdvfw5"]
+[gd_resource type="Theme" format=3 uid="uid://cphfe0ufwjl1h"]
 
-[ext_resource type="Texture2D" uid="uid://c1kf7615yg05o" path="res://Assets/Sprites/Buttons/Button.svg" id="1_4d0nv"]
-[ext_resource type="FontFile" uid="uid://cjrava8oc88hk" path="res://Assets/Fonts/CafeSTD.ttf" id="1_7xlrp"]
-[ext_resource type="Texture2D" uid="uid://koo8hov80hj" path="res://Assets/Sprites/Buttons/ButtonOutline.svg" id="2_hht4l"]
+[ext_resource type="FontFile" uid="uid://cjrava8oc88hk" path="res://Assets/Fonts/CafeSTD.ttf" id="1_6n8qx"]
+[ext_resource type="Texture2D" uid="uid://c1kf7615yg05o" path="res://Assets/Sprites/Buttons/Button.svg" id="2_pwsjh"]
+[ext_resource type="Texture2D" uid="uid://lhjnqf1dhb88" path="res://Assets/Sprites/Buttons/Arrow.svg" id="3_pwsjh"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1mj67"]
-texture = ExtResource("1_4d0nv")
-region_rect = Rect2(0, 0, 270, 69)
+texture = ExtResource("3_pwsjh")
 modulate_color = Color(0.5409905, 0.5409905, 0.5409905, 1)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_mlnp3"]
-texture = ExtResource("1_4d0nv")
-region_rect = Rect2(0, 0, 270, 69)
+texture = ExtResource("2_pwsjh")
 modulate_color = Color(0.16565639, 0.16565642, 0.16565639, 1)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vigk4"]
-texture = ExtResource("2_hht4l")
+texture = ExtResource("3_pwsjh")
 
 [resource]
-Button/colors/font_color = Color(0.4509804, 0.45490196, 0.45490196, 1)
+Button/colors/font_color = Color(0.21568628, 0.21568628, 0.21568628, 1)
 Button/colors/font_disabled_color = Color(0.875, 0.875, 0.875, 0.5)
-Button/colors/font_focus_color = Color(0.4509804, 0.45490196, 0.45490196, 1)
-Button/colors/font_hover_color = Color(0.4509804, 0.45490196, 0.45490196, 1)
-Button/colors/font_hover_pressed_color = Color(0.4509804, 0.45490196, 0.45490196, 1)
-Button/colors/font_pressed_color = Color(0.4509804, 0.45490196, 0.45490196, 1)
+Button/colors/font_focus_color = Color(0.21568628, 0.21568628, 0.21568628, 1)
+Button/colors/font_hover_color = Color(0.21568628, 0.21568628, 0.21568628, 1)
+Button/colors/font_hover_pressed_color = Color(0.21568628, 0.21568628, 0.21568628, 1)
+Button/colors/font_pressed_color = Color(0.21568628, 0.21568628, 0.21568628, 1)
 Button/font_sizes/font_size = 40
-Button/fonts/font = ExtResource("1_7xlrp")
+Button/fonts/font = ExtResource("1_6n8qx")
 Button/styles/disabled = SubResource("StyleBoxTexture_1mj67")
 Button/styles/disabled_mirrored = SubResource("StyleBoxTexture_mlnp3")
 Button/styles/focus = SubResource("StyleBoxTexture_vigk4")

@@ -1,10 +1,10 @@
 [gd_resource type="AnimationNodeBlendSpace1D" format=3 uid="uid://cyy0vg1nm517l"]
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_lofu2"]
-animation = &"Dance"
+animation = &"CursorDance/Dance"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_dyora"]
-animation = &"RESET"
+animation = &"CursorDance/RESET"
 
 [resource]
 blend_point_0/node = SubResource("AnimationNodeAnimation_lofu2")

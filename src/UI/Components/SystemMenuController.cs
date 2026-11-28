@@ -13,7 +13,7 @@ public partial class SystemMenuController : Control
         ScreenFade,
         Fade,
     }
-    
+
     [Export] public Transitions SceneAnimation;
     [Export] public float TransitionSpeed { get; set; }
     [Export] public float TransitionDelay { get; set; } = 0.2f;

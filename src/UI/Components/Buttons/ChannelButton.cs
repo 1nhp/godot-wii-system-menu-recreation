@@ -15,7 +15,7 @@ public partial class ChannelButton : PopupButtonHandler
 	private ChannelHover _channelHover;
 
 	[Export] private string ClickSound;
-	
+
 	public override void _Ready()
 	{
 		MouseEntered += OnMouseEntered;
@@ -41,10 +41,10 @@ public partial class ChannelButton : PopupButtonHandler
 	private void OnMouseEntered()
 	{
 		SoundManager.Instance.PlaySound("ButtonHover");
-		
+
 		if (GodotObject.IsInstanceValid(_channelHover))
 		{
-			_channelHover.AnimPlayer.Play("Show");
+			_channelHover.AnimPlayer.Play("ChannelHover/Show");
 			return;
 		}
 
@@ -60,7 +60,7 @@ public partial class ChannelButton : PopupButtonHandler
 		if (!GodotObject.IsInstanceValid(_channelHover))
 			return;
 
-		_channelHover.AnimPlayer.Play("Hide");
+		_channelHover.AnimPlayer.Play("ChannelHover/Hide");
 		base.OnMouseExited();
 	}
 

@@ -1,0 +1,117 @@
+[gd_scene format=3 uid="uid://bdfxjh6lvjsw4"]
+
+[ext_resource type="Theme" uid="uid://cphfe0ufwjl1h" path="res://Data/Themes/ArrowButton.tres" id="1_hj8dc"]
+[ext_resource type="Script" uid="uid://dblk6u1iagt5y" path="res://src/UI/Components/ArrowButton.cs" id="1_p2q6r"]
+
+[sub_resource type="Animation" id="Animation_ofkiy"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:offset_transform_position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:offset_transform_scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_hj8dc"]
+resource_name = "anim"
+length = 1.25
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:offset_transform_position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.495, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-10, 0), Vector2(5, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_gmr2f"]
+resource_name = "hovered"
+length = 0.31126451
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:offset_transform_scale")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.09710389, 0.21017005, 0.26869842),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1, 0.5), Vector2(1, 1.1), Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_hk30g"]
+resource_name = "mouse_left"
+length = 0.23411348
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:offset_transform_scale")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0026007462, 0.21283044),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0.53, 1), Vector2(1.04, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ofkiy"]
+_data = {
+&"RESET": SubResource("Animation_ofkiy"),
+&"anim": SubResource("Animation_hj8dc"),
+&"hovered": SubResource("Animation_gmr2f"),
+&"mouse_left": SubResource("Animation_hk30g")
+}
+
+[node name="ArrowButton" type="Control" unique_id=902143865]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ArrowButton" type="Button" parent="." unique_id=861561711 node_paths=PackedStringArray("_animPlayer", "_animPlayer2")]
+layout_mode = 0
+offset_right = 76.0
+offset_bottom = 76.0
+pivot_offset = Vector2(38, 38)
+offset_transform_enabled = true
+theme = ExtResource("1_hj8dc")
+script = ExtResource("1_p2q6r")
+_animPlayer = NodePath("../AnimationPlayer")
+_animPlayer2 = NodePath("../AnimationPlayer2")
+metadata/_custom_type_script = "uid://dblk6u1iagt5y"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=688655302]
+root_node = NodePath("../ArrowButton")
+libraries/ = SubResource("AnimationLibrary_ofkiy")
+autoplay = &"anim"
+
+[node name="AnimationPlayer2" type="AnimationPlayer" parent="." unique_id=771916629]
+root_node = NodePath("../ArrowButton")
+libraries/ = SubResource("AnimationLibrary_ofkiy")

@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://cna7ce3q53w3d" path="res://Assets/Sprites/SystemMenu/ChannelOutlineMask.svg" id="3_4rmi6"]
 [ext_resource type="Texture2D" uid="uid://c51ris8i31wvo" path="res://Assets/Sprites/Icons/WiiLogo.svg" id="4_0i6d6"]
 [ext_resource type="Texture2D" uid="uid://wuehhleypg0t" path="res://Assets/Sprites/Scanline.svg" id="5_4rmi6"]
+[ext_resource type="AnimationLibrary" uid="uid://dllghpymeoltt" path="res://Data/Animations/EmptyChannel.res" id="5_ku38g"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_4rmi6"]
 noise_type = 5
@@ -16,68 +17,6 @@ fractal_ping_pong_strength = 39.175
 
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_0i6d6"]
 noise = SubResource("FastNoiseLite_4rmi6")
-
-[sub_resource type="Animation" id="Animation_4rmi6"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Mask/Noise:texture:noise:offset")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector3(0, 0, 0)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Mask/Sprite2D:position")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(128.5, 52.122536)]
-}
-
-[sub_resource type="Animation" id="Animation_0i6d6"]
-resource_name = "new_animation"
-length = 1.0333333
-loop_mode = 1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Mask/Noise:texture:noise:offset")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.03333333, 0.06666666, 0.09839866, 0.13333334, 0.16666667, 0.2, 0.2254224, 0.25404745, 0.28738078, 0.32071412, 0.3524461, 0.38738078, 0.42071414, 0.45404744, 0.47946984, 0.5027277, 0.53606105, 0.56939435, 0.6011264, 0.636061, 0.6693944, 0.7027277, 0.72815007, 0.7549861, 0.78831947, 0.82165277, 0.8533848, 0.88831943, 0.9216528, 0.9549861, 0.9804085, 1.0090336, 1.0423669, 1.0757003, 1.1074322, 1.1423669, 1.1757002, 1.2090335, 1.234456, 1.2577138, 1.2910471, 1.3243804, 1.3561125, 1.3910471, 1.4243805, 1.4577138, 1.4831362),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
-"update": 1,
-"values": [Vector3(0, 0, 0), Vector3(50, 0, 0), Vector3(132.53, 283.01, 180.72), Vector3(403.2, 198.67, 409.64), Vector3(-428.13, -704.94, -446.78), Vector3(-409.64, 554.22, 674.7), Vector3(-30.54, -331.45, -25.09), Vector3(342.95, 42.04, 227.92), Vector3(0, 0, 0), Vector3(50, 0, 0), Vector3(132.53, 283.01, 180.72), Vector3(403.2, 198.67, 409.64), Vector3(-428.13, -704.94, -446.78), Vector3(-409.64, 554.22, 674.7), Vector3(-30.54, -331.45, -25.09), Vector3(342.95, 42.04, 227.92), Vector3(0, 0, 0), Vector3(50, 0, 0), Vector3(132.53, 283.01, 180.72), Vector3(403.2, 198.67, 409.64), Vector3(-428.13, -704.94, -446.78), Vector3(-409.64, 554.22, 674.7), Vector3(-30.54, -331.45, -25.09), Vector3(342.95, 42.04, 227.92), Vector3(0, 0, 0), Vector3(50, 0, 0), Vector3(132.53, 283.01, 180.72), Vector3(403.2, 198.67, 409.64), Vector3(-428.13, -704.94, -446.78), Vector3(-409.64, 554.22, 674.7), Vector3(-30.54, -331.45, -25.09), Vector3(342.95, 42.04, 227.92), Vector3(0, 0, 0), Vector3(50, 0, 0), Vector3(132.53, 283.01, 180.72), Vector3(403.2, 198.67, 409.64), Vector3(-428.13, -704.94, -446.78), Vector3(-409.64, 554.22, 674.7), Vector3(-30.54, -331.45, -25.09), Vector3(342.95, 42.04, 227.92), Vector3(0, 0, 0), Vector3(50, 0, 0), Vector3(132.53, 283.01, 180.72), Vector3(403.2, 198.67, 409.64), Vector3(-428.13, -704.94, -446.78), Vector3(-409.64, 554.22, 674.7), Vector3(-30.54, -331.45, -25.09), Vector3(342.95, 42.04, 227.92)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Mask/Sprite2D:position")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 1.0333333),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector2(128.5, 52.122536), Vector2(128.5, 9)]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_4rmi6"]
-_data = {
-&"RESET": SubResource("Animation_4rmi6"),
-&"new_animation": SubResource("Animation_0i6d6")
-}
 
 [node name="EmptyChannel" type="Button" unique_id=953266128]
 custom_minimum_size = Vector2(260, 140)
@@ -152,6 +91,6 @@ texture = SubResource("NoiseTexture2D_0i6d6")
 expand_mode = 1
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=148861709]
-libraries/ = SubResource("AnimationLibrary_4rmi6")
-autoplay = &"new_animation"
+libraries/EmptyChannel = ExtResource("5_ku38g")
+autoplay = &"EmptyChannel/new_animation"
 speed_scale = 0.3

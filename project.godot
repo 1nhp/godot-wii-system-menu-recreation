@@ -16,7 +16,7 @@ config/version="v0.2 Alpha"
 run/main_scene="uid://c4aa5x02yl18i"
 config/features=PackedStringArray("4.7", "C#", "GL Compatibility")
 run/low_processor_mode=true
-config/icon="res://icon.svg"
+config/icon="uid://hnn6lv8faqds"
 
 [audio]
 

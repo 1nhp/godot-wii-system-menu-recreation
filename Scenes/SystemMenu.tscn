@@ -4,255 +4,24 @@
 [ext_resource type="Theme" uid="uid://bx0rqjc1p5t5b" path="res://Data/Themes/TextGray2.tres" id="1_mtrkr"]
 [ext_resource type="Texture2D" uid="uid://df8tfk2hfick" path="res://Assets/Sprites/SystemMenu/SystemMenuBG.svg" id="2_vo4q0"]
 [ext_resource type="Texture2D" uid="uid://dur0lccph8cfk" path="res://Assets/Sprites/SystemMenu/BottomLayout_Mask.png" id="3_qroc0"]
-[ext_resource type="Texture2D" uid="uid://bq18pq0x6yo2o" path="res://Assets/Sprites/ReferenceImages/Screenshot_20260812_135447.png" id="4_0m0wp"]
+[ext_resource type="Script" uid="uid://do0n2t8m2p4uo" path="res://src/UI/Components/RecolorableSprite.cs" id="5_1tplj"]
 [ext_resource type="Theme" uid="uid://tyv6axn4j1tc" path="res://Data/Themes/CircleButton.tres" id="6_wc5hv"]
 [ext_resource type="FontFile" uid="uid://cjrava8oc88hk" path="res://Assets/Fonts/CafeSTD.ttf" id="7_wc5hv"]
 [ext_resource type="PackedScene" uid="uid://cuhnsf4bba2m2" path="res://Scenes/UI/EmptyChannel.tscn" id="7_xmc1j"]
-[ext_resource type="Script" uid="uid://cdo42w1tganwp" path="res://src/UI/Components/CustomButton.cs" id="8_s8ik8"]
 [ext_resource type="Texture2D" uid="uid://c51ris8i31wvo" path="res://Assets/Sprites/Icons/WiiLogo.svg" id="8_wc5hv"]
 [ext_resource type="Texture2D" uid="uid://cme6g4xg1ceub" path="res://Assets/Sprites/Buttons/CircleButton.svg" id="10_s8ik8"]
 [ext_resource type="Texture2D" uid="uid://b2p18wnmp1u4f" path="res://Assets/Sprites/SystemMenu/BottomBGHolder.svg" id="11_ekyxc"]
 [ext_resource type="Texture2D" uid="uid://8us244nclpgn" path="res://Assets/Sprites/Icons/WiiMail.svg" id="12_6qwiw"]
+[ext_resource type="Script" uid="uid://cdo42w1tganwp" path="res://src/UI/Components/Buttons/CustomButton.cs" id="13_1tplj"]
 [ext_resource type="Texture2D" uid="uid://d00mcpwta2ari" path="res://Assets/Sprites/SystemMenu/BottomLayout_Outline.svg" id="13_qroc0"]
+[ext_resource type="Texture2D" uid="uid://1nhnlog6v78s" path="res://Assets/Sprites/Buttons/CircleButton_Outline.svg" id="13_x4cv8"]
+[ext_resource type="AnimationLibrary" uid="uid://eichjkqv376v" path="res://Data/Animations/SystemMenu.res" id="14_tgqo7"]
 [ext_resource type="Shader" uid="uid://bxbob0nv51eaq" path="res://src/Shaders/BottomLayout_Mask.gdshader" id="15_qroc0"]
 [ext_resource type="Texture2D" uid="uid://dsrb330b1k8md" path="res://Assets/Sprites/SystemMenu/SystemMenuBG2.svg" id="16_qroc0"]
 [ext_resource type="Script" uid="uid://c7se48qvur123" path="res://src/UI/Widgets/Clock.cs" id="17_nmh87"]
 [ext_resource type="FontFile" uid="uid://dmvpretuujspn" path="res://Assets/Fonts/Digital-7.ttf" id="17_rvotc"]
+[ext_resource type="Script" uid="uid://dpo2ylay7wsbk" path="res://src/discord_rpc_listener.gd" id="20_tgqo7"]
 [ext_resource type="Script" uid="uid://dt3ho2phlym7d" path="res://src/Core/Handlers/ChannelHandler.cs" id="21_x4cv8"]
-
-[sub_resource type="Animation" id="Animation_qroc0"]
-resource_name = "BoardOpen"
-length = 0.539861
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("BottomLayout:transform")
-tracks/0/interp = 2
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0.11223938, 0.5314899),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, -1000)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Channels:offset")
-tracks/1/interp = 2
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0.11223938, 0.5314899),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector2(0, 0), Vector2(0, -1000)]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("Board/RightButtons:rotation")
-tracks/2/interp = 2
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0.06666666, 0.43333337),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [0.0, 3.141592653589793]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("Board/LeftButtons:rotation")
-tracks/3/interp = 2
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(0.06666666, 0.4333333),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [0.0, 3.141592653589793]
-}
-tracks/4/type = "value"
-tracks/4/imported = false
-tracks/4/enabled = true
-tracks/4/path = NodePath("Channels:process_mode")
-tracks/4/interp = 1
-tracks/4/loop_wrap = true
-tracks/4/keys = {
-"times": PackedFloat32Array(0.06800117, 0.07147061),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [0, 4]
-}
-tracks/5/type = "value"
-tracks/5/imported = false
-tracks/5/enabled = true
-tracks/5/path = NodePath("Board/RightButtons/HolderRight/WiiBoardButton:ShowPopup")
-tracks/5/interp = 1
-tracks/5/loop_wrap = true
-tracks/5/keys = {
-"times": PackedFloat32Array(0, 0.009339953, 0.5236891),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 1,
-"values": [true, false, true]
-}
-tracks/6/type = "value"
-tracks/6/imported = false
-tracks/6/enabled = true
-tracks/6/path = NodePath("Board/RightButtons/HolderRight2/WiiMenuButton:ShowPopup")
-tracks/6/interp = 1
-tracks/6/loop_wrap = true
-tracks/6/keys = {
-"times": PackedFloat32Array(0.49404934, 0.5235284),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [false, true]
-}
-
-[sub_resource type="Animation" id="Animation_rvotc"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("BottomLayout:transform")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Transform2D(1, 0, 0, 1, 0, 0)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Channels:offset")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(0, 0)]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("Board/RightButtons:rotation")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [0.0]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("Board/LeftButtons:rotation")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [0.0]
-}
-tracks/4/type = "value"
-tracks/4/imported = false
-tracks/4/enabled = true
-tracks/4/path = NodePath("Channels/BG1_Top/Clock:offset_transform_position")
-tracks/4/interp = 1
-tracks/4/loop_wrap = true
-tracks/4/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(0, 0)]
-}
-tracks/5/type = "value"
-tracks/5/imported = false
-tracks/5/enabled = true
-tracks/5/path = NodePath("Channels/BG1_Top/Clock:modulate")
-tracks/5/interp = 1
-tracks/5/loop_wrap = true
-tracks/5/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Color(1, 1, 1, 1)]
-}
-tracks/6/type = "value"
-tracks/6/imported = false
-tracks/6/enabled = true
-tracks/6/path = NodePath("Channels:process_mode")
-tracks/6/interp = 1
-tracks/6/loop_wrap = true
-tracks/6/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [0]
-}
-tracks/7/type = "value"
-tracks/7/imported = false
-tracks/7/enabled = true
-tracks/7/path = NodePath("Board/RightButtons/HolderRight/WiiBoardButton:ShowPopup")
-tracks/7/interp = 1
-tracks/7/loop_wrap = true
-tracks/7/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [true]
-}
-tracks/8/type = "value"
-tracks/8/imported = false
-tracks/8/enabled = true
-tracks/8/path = NodePath("Board/RightButtons/HolderRight2/WiiMenuButton:ShowPopup")
-tracks/8/interp = 1
-tracks/8/loop_wrap = true
-tracks/8/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [true]
-}
-
-[sub_resource type="Animation" id="Animation_xmc1j"]
-resource_name = "Scrolling"
-length = 0.23189263
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Channels/BG1_Top/Clock:offset_transform_position")
-tracks/0/interp = 2
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.09727657, 0.10738474, 0.21222314),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
-"update": 0,
-"values": [Vector2(0, 0), Vector2(-100, 0), Vector2(100, 0), Vector2(0, 0)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Channels/BG1_Top/Clock:modulate")
-tracks/1/interp = 2
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.04200022, 0.1491037, 0.23144862),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
-"update": 0,
-"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_rvotc"]
-_data = {
-&"BoardOpen": SubResource("Animation_qroc0"),
-&"RESET": SubResource("Animation_rvotc"),
-&"Scrolling": SubResource("Animation_xmc1j")
-}
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_tgqo7"]
 shader = ExtResource("15_qroc0")
@@ -333,6 +102,8 @@ texture = ExtResource("13_qroc0")
 expand_mode = 1
 flip_h = true
 flip_v = true
+script = ExtResource("5_1tplj")
+_color = "BottomLayoutOutline"
 
 [node name="LayoutOutlineRight" type="TextureRect" parent="BottomLayout/Bar" unique_id=1107071026]
 modulate = Color(0.34509805, 0.7137255, 0.84313726, 1)
@@ -345,6 +116,8 @@ mouse_filter = 2
 texture = ExtResource("13_qroc0")
 expand_mode = 1
 flip_v = true
+script = ExtResource("5_1tplj")
+_color = "BottomLayoutOutline"
 
 [node name="Board" type="CanvasLayer" parent="." unique_id=457056322]
 layer = 0
@@ -439,10 +212,7 @@ theme_override_fonts/font = ExtResource("7_wc5hv")
 theme_override_font_sizes/font_size = 40
 icon = ExtResource("12_6qwiw")
 icon_alignment = 1
-script = ExtResource("8_s8ik8")
-_popupOffset = Vector2(30, 70)
-PopupText = "Wii Board"
-ShowPopup = true
+script = ExtResource("13_1tplj")
 metadata/_custom_type_script = "uid://cdo42w1tganwp"
 
 [node name="WiiMailButtonShadow" type="TextureRect" parent="Board/RightButtons/HolderRight/WiiBoardButton" unique_id=1645587489]
@@ -455,6 +225,16 @@ offset_right = 125.0
 offset_bottom = 125.71509
 texture = ExtResource("10_s8ik8")
 expand_mode = 1
+
+[node name="Outline" type="TextureRect" parent="Board/RightButtons/HolderRight/WiiBoardButton" unique_id=1940217860]
+modulate = Color(0.34901962, 0.75686276, 0.85490197, 1)
+layout_mode = 0
+offset_right = 120.0
+offset_bottom = 120.0
+texture = ExtResource("13_x4cv8")
+expand_mode = 1
+script = ExtResource("5_1tplj")
+_color = "RightMailButtonOutline"
 
 [node name="Shadow" type="TextureRect" parent="Board/RightButtons/HolderRight" unique_id=277831572]
 modulate = Color(0, 0, 0, 0.12156863)
@@ -516,11 +296,7 @@ theme_override_fonts/font = ExtResource("7_wc5hv")
 theme_override_font_sizes/font_size = 40
 icon = ExtResource("8_wc5hv")
 icon_alignment = 1
-script = ExtResource("8_s8ik8")
-ClickSound = "ButtonCancel"
-_popupOffset = Vector2(30, 70)
-PopupText = "Wii Menu"
-ShowPopup = true
+script = ExtResource("13_1tplj")
 metadata/_custom_type_script = "uid://cdo42w1tganwp"
 
 [node name="WiiButtonShadow" type="TextureRect" parent="Board/RightButtons/HolderRight2/WiiMenuButton" unique_id=537712908]
@@ -533,6 +309,16 @@ offset_right = 123.0
 offset_bottom = 125.71509
 texture = ExtResource("10_s8ik8")
 expand_mode = 1
+
+[node name="Outline" type="TextureRect" parent="Board/RightButtons/HolderRight2/WiiMenuButton" unique_id=1275689440]
+modulate = Color(0.34901962, 0.75686276, 0.85490197, 1)
+layout_mode = 0
+offset_right = 120.0
+offset_bottom = 120.0
+texture = ExtResource("13_x4cv8")
+expand_mode = 1
+script = ExtResource("5_1tplj")
+_color = "BackRightWiiButtonOutline"
 
 [node name="LeftButtons" type="Control" parent="Board" unique_id=556781430]
 layout_mode = 3
@@ -591,10 +377,7 @@ theme_override_fonts/font = ExtResource("7_wc5hv")
 theme_override_font_sizes/font_size = 40
 icon = ExtResource("8_wc5hv")
 icon_alignment = 1
-script = ExtResource("8_s8ik8")
-_popupOffset = Vector2(40, 70)
-PopupText = "Wii Settings"
-ShowPopup = true
+script = ExtResource("13_1tplj")
 metadata/_custom_type_script = "uid://cdo42w1tganwp"
 
 [node name="WiiButtonShadow" type="TextureRect" parent="Board/LeftButtons/HolderLeft/WiiButton" unique_id=1485494512]
@@ -607,6 +390,16 @@ offset_right = 123.0
 offset_bottom = 125.71509
 texture = ExtResource("10_s8ik8")
 expand_mode = 1
+
+[node name="Outline" type="TextureRect" parent="Board/LeftButtons/HolderLeft/WiiButton" unique_id=694807932]
+modulate = Color(0.34901962, 0.75686276, 0.85490197, 1)
+layout_mode = 0
+offset_right = 120.0
+offset_bottom = 120.0
+texture = ExtResource("13_x4cv8")
+expand_mode = 1
+script = ExtResource("5_1tplj")
+_color = "LeftWiiButtonOutline"
 
 [node name="HolderLeft2" type="TextureRect" parent="Board/LeftButtons" unique_id=1737926049]
 self_modulate = Color(1, 1, 1, 0.32941177)
@@ -656,7 +449,7 @@ theme_override_fonts/font = ExtResource("7_wc5hv")
 theme_override_font_sizes/font_size = 40
 icon = ExtResource("8_wc5hv")
 icon_alignment = 1
-script = ExtResource("8_s8ik8")
+script = ExtResource("13_1tplj")
 metadata/_custom_type_script = "uid://cdo42w1tganwp"
 
 [node name="WiiButtonShadow" type="TextureRect" parent="Board/LeftButtons/HolderLeft2/WiiButton" unique_id=932303130]
@@ -670,6 +463,16 @@ offset_bottom = 125.71509
 texture = ExtResource("10_s8ik8")
 expand_mode = 1
 
+[node name="Outline" type="TextureRect" parent="Board/LeftButtons/HolderLeft2/WiiButton" unique_id=583968885]
+modulate = Color(0.34901962, 0.75686276, 0.85490197, 1)
+layout_mode = 0
+offset_right = 120.0
+offset_bottom = 120.0
+texture = ExtResource("13_x4cv8")
+expand_mode = 1
+script = ExtResource("5_1tplj")
+_color = "BackLeftWiiButtonOutline"
+
 [node name="Clock" type="Control" parent="Board" unique_id=226692674 node_paths=PackedStringArray("DateLabel", "TimeLabel")]
 layout_mode = 3
 anchors_preset = 0
@@ -680,7 +483,7 @@ DateLabel = NodePath("../Date")
 TimeLabel = NodePath("../../Channels/BG1_Top/Clock/Time")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1287828994]
-libraries/ = SubResource("AnimationLibrary_rvotc")
+libraries/SystemMenu = ExtResource("14_tgqo7")
 
 [node name="ChannelHandler" type="Node" parent="." unique_id=1945071579 node_paths=PackedStringArray("ChannelGrid")]
 script = ExtResource("21_x4cv8")
@@ -779,13 +582,6 @@ text = "[pulse freq=2 color=#ffffff00]:[/pulse]"
 autowrap_mode = 0
 horizontal_alignment = 2
 metadata/_smooth_scroll_default_mouse_filter_set = true
-
-[node name="Screenshot20260812135447" type="Sprite2D" parent="Channels" unique_id=1542231769]
-visible = false
-modulate = Color(1, 1, 1, 0.4117647)
-position = Vector2(640, 360.00003)
-scale = Vector2(0.69830877, 0.7192807)
-texture = ExtResource("4_0m0wp")
 
 [node name="ChannelsContainer" type="Control" parent="Channels" unique_id=928977385]
 layout_mode = 3
@@ -964,3 +760,6 @@ grow_vertical = 2
 theme_override_constants/h_separation = 11
 theme_override_constants/v_separation = 15
 vertical = true
+
+[node name="DiscordRPCListener" type="Node" parent="." unique_id=1113007689]
+script = ExtResource("20_tgqo7")

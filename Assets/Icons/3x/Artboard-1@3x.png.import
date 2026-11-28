@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://koo8hov80hj"
-path="res://.godot/imported/ButtonOutline.svg-c9018c140ba61cd5a93ebdb4c6afa47e.ctex"
+uid="uid://hnn6lv8faqds"
+path="res://.godot/imported/Artboard-1@3x.png-34737081c55b2d4c4a6101f187734bfc.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sprites/Buttons/ButtonOutline.svg"
-dest_files=["res://.godot/imported/ButtonOutline.svg-c9018c140ba61cd5a93ebdb4c6afa47e.ctex"]
+source_file="res://Assets/Icons/3x/Artboard-1@3x.png"
+dest_files=["res://.godot/imported/Artboard-1@3x.png-34737081c55b2d4c4a6101f187734bfc.ctex"]
 
 [params]
 
@@ -38,6 +38,3 @@ process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
 detect_3d/compress_to=1
-svg/scale=1.0
-editor/scale_with_editor_scale=false
-editor/convert_colors_with_editor_theme=false

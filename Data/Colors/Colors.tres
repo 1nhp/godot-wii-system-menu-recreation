@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="ColorsDB" format=3 uid="uid://d2v0e3s2dgy31"]
+
+[ext_resource type="Script" uid="uid://be7lrfurwk2rk" path="res://Data/Colors/ColorsData.cs" id="1_7puqk"]
+[ext_resource type="Script" uid="uid://b3srbcwlotgx" path="res://Data/Colors/ColorsDB.cs" id="1_smici"]
+
+[sub_resource type="Resource" id="Resource_1tplj"]
+script = ExtResource("1_7puqk")
+color = Color(0.34901962, 0.75686276, 0.85490197, 1)
+metadata/_custom_type_script = "uid://be7lrfurwk2rk"
+
+[sub_resource type="Resource" id="Resource_7puqk"]
+script = ExtResource("1_7puqk")
+color = Color(0.34901962, 0.75686276, 0.85490197, 1)
+metadata/_custom_type_script = "uid://be7lrfurwk2rk"
+
+[sub_resource type="Resource" id="Resource_nuure"]
+script = ExtResource("1_7puqk")
+color = Color(0.34901962, 0.75686276, 0.85490197, 1)
+metadata/_custom_type_script = "uid://be7lrfurwk2rk"
+
+[sub_resource type="Resource" id="Resource_75383"]
+script = ExtResource("1_7puqk")
+color = Color(0.34901962, 0.75686276, 0.85490197, 1)
+metadata/_custom_type_script = "uid://be7lrfurwk2rk"
+
+[sub_resource type="Resource" id="Resource_imtlm"]
+script = ExtResource("1_7puqk")
+color = Color(0.34901962, 0.75686276, 0.85490197, 1)
+metadata/_custom_type_script = "uid://be7lrfurwk2rk"
+
+[sub_resource type="Resource" id="Resource_c15os"]
+script = ExtResource("1_7puqk")
+color = Color(0.34901962, 0.75686276, 0.85490197, 1)
+metadata/_custom_type_script = "uid://be7lrfurwk2rk"
+
+[sub_resource type="Resource" id="Resource_10rue"]
+script = ExtResource("1_7puqk")
+color = Color(0.34901962, 0.75686276, 0.85490197, 1)
+metadata/_custom_type_script = "uid://be7lrfurwk2rk"
+
+[sub_resource type="Resource" id="Resource_tdjv0"]
+script = ExtResource("1_7puqk")
+color = Color(0.34901962, 0.75686276, 0.85490197, 1)
+metadata/_custom_type_script = "uid://be7lrfurwk2rk"
+
+[resource]
+script = ExtResource("1_smici")
+ColorsDatabase = Dictionary[String, ExtResource("1_7puqk")]({
+"Accent": SubResource("Resource_1tplj"),
+"BackLeftWiiButtonOutline": SubResource("Resource_7puqk"),
+"BackRightWiiButtonOutline": SubResource("Resource_nuure"),
+"BottomLayoutOutline": SubResource("Resource_75383"),
+"LeftNotificationButtonOutline": SubResource("Resource_imtlm"),
+"LeftWiiButtonOutline": SubResource("Resource_c15os"),
+"RightMailButtonOutline": SubResource("Resource_10rue"),
+"SecondNotificationButton": SubResource("Resource_tdjv0")
+})

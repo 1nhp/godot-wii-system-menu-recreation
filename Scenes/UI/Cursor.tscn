@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://b0tol8n2e2eu1" path="res://Assets/Sprites/Cursor/CursorGrabbedMasked.svg" id="4_224k7"]
 [ext_resource type="Texture2D" uid="uid://bamphi70y8iqn" path="res://Assets/Sprites/Cursor/CursorNormal.svg" id="6_yy4vv"]
 [ext_resource type="Texture2D" uid="uid://bcpua88qbbro0" path="res://Assets/Sprites/Cursor/CursorGrabbed.svg" id="7_iah7b"]
+[ext_resource type="AnimationLibrary" uid="uid://bvfv7cp4mgmys" path="res://Data/Animations/CursorDance.res" id="10_3rmu6"]
 [ext_resource type="Texture2D" uid="uid://cnvs1a6qvma88" path="res://Assets/Sprites/Icons/MusicalNote.svg" id="11_3rmu6"]
 [ext_resource type="AnimationNodeBlendSpace1D" uid="uid://cyy0vg1nm517l" path="res://Data/Animations/CursorDanceBlend1D.tres" id="11_dyora"]
 
@@ -18,7 +19,7 @@ shader_parameter/offset = 4.6370002202575
 shader_parameter/opacity = 0.1650000078375
 
 [sub_resource type="Gradient" id="Gradient_y6xgn"]
-colors = PackedColorArray(1, 1, 1, 1, 0.09614866, 0.5627418, 0.99999815, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.09803922, 0.56078434, 1, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_3rmu6"]
 gradient = SubResource("Gradient_y6xgn")
@@ -33,92 +34,6 @@ shader_parameter/my_color = Color(1, 1, 1, 1)
 shader_parameter/target_color = Color(0, 0, 0, 1)
 shader_parameter/replacement_color = Color(0, 0, 0, 1)
 shader_parameter/tolerance = 1.0
-
-[sub_resource type="Animation" id="Animation_lofu2"]
-resource_name = "Dance"
-length = 3.4666667
-loop_mode = 1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Control:offset_transform_position")
-tracks/0/interp = 2
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.26666668, 0.57, 0.81, 1.0516773, 1.318344, 1.6216774, 1.8616774, 1.9666667, 2.2666667, 2.5666666, 2.8333333, 3.1543279),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
-"update": 0,
-"values": [Vector2(0, 0), Vector2(-20, -20), Vector2(0, 0), Vector2(20, -20), Vector2(0, 0), Vector2(-20, -20), Vector2(0, 0), Vector2(20, -20), Vector2(0, 0), Vector2(-48.449, 0), Vector2(0, 0), Vector2(-48.449, 0), Vector2(0, 0)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Control:offset_transform_rotation")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.25, 0.56666666, 0.8333333, 1.0516773, 1.3016773, 1.6183441, 1.8850107, 1.9666667),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
-"update": 0,
-"values": [0.0, 0.2199114857512859, 0.052778758, -0.2792526803190927, 0.0, 0.2199114857512859, 0.052778758, -0.2792526803190927, 0.0]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("Node2D/CPUParticles2D:emitting")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0, 1.0516773),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [true, true]
-}
-
-[sub_resource type="Animation" id="Animation_dyora"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Control:offset_transform_position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(0, 0)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Control:offset_transform_rotation")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [0.0]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("Node2D/CPUParticles2D:emitting")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [false]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_dyora"]
-_data = {
-&"Dance": SubResource("Animation_lofu2"),
-&"RESET": SubResource("Animation_dyora")
-}
 
 [sub_resource type="Curve" id="Curve_3rmu6"]
 _limits = [0.0, 5.0, 0.0, 1.0]
@@ -140,7 +55,8 @@ layer = 1300
 layout_mode = 3
 anchors_preset = 0
 offset_transform_enabled = true
-mouse_filter = 1
+mouse_filter = 2
+mouse_behavior_recursive = 1
 script = ExtResource("1_0b4wj")
 PlayerNumber = NodePath("Cursor/Label")
 PlayerNumberGrabbed = NodePath("CursorGrabbed/Label")
@@ -162,6 +78,7 @@ offset_bottom = 145.2772
 scale = Vector2(0.3345, 0.33450004)
 pivot_offset = Vector2(72.49961, 96.66617)
 mouse_filter = 2
+mouse_behavior_recursive = 1
 texture = ExtResource("2_1svhy")
 expand_mode = 1
 
@@ -176,6 +93,7 @@ offset_bottom = 145.2772
 scale = Vector2(0.3345, 0.33450004)
 pivot_offset = Vector2(72.49961, 96.66617)
 mouse_filter = 2
+mouse_behavior_recursive = 1
 texture = ExtResource("4_224k7")
 expand_mode = 1
 
@@ -190,6 +108,7 @@ offset_bottom = 138.8527
 scale = Vector2(0.3345, 0.33450004)
 pivot_offset = Vector2(72.49961, 96.66617)
 mouse_filter = 2
+mouse_behavior_recursive = 1
 texture = ExtResource("6_yy4vv")
 expand_mode = 1
 
@@ -222,6 +141,8 @@ offset_right = 77.76535
 offset_bottom = 138.8527
 scale = Vector2(0.3345, 0.33450004)
 pivot_offset = Vector2(72.49961, 96.66617)
+mouse_filter = 2
+mouse_behavior_recursive = 1
 texture = ExtResource("7_iah7b")
 expand_mode = 1
 
@@ -247,13 +168,13 @@ text = "1"
 remote_path = NodePath("../../Node2D")
 
 [node name="DanceAnim" type="AnimationPlayer" parent="." unique_id=1347980016]
-libraries/ = SubResource("AnimationLibrary_dyora")
+libraries/CursorDance = ExtResource("10_3rmu6")
 
 [node name="AnimationTree" type="AnimationTree" parent="DanceAnim" unique_id=1011559140]
 root_node = NodePath("../..")
 tree_root = ExtResource("11_dyora")
 anim_player = NodePath("..")
-parameters/blend_position = -1.0
+parameters/blend_position = -9.0
 
 [node name="Node2D" type="Node2D" parent="." unique_id=1499973718]
 z_index = -1

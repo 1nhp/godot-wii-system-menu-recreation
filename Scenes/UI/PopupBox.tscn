@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://8erdak85ordo"]
+
+[ext_resource type="Script" uid="uid://c8emks4vl3620" path="res://src/UI/Components/PopupBox.cs" id="1_rrup0"]
+[ext_resource type="Texture2D" uid="uid://4qoqmix08qb0" path="res://Assets/Sprites/Popup.svg" id="2_py8ba"]
+[ext_resource type="Theme" uid="uid://bx0rqjc1p5t5b" path="res://Data/Themes/TextGray2.tres" id="3_25e1f"]
+[ext_resource type="Texture2D" uid="uid://clrr2bbi76cbh" path="res://Assets/Sprites/PopupMiddle.svg" id="4_icabr"]
+[ext_resource type="AnimationLibrary" uid="uid://bsjn2pe6uhosm" path="res://Data/Animations/PopupBox.res" id="5_btjld"]
+
+[node name="PopupBox" type="CanvasLayer" unique_id=1107503945 node_paths=PackedStringArray("AnimPlayer", "Container", "Title")]
+script = ExtResource("1_rrup0")
+AnimPlayer = NodePath("AnimationPlayer")
+Container = NodePath("BoxContainer")
+Title = NodePath("BoxContainer/Name2")
+
+[node name="BoxContainer" type="BoxContainer" parent="." unique_id=599652479]
+custom_minimum_size = Vector2(0, 64)
+offset_right = 134.0
+offset_bottom = 64.0
+scale = Vector2(1e-05, 1e-05)
+pivot_offset = Vector2(67, 31)
+mouse_filter = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="Popup" type="TextureRect" parent="BoxContainer" unique_id=1230215690]
+custom_minimum_size = Vector2(32, 32)
+propagate_maximum_size = true
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("2_py8ba")
+expand_mode = 1
+metadata/_edit_lock_ = true
+
+[node name="Name2" type="Label" parent="BoxContainer" unique_id=1064916731]
+z_index = 1
+propagate_maximum_size = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+offset_transform_enabled = true
+theme = ExtResource("3_25e1f")
+theme_override_constants/line_spacing = -5
+theme_override_font_sizes/font_size = 27
+text = "TEST"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_smooth_scroll_default_mouse_filter_set = true
+metadata/_edit_lock_ = true
+
+[node name="PopupMiddle" type="TextureRect" parent="BoxContainer/Name2" unique_id=162888347]
+z_index = -1
+texture_filter = 2
+texture_repeat = 2
+propagate_maximum_size = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+texture = ExtResource("4_icabr")
+expand_mode = 1
+metadata/_edit_lock_ = true
+
+[node name="PopupRight" type="TextureRect" parent="BoxContainer" unique_id=1272169017]
+custom_minimum_size = Vector2(32, 32)
+propagate_maximum_size = true
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("2_py8ba")
+expand_mode = 1
+flip_h = true
+metadata/_edit_lock_ = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1034670520]
+libraries/PopupBox = ExtResource("5_btjld")

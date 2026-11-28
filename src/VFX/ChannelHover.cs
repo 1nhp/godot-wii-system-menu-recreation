@@ -4,30 +4,30 @@ namespace WSMR.VFX;
 
 public partial class ChannelHover : Node
 {
-    [Export] public AnimationPlayer AnimPlayer { get; set; }
+	[Export] public AnimationPlayer AnimPlayer { get; set; }
 
-    public override void _Ready()
-    {
-        if (AnimPlayer == null)
-            return;
+	public override void _Ready()
+	{
+		if (AnimPlayer == null)
+			return;
 
-        AnimPlayer.AnimationFinished += OnAnimFinished;
-        AnimPlayer.Play("Show");
-    }
+		AnimPlayer.AnimationFinished += OnAnimFinished;
+		AnimPlayer.Play("ChannelHover/Show");
+	}
 
-    public override void _ExitTree()
-    {
-        if (GodotObject.IsInstanceValid(AnimPlayer))
-        {
-            AnimPlayer.AnimationFinished -= OnAnimFinished;
-        }
-    }
+	public override void _ExitTree()
+	{
+		if (GodotObject.IsInstanceValid(AnimPlayer))
+		{
+			AnimPlayer.AnimationFinished -= OnAnimFinished;
+		}
+	}
 
-    private void OnAnimFinished(StringName animName)
-    {
-        if (animName == "Hide")
-        {
-            QueueFree();
-        }
-    }
+	private void OnAnimFinished(StringName animName)
+	{
+		if (animName == "ChannelHover/Hide")
+		{
+			QueueFree();
+		}
+	}
 }

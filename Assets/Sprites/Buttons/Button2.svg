@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 273.165 68.751">
+  <defs>
+    <style>
+      .cls-1{fill:#e4e9f0}
+      .cls-2{fill:url(#radial-gradient-1);opacity:0.5}
+      .cls-3{fill:#ffffff}
+    </style>
+    <clipPath id="clip-path-1">
+      <path d="M0 0 L273.165 0 L273.165 68.751 L0 68.751 Z"/>
+    </clipPath>
+    <radialGradient id="radial-gradient-1" cx="0" cy="0" r="132.083" gradientTransform="matrix(1 0 0 0.23 137.075 34.376)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#e3e8ef"/>
+      <stop offset="0.9343" stop-color="#f7fbf7"/>
+      <stop offset="1" stop-color="#ced7e2"/>
+    </radialGradient>
+  </defs>
+  <title>Artboard1</title>
+  <g id="Artboard1">
+    <g id="Artboard1-2" data-name="Artboard1" clip-path="url(#clip-path-1)">
+      <g id="Layer_1" data-name="Layer 1">
+        <g id="button">
+          <path id="rect1-2" data-name="rect1" d="M35.367 4 L238.782 4 C255.558 4 269.157 17.6 269.157 34.375 L269.157 34.375 C269.157 51.151 255.558 64.751 238.782 64.751 L35.367 64.751 C18.591 64.751 4.992 51.151 4.992 34.375 L4.992 34.375 C4.992 17.6 18.591 4 35.367 4 Z" class="cls-1"/>
+          <path id="rect27" d="M35.367 4 L238.782 4 C255.558 4 269.157 17.6 269.157 34.375 L269.157 34.375 C269.157 51.151 255.558 64.751 238.782 64.751 L35.367 64.751 C18.591 64.751 4.992 51.151 4.992 34.375 L4.992 34.375 C4.992 17.6 18.591 4 35.367 4 Z" class="cls-2"/>
+          <path id="path1" d="M14.184 41.863 C14.184 41.863 17.504 26.634 29.916 26.546 C42.328 26.458 239.156 26.546 239.156 26.546 C239.156 26.546 250.775 23.465 249.279 16.335 C247.782 9.205 238.187 6.564 238.187 6.564 L30.884 6.564 C30.884 6.564 20.39 11.4 16.702 15.628 C13.026 19.842 9.79 25.269 9.67 30.86 C9.584 34.823 14.184 41.863 14.184 41.863 Z" class="cls-3"/>
+        </g>
+      </g>
+    </g>
+  </g>
+  <g id="Layer_2" data-name="Layer 2">
+  </g>
+</svg>

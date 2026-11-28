@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 41.248 71.28">
+  <defs>
+    <style>
+      .cls-1{fill:#84d2eb;stroke:#3c6bb3;stroke-miterlimit:10}
+      .cls-2{fill:#ffffff;opacity:0.35;mix-blend-mode:screen}
+      .cls-3{fill:none;stroke:#3c6bb3;stroke-miterlimit:10}
+    </style>
+    <filter id="filter-1" filterUnits="userSpaceOnUse" x="-7.552" y="-6.637" width="55.345" height="82.826" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceGraphic" stdDeviation="2.5"/></filter>
+  </defs>
+  <title>Artboard 1</title>
+  <g id="Layer_1" data-name="Layer 1">
+    <g id="Arrow" data-vc-layer="sublayer">
+      <path id="Fill" d="M39.58 35.754 L8.349 63.932 L2.183 69.494 C1.931 69.722 1.53 69.525 1.556 69.186 C1.556 69.186 6.057 46.298 6.949 34.854 L6.949 34.854 C6.058 23.825 1.559 1.768 1.559 1.768 C1.532 1.429 1.933 1.231 2.186 1.459 L39.58 35.196 C39.745 35.345 39.745 35.605 39.58 35.754 Z" class="cls-1"/>
+      <g id="Layer_2" data-name="Layer 2" data-vc-layer="sublayer">
+      </g>
+      <g filter="url(#filter-1)">
+        <path id="Blur" d="M38.293 35.476 L22.37 38.322 L3.495 66.612 C3.29 66.792 2.964 66.636 2.986 66.368 C2.986 66.368 6.33 43.957 7.055 34.903 L7.055 34.903 C6.331 26.178 1.949 3.185 1.949 3.185 C1.927 2.917 2.253 2.76 2.458 2.94 L22.37 31.567 C22.504 31.685 38.427 35.358 38.293 35.476 Z" class="cls-2"/>
+      </g>
+      <path id="Outine" d="M39.58 35.754 L8.349 63.932 L2.183 69.494 C1.931 69.722 1.53 69.525 1.556 69.186 C1.556 69.186 6.057 46.298 6.949 34.854 L6.949 34.854 C6.058 23.825 1.559 1.768 1.559 1.768 C1.532 1.429 1.933 1.231 2.186 1.459 L39.58 35.196 C39.745 35.345 39.745 35.605 39.58 35.754 Z" class="cls-3"/>
+    </g>
+  </g>
+</svg>
