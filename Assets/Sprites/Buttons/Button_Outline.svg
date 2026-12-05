@@ -1,12 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 271.983 66.973">
-  <defs>
-    <style>
-      .cls-1{fill:none;stroke:#ffffff;stroke-width:2;stroke-miterlimit:10}
-    </style>
-  </defs>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="268.112" height="66.973" viewBox="0 0 268.112 66.973">
   <title>Asset 1</title>
   <g id="Artboard1">
-    <path d="M33.487 1 L238.496 1 C256.438 1 270.983 15.545 270.983 33.487 L270.983 33.487 C270.983 51.429 256.438 65.973 238.496 65.973 L33.487 65.973 C15.545 65.973 1 51.429 1 33.487 L1 33.487 C1 15.545 15.545 1 33.487 1 Z" class="cls-1"/>
+    <path d="M35.708 3.52 L232.959 3.52 C250.222 3.52 264.217 16.937 264.217 33.487 L264.217 33.487 C264.217 50.037 250.222 63.453 232.959 63.453 L35.708 63.453 C18.445 63.453 4.45 50.037 4.45 33.487 L4.45 33.487 C4.45 16.937 18.445 3.52 35.708 3.52 Z" fill="none" stroke="#ffffff" stroke-width="2" stroke-miterlimit="10"/>
   </g>
 </svg>

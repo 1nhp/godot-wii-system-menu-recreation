@@ -26,7 +26,6 @@ buses/default_bus_layout="uid://dgkc2n8uaonnb"
 
 Cursor="*uid://bhjn7yapvbq6d"
 SceneManager="*uid://c3d8c01hqxacp"
-SoundManager="*uid://c1qw1flexg5ji"
 ScreenFade="*uid://8w2y13mwyd"
 Debug="*uid://bpeob8eq4n3mf"
 FpsCounter="*uid://eotwtv74eneo"
@@ -35,11 +34,10 @@ ObjectHelper="*uid://b0jhmrtnp44ov"
 DefaultBusLayout="*uid://dgkc2n8uaonnb"
 FadeTransition="*uid://ltrsikq6ns4q"
 MusicManager="*uid://buim0sesqhasp"
-SavingSystem="*uid://gwl2e8jq4v0e"
 SettingsManager="*uid://du7awvvhxewwn"
-RebootProgram="*uid://uk2a7earv1wt"
-PopupBoxManager="*uid://ch5stn8cftdtn"
 Globals="*uid://qvdqr0unu0cc"
+SoundManager="*uid://c1qw1flexg5ji"
+SavingSystem="*uid://bkksimn4fh40p"
 
 [display]
 

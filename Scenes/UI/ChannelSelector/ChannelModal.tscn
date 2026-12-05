@@ -1,0 +1,150 @@
+[gd_scene format=3 uid="uid://cqoonmetdytg5"]
+
+[ext_resource type="FontFile" uid="uid://cjrava8oc88hk" path="res://Assets/Fonts/CafeSTD.ttf" id="1_5h08y"]
+[ext_resource type="Theme" uid="uid://c0eh16o87mhu3" path="res://Data/Themes/TextGray.tres" id="1_7chf4"]
+[ext_resource type="Theme" uid="uid://7e8ei8rdvfw5" path="res://Data/Themes/Button2.tres" id="2_fx146"]
+[ext_resource type="Script" uid="uid://cdo42w1tganwp" path="res://src/UI/Components/Buttons/CustomButton.cs" id="3_3xtuc"]
+[ext_resource type="Texture2D" uid="uid://cme6g4xg1ceub" path="res://Assets/Sprites/Buttons/CircleButton.svg" id="4_7chf4"]
+[ext_resource type="Texture2D" uid="uid://ct5eg70axqam" path="res://Assets/Sprites/Buttons/Button_Outline.svg" id="5_3xtuc"]
+[ext_resource type="Script" uid="uid://do0n2t8m2p4uo" path="res://src/UI/Components/RecolorableSprite.cs" id="5_4k1qy"]
+
+[sub_resource type="Gradient" id="Gradient_8x6pj"]
+colors = PackedColorArray(0.11764706, 0.11764706, 0.11764706, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_7chf4"]
+gradient = SubResource("Gradient_8x6pj")
+width = 1
+
+[node name="ChannelModal" type="Control" unique_id=1696253190]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="." unique_id=291017765]
+self_modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 0
+offset_right = 764.0
+offset_bottom = 80.0
+size_flags_vertical = 4
+
+[node name="Name" type="Label" parent="Panel" unique_id=869914743]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 76.0
+offset_top = -38.0
+offset_right = 308.0
+offset_bottom = 4.0
+grow_vertical = 2
+mouse_filter = 1
+theme = ExtResource("1_7chf4")
+theme_override_constants/line_spacing = -5
+theme_override_fonts/font = ExtResource("1_5h08y")
+theme_override_font_sizes/font_size = 28
+text = "Channel Name"
+vertical_alignment = 1
+metadata/_smooth_scroll_default_mouse_filter_set = true
+
+[node name="Author" type="Label" parent="Panel" unique_id=703347243]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 76.0
+offset_top = -4.0
+offset_right = 137.0
+offset_bottom = 19.625
+grow_vertical = 2
+mouse_filter = 1
+theme = ExtResource("1_7chf4")
+theme_override_constants/line_spacing = -5
+theme_override_fonts/font = ExtResource("1_5h08y")
+theme_override_font_sizes/font_size = 18
+text = "Author"
+vertical_alignment = 1
+metadata/_smooth_scroll_default_mouse_filter_set = true
+
+[node name="Version" type="Label" parent="Panel" unique_id=648659061]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 76.0
+offset_top = 16.0
+offset_right = 108.0
+offset_bottom = 39.625
+grow_vertical = 2
+mouse_filter = 1
+theme = ExtResource("1_7chf4")
+theme_override_constants/line_spacing = -5
+theme_override_fonts/font = ExtResource("1_5h08y")
+theme_override_font_sizes/font_size = 18
+text = "1.0"
+metadata/_smooth_scroll_default_mouse_filter_set = true
+
+[node name="TextureRect" type="TextureRect" parent="Panel" unique_id=734774882]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 6.0
+offset_top = -32.0
+offset_right = 70.0
+offset_bottom = 32.0
+grow_vertical = 2
+texture = SubResource("GradientTexture1D_7chf4")
+
+[node name="PlaceButton" type="Button" parent="Panel" unique_id=1524611081]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -287.6001
+offset_top = -32.0
+offset_right = -6.0
+offset_bottom = 32.0
+grow_horizontal = 0
+grow_vertical = 2
+pivot_offset = Vector2(140.6001, 32)
+offset_transform_enabled = true
+theme = ExtResource("2_fx146")
+theme_override_constants/icon_max_width = 64
+theme_override_fonts/font = ExtResource("1_5h08y")
+theme_override_font_sizes/font_size = 29
+text = "Place"
+icon_alignment = 1
+script = ExtResource("3_3xtuc")
+metadata/_custom_type_script = "uid://cdo42w1tganwp"
+metadata/channel_path = ""
+
+[node name="Shadow" type="TextureRect" parent="Panel/PlaceButton" unique_id=587532403]
+modulate = Color(0.011764706, 0.011764706, 0.011764706, 0.1254902)
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_7chf4")
+expand_mode = 1
+
+[node name="Outline" type="TextureRect" parent="Panel/PlaceButton" unique_id=251397863]
+modulate = Color(0.34901962, 0.75686276, 0.85490197, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_3xtuc")
+expand_mode = 1
+script = ExtResource("5_4k1qy")
+_color = "RightMailButtonOutline"

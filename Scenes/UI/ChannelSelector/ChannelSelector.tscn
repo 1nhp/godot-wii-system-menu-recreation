@@ -1,0 +1,194 @@
+[gd_scene format=3 uid="uid://6k11by5kgwgi"]
+
+[ext_resource type="AnimationLibrary" uid="uid://cvnd544c74quy" path="res://Data/Animations/ChannelSelector.res" id="1_hxhko"]
+[ext_resource type="Texture2D" uid="uid://2kfncidk8txi" path="res://Assets/Sprites/NotificationBG.svg" id="2_5dnsb"]
+[ext_resource type="Theme" uid="uid://c0eh16o87mhu3" path="res://Data/Themes/TextGray.tres" id="3_8x6pj"]
+[ext_resource type="FontFile" uid="uid://cjrava8oc88hk" path="res://Assets/Fonts/CafeSTD.ttf" id="3_qcxpd"]
+[ext_resource type="Theme" uid="uid://tyv6axn4j1tc" path="res://Data/Themes/CircleButton.tres" id="4_bvkwh"]
+[ext_resource type="Script" uid="uid://cdo42w1tganwp" path="res://src/UI/Components/Buttons/CustomButton.cs" id="5_8x6pj"]
+[ext_resource type="Texture2D" uid="uid://cme6g4xg1ceub" path="res://Assets/Sprites/Buttons/CircleButton.svg" id="6_yw3dx"]
+[ext_resource type="Texture2D" uid="uid://1nhnlog6v78s" path="res://Assets/Sprites/Buttons/CircleButton_Outline.svg" id="7_rkjhp"]
+[ext_resource type="Script" uid="uid://do0n2t8m2p4uo" path="res://src/UI/Components/RecolorableSprite.cs" id="8_op3wo"]
+[ext_resource type="Script" uid="uid://bgqglerkcylxx" path="res://addons/SmoothScroll/smooth_scroll_container.gd" id="10_8x6pj"]
+[ext_resource type="Script" uid="uid://b7h0k2h2qwlqv" path="res://addons/SmoothScroll/scroll_damper/expo_scroll_damper.gd" id="11_yw3dx"]
+[ext_resource type="Script" uid="uid://dk7gn5ua7qejj" path="res://src/UI/Components/ChannelSelector/ChannelSelectorLogic.cs" id="13_yw3dx"]
+[ext_resource type="Script" uid="uid://dodo30k7kqwvx" path="res://src/UI/Components/ChannelSelector/ChannelSelectorUI.cs" id="14_rkjhp"]
+
+[sub_resource type="Resource" id="Resource_8x6pj"]
+script = ExtResource("11_yw3dx")
+
+[sub_resource type="Resource" id="Resource_yw3dx"]
+script = ExtResource("11_yw3dx")
+
+[node name="ChannelSelector" type="Control" unique_id=769442522]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1786406313]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=252581629]
+libraries/ChannelSelector = ExtResource("1_hxhko")
+
+[node name="Window" type="TextureRect" parent="." unique_id=730670762]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -392.0
+offset_top = -280.0
+offset_right = 392.0
+offset_bottom = 280.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(392, 280)
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -1000)
+texture = ExtResource("2_5dnsb")
+expand_mode = 1
+
+[node name="Name" type="Label" parent="Window" unique_id=728670284]
+layout_mode = 1
+offset_left = 10.0
+offset_top = 26.0
+offset_right = 335.0
+offset_bottom = 75.875
+mouse_filter = 1
+theme = ExtResource("3_8x6pj")
+theme_override_constants/line_spacing = -5
+theme_override_fonts/font = ExtResource("3_qcxpd")
+theme_override_font_sizes/font_size = 38
+text = "Channel Selector"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_smooth_scroll_default_mouse_filter_set = true
+
+[node name="Help" type="Label" parent="Window" unique_id=428127898]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -225.0
+offset_top = -61.3125
+offset_right = 225.0
+offset_bottom = -18.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 1
+theme = ExtResource("3_8x6pj")
+theme_override_constants/line_spacing = -5
+theme_override_fonts/font = ExtResource("3_qcxpd")
+theme_override_font_sizes/font_size = 33
+text = "Select an channel to place."
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_smooth_scroll_default_mouse_filter_set = true
+
+[node name="CloseButton" type="Button" parent="Window" unique_id=1459903725]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -92.0
+offset_top = 10.0
+offset_right = -8.0
+offset_bottom = 94.0
+grow_horizontal = 0
+pivot_offset = Vector2(42, 42)
+offset_transform_enabled = true
+mouse_filter = 1
+theme = ExtResource("4_bvkwh")
+theme_override_colors/font_color = Color(0.21568628, 0.21568628, 0.21568628, 1)
+theme_override_constants/icon_max_width = 64
+theme_override_fonts/font = ExtResource("3_qcxpd")
+theme_override_font_sizes/font_size = 42
+text = "X"
+icon_alignment = 1
+script = ExtResource("5_8x6pj")
+metadata/_custom_type_script = "uid://cdo42w1tganwp"
+metadata/_smooth_scroll_default_mouse_filter_set = true
+
+[node name="Shadow" type="TextureRect" parent="Window/CloseButton" unique_id=1338388729]
+modulate = Color(0.011764706, 0.011764706, 0.011764706, 0.1254902)
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("6_yw3dx")
+expand_mode = 1
+metadata/_edit_lock_ = true
+metadata/_smooth_scroll_default_mouse_filter_set = true
+
+[node name="Outline" type="TextureRect" parent="Window/CloseButton" unique_id=879797675]
+modulate = Color(0.34901962, 0.75686276, 0.85490197, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("7_rkjhp")
+expand_mode = 1
+script = ExtResource("8_op3wo")
+_color = "RightMailButtonOutline"
+metadata/_edit_lock_ = true
+metadata/_smooth_scroll_default_mouse_filter_set = true
+
+[node name="SmoothScrollContainer" type="ScrollContainer" parent="Window" unique_id=1627764488]
+propagate_maximum_size = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -382.0
+offset_top = -188.0
+offset_right = 392.0
+offset_bottom = 207.5
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("10_8x6pj")
+wheel_scroll_damper = SubResource("Resource_8x6pj")
+dragging_scroll_damper = SubResource("Resource_yw3dx")
+allow_horizontal_scroll = false
+metadata/_custom_type_script = "uid://bgqglerkcylxx"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Window/SmoothScrollContainer" unique_id=589926002]
+clip_contents = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 90
+metadata/_smooth_scroll_default_mouse_filter_set = true
+
+[node name="ChannelSelectorLogic" type="Node" parent="." unique_id=1195103015]
+script = ExtResource("13_yw3dx")
+
+[node name="ChannelSelectorUI" type="Node" parent="." unique_id=772861952 node_paths=PackedStringArray("ChannelSelectorLogic", "ChannelsContainer", "_animPlayer", "_closeButton", "_window")]
+script = ExtResource("14_rkjhp")
+ChannelSelectorLogic = NodePath("../ChannelSelectorLogic")
+ChannelsContainer = NodePath("../Window/SmoothScrollContainer/VBoxContainer")
+_animPlayer = NodePath("../AnimationPlayer")
+_closeButton = NodePath("../Window/CloseButton")
+AnimationName = "ChannelSelector/AnimOpenBottom"
+CloseAnimationName = "ChannelSelector/AnimOpen"
+_window = NodePath("../Window")

@@ -1,19 +1,11 @@
-﻿using System.Collections.Generic;
-using Godot;
-using Utils;
-using WSMR.UI.Components;
+﻿using Godot;
+using Helpers;
+using UI.Components;
 
-namespace WSMR.Core.Managers;
+namespace UI.Managers;
 
 public partial class PopupBoxManager : Node
 {
-    public static PopupBoxManager Instance { get; private set; }
-
-    public override void _Ready()
-    {
-        Instance = this;
-    }
-
     public PopupBox _popupBoxNode;
 
     public void Create(Vector2 position = default, string popupText = "TEST")

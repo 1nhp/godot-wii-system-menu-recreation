@@ -1,73 +1,72 @@
-using System.Linq;
-using Core.Managers;
+using Core.Autoloads;
 using Godot;
-using WSMR.Utils;
+using Utils;
 
 namespace UI.Components;
 
 [GlobalClass]
 public partial class CustomOptionButton : OptionButton
 {
-	private ButtonAnimator _animator;
-	private PopupAnimator _PopupAnimator;
+    private ButtonAnimator _animator;
+    private PopupAnimator _PopupAnimator;
 
-	[Export] private string ClickSound { get; set; } = "Click";
-	[Export] private string Setting { get; set; } = "SpriteResolutionSelected";
+    [Export] private string ClickSound { get; set; } = "Click";
+    [Export] private string Setting { get; set; } = "SpriteResolutionSelected";
 
-	private PopupMenu _popup;
-	private PanelContainer _PopupContainer;
-	
-	public override void _Ready()
-	{
-		_animator = new ButtonAnimator(this);
+    private PopupMenu _popup;
+    private PanelContainer _PopupContainer;
 
-		MouseEntered += OnMouseEntered;
-		MouseExited += OnMouseExited;
-		Pressed += OnPressed;
-		ItemSelected += OnItemSelected;
-		
-		_popup = GetPopup();
-		_popup.HideOnCheckableItemSelection = false;
-		
-		_PopupContainer = _popup.GetChild<PanelContainer>(0, true);
-		_PopupContainer.PivotOffset = _popup.Size / 2;
-		
-		_PopupAnimator = new PopupAnimator(_PopupContainer, _popup);
-		
-		Selected = GetSettingValue.Get<int>(Setting);
-	}
+    public override void _Ready()
+    {
+        _animator = new ButtonAnimator(this);
 
-	public override void _ExitTree()
-	{
-		MouseEntered -= OnMouseEntered;
-		MouseExited -= OnMouseExited;
-		Pressed -= OnPressed;
+        MouseEntered += OnMouseEntered;
+        MouseExited += OnMouseExited;
+        Pressed += OnPressed;
+        ItemSelected += OnItemSelected;
 
-		base._ExitTree();
-	}
+        _popup = GetPopup();
+        _popup.HideOnCheckableItemSelection = false;
 
-	private void OnMouseEntered()
-	{
-		SoundManager.Instance.PlaySound("ButtonHover");
-		_animator.PlayAnim(ButtonAnimator.Animations.Hover);
-	}
+        _PopupContainer = _popup.GetChild<PanelContainer>(0, true);
+        _PopupContainer.PivotOffset = _popup.Size / 2;
 
-	private void OnMouseExited()
-	{
-		_animator.PlayAnim(ButtonAnimator.Animations.HoverOut);
-	}
+        _PopupAnimator = new PopupAnimator(_PopupContainer, _popup);
 
-	private void OnPressed()
-	{
-		_animator.PlayAnim(ButtonAnimator.Animations.Click);	
-		_PopupAnimator.PlayAnim(PopupAnimator.Animations.In);
-		
-		SoundManager.Instance.PlaySound(ClickSound);
-	}
+        Selected = GetSettingValue.Get<int>(Setting);
+    }
 
-	private void OnItemSelected(long id)
-	{
-		SoundManager.Instance.PlaySound("Click");
-		_PopupAnimator.PlayAnim(PopupAnimator.Animations.Out);
-	}
+    public override void _ExitTree()
+    {
+        MouseEntered -= OnMouseEntered;
+        MouseExited -= OnMouseExited;
+        Pressed -= OnPressed;
+
+        base._ExitTree();
+    }
+
+    private void OnMouseEntered()
+    {
+        SoundManager.Instance.PlaySound("ButtonHover");
+        _animator.PlayAnim(ButtonAnimator.Animations.Hover);
+    }
+
+    private void OnMouseExited()
+    {
+        _animator.PlayAnim(ButtonAnimator.Animations.HoverOut);
+    }
+
+    private async void OnPressed()
+    {
+        _animator.PlayAnim(ButtonAnimator.Animations.Click);
+        await _PopupAnimator.PlayAnim(PopupAnimator.Animations.In);
+
+        SoundManager.Instance.PlaySound(ClickSound);
+    }
+
+    private async void OnItemSelected(long id)
+    {
+        SoundManager.Instance.PlaySound("Click");
+        await _PopupAnimator.PlayAnim(PopupAnimator.Animations.Out);
+    }
 }

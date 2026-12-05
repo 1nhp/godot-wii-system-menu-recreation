@@ -1,19 +1,18 @@
-using Core.Managers;
+using Core.Autoloads;
 using UI.Components;
 using Godot;
-using WSMR.Core.Managers;
 
-namespace WSMR.UI.Scenes;
+namespace UI.Scenes;
 
 public partial class SystemMenu : Node
 {
 
-	[Export] private CustomButton _BoardButton { get; set;}
+	[Export] private CustomButton _BoardButton { get; set; }
 	[Export] private CustomButton _WiiMenuButton { get; set; }
 	[Export] private Control ChannelsContainer { get; set; }
 
 	[Export] private CanvasLayer _board { get; set; }
-	[Export] private CanvasLayer _channels { get; set;}
+	[Export] private CanvasLayer _channels { get; set; }
 
 	[Export] private AnimationPlayer _animPlayer { get; set; }
 
@@ -59,13 +58,16 @@ public partial class SystemMenu : Node
 		if (_channels.ProcessMode == ProcessModeEnum.Disabled) return;
 		GD.Print(_scrolls);
 
-		if(right){
+		if (right)
+		{
 			if (_scrolls >= _maxScrollAmount) return;
 			_scrolls += 1;
 			_animPlayer.SpeedScale = 0.9f;
 			_animPlayer.Play("SystemMenu/Scrolling");
 
-		} else{
+		}
+		else
+		{
 			if (_scrolls <= 0) return;
 			_scrolls -= 1;
 			_animPlayer.SpeedScale = 0.9f;

@@ -1,7 +1,7 @@
-using Core.Managers;
+using Core.Autoloads;
 using Godot;
 
-namespace WSMR.UI.Components;
+namespace UI.Components;
 
 public partial class PopupBox : CanvasLayer
 {

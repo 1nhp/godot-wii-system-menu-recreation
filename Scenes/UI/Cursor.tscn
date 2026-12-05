@@ -65,6 +65,7 @@ CursorShadowSprite = NodePath("Shadow")
 CursorGrabbedSprite = NodePath("CursorGrabbed")
 CursorGrabbedShadowSprite = NodePath("ShadowGrabbed")
 DanceAnimation = NodePath("../DanceAnim/AnimationTree")
+CursorWeight = 32.0
 Colors = ExtResource("2_lofu2")
 Color = "White"
 

@@ -5,7 +5,7 @@
 [ext_resource type="FontFile" uid="uid://cjrava8oc88hk" path="res://Assets/Fonts/CafeSTD.ttf" id="4_ds5ua"]
 [ext_resource type="Theme" uid="uid://bx0rqjc1p5t5b" path="res://Data/Themes/TextGray2.tres" id="4_vpoqq"]
 [ext_resource type="Theme" uid="uid://c0hdjlwwjhvjv" path="res://Data/Themes/TextWhite.tres" id="5_co3cg"]
-[ext_resource type="Script" uid="uid://cdo42w1tganwp" path="res://src/UI/Components/CustomButton.cs" id="5_iyd4f"]
+[ext_resource type="Script" uid="uid://cdo42w1tganwp" path="res://src/UI/Components/Buttons/CustomButton.cs" id="5_iyd4f"]
 [ext_resource type="Theme" uid="uid://bnky6d6gnqujx" path="res://Data/Themes/SettingsHeader.tres" id="7_8qw5m"]
 [ext_resource type="Script" uid="uid://bgqglerkcylxx" path="res://addons/SmoothScroll/smooth_scroll_container.gd" id="8_ds5ua"]
 [ext_resource type="Theme" uid="uid://b441bir40ui0e" path="res://Data/Themes/Button.tres" id="8_vpoqq"]
@@ -13,9 +13,9 @@
 [ext_resource type="Script" uid="uid://b7h0k2h2qwlqv" path="res://addons/SmoothScroll/scroll_damper/expo_scroll_damper.gd" id="9_iyd4f"]
 [ext_resource type="Texture2D" uid="uid://ckdr1lhii8b5o" path="res://Assets/Sprites/Buttons/ToggleButton.svg" id="9_uy3j1"]
 [ext_resource type="Theme" uid="uid://c58nnxr2xxnyj" path="res://Data/Themes/OptionButton.tres" id="11_wksuk"]
-[ext_resource type="Script" uid="uid://cycenjys3g14d" path="res://src/UI/Components/CustomCheckButton.cs" id="12_iyd4f"]
-[ext_resource type="Script" uid="uid://dm2mf2juu0drg" path="res://src/UI/Components/CustomOptionButton.cs" id="12_wksuk"]
-[ext_resource type="Script" uid="uid://c1so8ip50uywj" path="res://src/UI/Components/HoverTextController.cs" id="14_8qw5m"]
+[ext_resource type="Script" uid="uid://cycenjys3g14d" path="res://src/UI/Components/Buttons/CustomCheckButton.cs" id="12_iyd4f"]
+[ext_resource type="Script" uid="uid://dm2mf2juu0drg" path="res://src/UI/Components/Buttons/CustomOptionButton.cs" id="12_wksuk"]
+[ext_resource type="Script" uid="uid://c1so8ip50uywj" path="res://src/UI/Components/Controllers/HoverTextController.cs" id="14_8qw5m"]
 
 [sub_resource type="Resource" id="Resource_ds5ua"]
 script = ExtResource("9_iyd4f")

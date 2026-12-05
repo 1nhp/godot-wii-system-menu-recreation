@@ -1,16 +1,16 @@
 using Godot;
-using System.Threading.Tasks;
-using Core.Managers;
 using UI.Components;
-using Utils;
-using WSMR.Core.Managers;
+using UI.Components.Controllers;
+using Core.Autoloads;
+using Helpers;
+
 
 public partial class SystemSetup05 : SystemMenuController
 {
 	[Export] public ProfileNamesData ProfileNames { get; set; }
 	[Export] private CustomButton RandomNameButton { get; set; }
-	[Export] private CustomEntryField ProfileNameField  { get; set; }
-	[Export] private CustomButton NextButton  { get; set; }
+	[Export] private CustomEntryField ProfileNameField { get; set; }
+	[Export] private CustomButton NextButton { get; set; }
 
 	public override void _Ready()
 	{

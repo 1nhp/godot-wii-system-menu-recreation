@@ -1,6 +1,3 @@
-using System;
-using Godot;
-
 public class AppSaveData
 {
     public int FPS { get; set; } = 60;

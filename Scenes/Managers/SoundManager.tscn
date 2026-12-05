@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c1qw1flexg5ji"]
 
-[ext_resource type="Script" uid="uid://cd7fdt01e2yd2" path="res://src/Core/Managers/SoundManager.cs" id="1_6mkid"]
+[ext_resource type="Script" uid="uid://cmh15warahrje" path="res://src/Core/Autoload/SoundManager.cs" id="1_6mkid"]
 [ext_resource type="AudioStream" uid="uid://bfauiojx4sb0i" path="res://Assets/SFX/ButtonDecide.ogg" id="1_i85mc"]
 [ext_resource type="AudioStream" uid="uid://ck5eumkrv7iow" path="res://Assets/SFX/ButtonCancel.ogg" id="3_3tmmh"]
 [ext_resource type="AudioStream" uid="uid://qc4ri46ulr5v" path="res://Assets/SFX/ButtonHover.ogg" id="3_whrjf"]

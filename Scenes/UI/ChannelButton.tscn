@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cn5valwg20hpm"]
 
 [ext_resource type="Theme" uid="uid://chjaroiurlmde" path="res://Data/Themes/ChannelButton.tres" id="1_24ynk"]
-[ext_resource type="Script" uid="uid://cng03e0288wlv" path="res://src/UI/Components/ChannelButton.cs" id="2_j8abg"]
+[ext_resource type="Script" uid="uid://cng03e0288wlv" path="res://src/UI/Components/Buttons/ChannelButton.cs" id="2_j8abg"]
 [ext_resource type="Texture2D" uid="uid://cna7ce3q53w3d" path="res://Assets/Sprites/SystemMenu/ChannelOutlineMask.svg" id="3_0kwix"]
 
 [node name="ChannelButton" type="Button" unique_id=1808544510]

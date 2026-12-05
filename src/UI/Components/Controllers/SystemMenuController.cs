@@ -1,7 +1,8 @@
 using Godot;
 using System.Threading.Tasks;
+using Core.Autoloads;
 
-namespace UI.Components;
+namespace UI.Components.Controllers;
 
 public partial class SystemMenuController : Control
 {

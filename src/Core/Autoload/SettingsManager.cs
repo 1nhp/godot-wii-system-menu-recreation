@@ -1,6 +1,10 @@
 using Godot;
-namespace WSMR.Core.Managers;
+namespace Core.Autoloads;
+
 using Godot.Collections;
+using Utils;
+using Helpers;
+
 public partial class SettingsManager : Node
 {
     public static SettingsManager Instance { get; private set; }
@@ -13,9 +17,19 @@ public partial class SettingsManager : Node
         LoadAndApplySettings();
     }
 
-    public void LoadSettings()
+    public void LoadSettings() { CurrentSettings = SavingSystem.Load(); }
+    public void SaveSettings() { SavingSystem.Save(CurrentSettings); }
+
+    public void LoadAndApplySettings()
     {
         CurrentSettings = SavingSystem.Load();
+
+        Engine.MaxFps = CurrentSettings.FPS;
+        FPSCounter.Instance.Toggle(CurrentSettings.ShowFramerate);
+        IsVsyncEnabled = CurrentSettings.Vsync;
+        IsFullscreenEnabled = CurrentSettings.Fullscreen;
+
+        ApplyTexturePack(CurrentSettings.CurrentTexturePack);
     }
 
     public void FetchTexturePacks()
@@ -38,10 +52,7 @@ public partial class SettingsManager : Node
         {
             if (dir.CurrentIsDir())
                 continue;
-
-            GD.Print($"Found file: {fileName}");
             TexturePacksList.Add(fileName);
-            GD.Print(TexturePacksList);
         }
 
         dir.ListDirEnd();
@@ -49,47 +60,19 @@ public partial class SettingsManager : Node
 
     public bool ApplyTexturePack(string fileName)
     {
-        if (string.IsNullOrWhiteSpace(fileName))
-            return false;
-
-        string path = $"user://texture_packs/{fileName}";
-
-        if (!FileAccess.FileExists(path))
-        {
-            GD.PushWarning($"Texture pack not found: {path}");
-            return false;
-        }
-
-        bool success = ProjectSettings.LoadResourcePack(path, replaceFiles: true);
+        var success = SafePckLoader.LoadZip($"user://texture_packs/{fileName}");
 
         if (!success)
         {
-            GD.PushWarning($"Failed to load texture pack: {path}");
-            return false;
+            // TODO: Move the notification code somewhere else perhaps an
+            // SignalBus
+            var notification = ObjectHelper.Create<Notification>("Notification", Vector2.Zero, GetTree().CurrentScene.GetPath());
+            notification.Message = "⚠\n Failed to load texture pack \n\n The texture pack that has been checked against, contains code so it was not loaded to keep you safe. \n\n Please download texture packs only from sources you trust.";
+            notification.OneButton = true;
+            notification.UpdateUI();
         }
 
-        CurrentSettings.CurrentTexturePack = fileName;
-        SaveSettings();
-
-        return true;
-    }
-
-    public void SaveSettings()
-    {
-        SavingSystem.Save(CurrentSettings);
-    }
-
-    public void LoadAndApplySettings()
-    {
-        CurrentSettings = SavingSystem.Load();
-
-        Engine.MaxFps = CurrentSettings.FPS;
-        FPSCounter.Instance.Toggle(CurrentSettings.ShowFramerate);
-        IsVsyncEnabled = CurrentSettings.Vsync;
-        IsFullscreenEnabled = CurrentSettings.Fullscreen;
-
-        string path = $"user://texture_packs/{CurrentSettings.CurrentTexturePack}";
-        ProjectSettings.LoadResourcePack(path, replaceFiles: true);
+        return success;
     }
 
     public bool IsVsyncEnabled

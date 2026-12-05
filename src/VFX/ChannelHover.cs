@@ -1,6 +1,6 @@
 using Godot;
 
-namespace WSMR.VFX;
+namespace VFX;
 
 public partial class ChannelHover : Node
 {

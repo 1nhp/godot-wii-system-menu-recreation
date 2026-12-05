@@ -1,0 +1,13 @@
+{
+  "file_scan_exclusions": [
+    "**/.git",
+    "**/.vs",
+    "**/.vscode",
+    "**/bin",
+    "**/obj",
+    "**/packages",
+    "**/*.user",
+    "**/*.suo",
+    "**/*.uid"
+  ]
+}

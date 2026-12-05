@@ -1,0 +1,77 @@
+using Godot;
+using System.Collections.Generic;
+using Utils;
+
+public partial class ChannelSelectorLogic : Node
+{
+	public List<string> ChannelFiles = new List<string>();
+	public Dictionary<string, (string Author, float Version, string Path)> Channels = new();
+
+	public override void _Ready()
+	{
+		FetchChannels();
+		LoadMetadata();
+
+		foreach (var (key, value) in Channels)
+		{
+			GD.Print($"{key} {value.Author} {value.Version} {value.Path}");
+		}
+	}
+
+	public void FetchChannels()
+	{
+		string path = "user://channels/";
+		string[] files = DirAccess.GetFilesAt(path);
+
+		foreach (string fileName in files)
+		{
+			if (fileName.EndsWith(".zip"))
+			{
+				ChannelFiles.Add(fileName);
+			}
+		}
+	}
+
+	public void LoadMetadata()
+	{
+		foreach (string file in ChannelFiles)
+		{
+			string fullZipPath = "user://channels/" + file;
+			string metadataInternalPath = FindMetadataPathInZip(fullZipPath);
+
+			if (!string.IsNullOrEmpty(metadataInternalPath))
+			{
+				ChannelMetadata resource =
+					ZipUtils.LoadResourceFromZip<ChannelMetadata>(
+						fullZipPath,
+						metadataInternalPath
+					);
+
+				string key = resource.ChannelName;
+				Channels[resource.ChannelName] = (resource.Author, resource.Version, fullZipPath);
+			}
+			else
+			{
+				GD.PrintErr($"No metadata.tres found inside {file}");
+			}
+		}
+	}
+
+
+	private string FindMetadataPathInZip(string zipPath)
+	{
+		using var reader = new ZipReader();
+		Error err = reader.Open(zipPath);
+		if (err != Error.Ok) return null;
+
+		foreach (string internalFile in reader.GetFiles())
+		{
+			if (internalFile.EndsWith("metadata.tres"))
+			{
+				return internalFile;
+			}
+		}
+
+		return null;
+	}
+}

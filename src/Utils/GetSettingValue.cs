@@ -1,7 +1,6 @@
-using System;
 using System.Reflection;
-using WSMR.Core.Managers;
-namespace WSMR.Utils;
+using Core.Autoloads;
+namespace Utils;
 
 public static class GetSettingValue
 {
@@ -13,7 +12,7 @@ public static class GetSettingValue
             setting,
             BindingFlags.Public | BindingFlags.Instance
         );
-        
+
         return (T)property.GetValue(settings);
     }
 }

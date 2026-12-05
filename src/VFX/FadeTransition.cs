@@ -1,31 +1,32 @@
 using System.Threading.Tasks;
 using Godot;
-namespace WSMR.VFX;
+namespace VFX;
+
 public partial class FadeTransition : CanvasLayer
 {
-	public static FadeTransition Instance { get; private set; }
+    public static FadeTransition Instance { get; private set; }
 
-	[Export] public AnimationPlayer _animationPlayer;
+    [Export] public AnimationPlayer _animationPlayer;
 
-	public override void _Ready()
-	{
-		Instance = this;
-		Visible = false;
-	}
+    public override void _Ready()
+    {
+        Instance = this;
+        Visible = false;
+    }
 
-	public async Task Fade(float speed = 1)
-	{
-		_animationPlayer.PlayBackwards("FadeAnim");
-		_animationPlayer.SpeedScale = speed;
-		
-		await ToSignal(_animationPlayer, AnimationPlayer.SignalName.AnimationFinished);
-		_animationPlayer.Play("FadeAnim");
-	}
+    public async Task Fade(float speed = 1)
+    {
+        _animationPlayer.PlayBackwards("FadeAnim");
+        _animationPlayer.SpeedScale = speed;
 
-	public async Task FadeOut(float speed = 1)
-	{
-		_animationPlayer.PlayBackwards("FadeAnim");
-		_animationPlayer.SpeedScale = speed;
-		await ToSignal(_animationPlayer, AnimationPlayer.SignalName.AnimationFinished);
-	}
+        await ToSignal(_animationPlayer, AnimationPlayer.SignalName.AnimationFinished);
+        _animationPlayer.Play("FadeAnim");
+    }
+
+    public async Task FadeOut(float speed = 1)
+    {
+        _animationPlayer.PlayBackwards("FadeAnim");
+        _animationPlayer.SpeedScale = speed;
+        await ToSignal(_animationPlayer, AnimationPlayer.SignalName.AnimationFinished);
+    }
 }

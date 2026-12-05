@@ -1,4 +1,4 @@
-using Core.Managers;
+using Core.Autoloads;
 using Godot;
 
 namespace UI.Components;
@@ -7,13 +7,13 @@ public partial class CustomEntryField : LineEdit
 {
     private ComponentAnimator _animator;
 
-    
+
     private bool _skipNextTypingSound;
-    
+
     public override void _Ready()
     {
         _animator = new ComponentAnimator(this);
-        
+
         GuiInput += OnGuiInput;
         TextChanged += _onTextChanged;
         TextChangeRejected += _onTextRejected;
@@ -24,7 +24,7 @@ public partial class CustomEntryField : LineEdit
     {
         if (@event is not InputEventKey key || !key.Pressed || key.Echo)
             return;
-        
+
         if (key.CtrlPressed && key.Keycode == Key.A)
         {
             SoundManager.Instance.PlaySound(
@@ -71,7 +71,7 @@ public partial class CustomEntryField : LineEdit
     private void _onTextRejected(string newText)
     {
         _animator.PlayAnim(ComponentAnimator.Animations.Shake);
-        
+
         SoundManager.Instance.PlaySound(
             "KeyboardCantType",
             0.9f,
@@ -79,7 +79,7 @@ public partial class CustomEntryField : LineEdit
             true
         );
     }
-    
+
     private void _onTextSubmitted(string newText)
     {
         SoundManager.Instance.PlaySound(
@@ -89,5 +89,5 @@ public partial class CustomEntryField : LineEdit
             true
         );
     }
-    
+
 }

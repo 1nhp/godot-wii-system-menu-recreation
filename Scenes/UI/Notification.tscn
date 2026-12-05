@@ -1,104 +1,14 @@
 [gd_scene format=3 uid="uid://dkr6yrmi660vx"]
 
 [ext_resource type="Script" uid="uid://dnsk3bd66s6dt" path="res://src/UI/Components/Notification.cs" id="1_tg7bs"]
-[ext_resource type="Texture2D" uid="uid://cys6ei5clrkd7" path="res://Assets/Sprites/ReferenceImages/0000000100000002_2026-08-12_17-19-20.png" id="2_coavg"]
 [ext_resource type="Texture2D" uid="uid://2kfncidk8txi" path="res://Assets/Sprites/NotificationBG.svg" id="2_tg7bs"]
+[ext_resource type="AnimationLibrary" uid="uid://d25ai3snq7s8q" path="res://Data/Animations/Notification.res" id="2_vmhrt"]
 [ext_resource type="FontFile" uid="uid://bnyxuus7rvhti" path="res://Assets/Fonts/FOT-Greco Std DB.ttf" id="3_sqm8t"]
 [ext_resource type="Theme" uid="uid://7e8ei8rdvfw5" path="res://Data/Themes/Button2.tres" id="4_tg7bs"]
 [ext_resource type="FontFile" uid="uid://cjrava8oc88hk" path="res://Assets/Fonts/CafeSTD.ttf" id="5_oha0j"]
 [ext_resource type="Script" uid="uid://cdo42w1tganwp" path="res://src/UI/Components/Buttons/CustomButton.cs" id="6_uiktq"]
 [ext_resource type="Texture2D" uid="uid://ct5eg70axqam" path="res://Assets/Sprites/Buttons/Button_Outline.svg" id="8_uiktq"]
 [ext_resource type="Script" uid="uid://do0n2t8m2p4uo" path="res://src/UI/Components/RecolorableSprite.cs" id="9_vmhrt"]
-
-[sub_resource type="Animation" id="Animation_n8kpb"]
-resource_name = "AnimOpen"
-length = 0.36666667
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("ColorRect:color")
-tracks/0/interp = 2
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.36666667),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Color(0, 0, 0, 0), Color(0, 0, 0, 0.44313726)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("NotificationBg:offset_transform_position")
-tracks/1/interp = 2
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.33333334, 0.36666667),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 0,
-"values": [Vector2(0, -1000), Vector2(0, -20), Vector2(0, 0)]
-}
-
-[sub_resource type="Animation" id="Animation_tg7bs"]
-resource_name = "AnimOpen"
-length = 0.36666667
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("ColorRect:color")
-tracks/0/interp = 2
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.36666667),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Color(0, 0, 0, 0), Color(0, 0, 0, 0.44313726)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("NotificationBg:offset_transform_position")
-tracks/1/interp = 2
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.33333334, 0.36666667),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 0,
-"values": [Vector2(0, 1000), Vector2(0, 20), Vector2(0, 0)]
-}
-
-[sub_resource type="Animation" id="Animation_0snb7"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("ColorRect:color")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Color(0, 0, 0, 0)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("NotificationBg:offset_transform_position")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(0, 0)]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_0snb7"]
-_data = {
-&"AnimOpen": SubResource("Animation_n8kpb"),
-&"AnimOpenBottom": SubResource("Animation_tg7bs"),
-&"RESET": SubResource("Animation_0snb7")
-}
 
 [node name="Notification" type="Control" unique_id=769442522 node_paths=PackedStringArray("_animPlayer", "_CancelButton", "_ConfirmButton", "_NotificationContainer", "_ButtonsContainer", "_MessageLabel")]
 layout_mode = 3
@@ -110,7 +20,8 @@ grow_vertical = 2
 mouse_filter = 1
 script = ExtResource("1_tg7bs")
 _animPlayer = NodePath("AnimationPlayer")
-AnimationName = "AnimOpenBottom"
+AnimationName = "Notification/AnimOpenBottom"
+CloseAnimationName = "Notification/AnimOpen"
 Message = "The Wii is a video game console released in 2006 by Nintendo and manufactured by foxconn, its main gimmick was the Wiimote with motion controls and a vibrant system menu."
 _CancelButtonText = "Back"
 _ConfirmButtonText = "OK"
@@ -130,13 +41,7 @@ grow_vertical = 2
 color = Color(0, 0, 0, 0)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=252581629]
-libraries/ = SubResource("AnimationLibrary_0snb7")
-
-[node name="000000010000000220260812171920" type="Sprite2D" parent="." unique_id=1193341950]
-visible = false
-position = Vector2(639, 360)
-scale = Vector2(0.76858515, 0.7894737)
-texture = ExtResource("2_coavg")
+libraries/Notification = ExtResource("2_vmhrt")
 
 [node name="NotificationBg" type="TextureRect" parent="." unique_id=730670762]
 layout_mode = 1
@@ -210,11 +115,12 @@ metadata/_custom_type_script = "uid://cdo42w1tganwp"
 
 [node name="Outline" type="TextureRect" parent="NotificationBg/HBoxContainer/Cancel" unique_id=1481912742]
 modulate = Color(0.34901962, 0.75686276, 0.85490197, 1)
-layout_mode = 0
-offset_left = 4.0
-offset_top = 4.0
-offset_right = 336.0
-offset_bottom = 92.0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 texture = ExtResource("8_uiktq")
 expand_mode = 1
 script = ExtResource("9_vmhrt")
@@ -232,11 +138,12 @@ metadata/_custom_type_script = "uid://cdo42w1tganwp"
 
 [node name="Outline" type="TextureRect" parent="NotificationBg/HBoxContainer/OK" unique_id=1678190080]
 modulate = Color(0.34901962, 0.75686276, 0.85490197, 1)
-layout_mode = 0
-offset_left = 4.0
-offset_top = 4.0
-offset_right = 344.0
-offset_bottom = 92.0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 texture = ExtResource("8_uiktq")
 expand_mode = 1
 script = ExtResource("9_vmhrt")

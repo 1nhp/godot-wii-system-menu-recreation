@@ -1,8 +1,7 @@
 using Godot;
 using System;
-using System.Threading.Tasks;
-using Core.Managers;
 using UI.Components;
+using Core.Autoloads;
 
 public partial class Notification : Control
 {
@@ -16,7 +15,7 @@ public partial class Notification : Control
 	[Export(PropertyHint.MultilineText)] public string Message { get; set; }
 	[Export] public string _CancelButtonText { get; set; }
 	[Export] public string _ConfirmButtonText { get; set; }
-	
+
 	[Export] private CustomButton _CancelButton { get; set; }
 	[Export] private CustomButton _ConfirmButton { get; set; }
 	[Export] private TextureRect _NotificationContainer { get; set; }
@@ -32,7 +31,7 @@ public partial class Notification : Control
 	public override void _Ready()
 	{
 		_NotificationContainer.SetMouseBehaviorRecursive(MouseBehaviorRecursiveEnum.Disabled);
-		
+
 		SoundManager.Instance.PlaySound("NotificationOpen");
 		_animPlayer.Play(AnimationName);
 		_animPlayer.AnimationFinished += _onAnimationFinished;
@@ -49,11 +48,11 @@ public partial class Notification : Control
 		_MessageLabel.Text = Message;
 		_CancelButton.Text = _CancelButtonText;
 		_ConfirmButton.Text = _ConfirmButtonText;
-		
+
 		if (OneButton) _CancelButton.Visible = false;
 		if (NoButtons) _ButtonsContainer.Visible = false;
 	}
-	
+
 	private void _onAnimationFinished(StringName animName)
 	{
 		if (!Closing)
@@ -70,6 +69,7 @@ public partial class Notification : Control
 	{
 		_CancelButton.Pressed -= _onCancelPressed;
 		_ConfirmButton.Pressed -= _onConfirmPressed;
+		_animPlayer.AnimationFinished -= _onAnimationFinished;
 	}
 
 	private async void _onButtonPressed(bool response)

@@ -1,72 +1,69 @@
 using System.Reflection;
-using Core.Managers;
+using Core.Autoloads;
 using Godot;
-using UI.Components;
-using WSMR.Core.Managers;
-
-namespace WSMR.UI.Components;
+namespace UI.Components;
 
 public partial class CustomCheckButton : CheckButton
 {
-	private ButtonAnimator _animator;
-	
-	[Export]
-	private string ClickSound { get; set; } = "Click";
-	[Export]
-	private string Setting { get; set; } = "Vsync";
+    private ButtonAnimator _animator;
 
-	public override void _Ready()
-	{
-		_animator = new ButtonAnimator(this);
+    [Export]
+    private string ClickSound { get; set; } = "Click";
+    [Export]
+    private string Setting { get; set; } = "Vsync";
 
-		MouseEntered += OnMouseEntered;
-		MouseExited += OnMouseExited;
-		Pressed += OnPressed;
+    public override void _Ready()
+    {
+        _animator = new ButtonAnimator(this);
 
-		ButtonPressed = GetSettingValue();
-	}
+        MouseEntered += OnMouseEntered;
+        MouseExited += OnMouseExited;
+        Pressed += OnPressed;
 
-	private bool GetSettingValue()
-	{
-		var settings = SettingsManager.Instance.CurrentSettings;
-		var property = typeof(AppSaveData).GetProperty(
-			Setting,
-			BindingFlags.Public | BindingFlags.Instance
-		);
+        ButtonPressed = GetSettingValue();
+    }
 
-		return property.GetValue(settings) is bool value && value;
-	}
-	
-	public override void _ExitTree()
-	{
-		MouseEntered -= OnMouseEntered;
-		MouseExited -= OnMouseExited;
-		Pressed -= OnPressed;
+    private bool GetSettingValue()
+    {
+        var settings = SettingsManager.Instance.CurrentSettings;
+        var property = typeof(AppSaveData).GetProperty(
+            Setting,
+            BindingFlags.Public | BindingFlags.Instance
+        );
 
-		base._ExitTree();
-	}
+        return property.GetValue(settings) is bool value && value;
+    }
 
-	private void OnMouseEntered()
-	{
-		SoundManager.Instance.PlaySound("ButtonHover");
-		_animator.PlayAnim(ButtonAnimator.Animations.Hover);
-	}
+    public override void _ExitTree()
+    {
+        MouseEntered -= OnMouseEntered;
+        MouseExited -= OnMouseExited;
+        Pressed -= OnPressed;
 
-	private void OnMouseExited()
-	{
-		_animator.PlayAnim(ButtonAnimator.Animations.HoverOut);
-	}
+        base._ExitTree();
+    }
 
-	private void OnPressed()
-	{
-		SoundManager.Instance.PlaySound(ClickSound);
-		if (ButtonPressed)
-		{
-			_animator.PlayAnim(ButtonAnimator.Animations.Stretch);
-		}
-		else
-		{
-			_animator.PlayAnim(ButtonAnimator.Animations.StretchOut);
-		}
-	}
+    private void OnMouseEntered()
+    {
+        SoundManager.Instance.PlaySound("ButtonHover");
+        _animator.PlayAnim(ButtonAnimator.Animations.Hover);
+    }
+
+    private void OnMouseExited()
+    {
+        _animator.PlayAnim(ButtonAnimator.Animations.HoverOut);
+    }
+
+    private void OnPressed()
+    {
+        SoundManager.Instance.PlaySound(ClickSound);
+        if (ButtonPressed)
+        {
+            _animator.PlayAnim(ButtonAnimator.Animations.Stretch);
+        }
+        else
+        {
+            _animator.PlayAnim(ButtonAnimator.Animations.StretchOut);
+        }
+    }
 }

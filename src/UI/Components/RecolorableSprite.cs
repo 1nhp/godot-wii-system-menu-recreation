@@ -1,8 +1,5 @@
 using Godot;
-using Microsoft.VisualBasic;
-using System;
-using System.Drawing;
-using WSMR.Core.Managers;
+using Core.Autoloads;
 
 public partial class RecolorableSprite : TextureRect
 {

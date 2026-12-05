@@ -1,24 +1,19 @@
 using System;
+using System.Diagnostics;
 using Godot;
-namespace WSMR.Helpers;
 
-public partial class RebootProgram : Node
+namespace Helpers;
+
+public static class RebootProgram
 {
-    public static RebootProgram Instance { get; set; }
-
-    public override void _Ready()
-    {
-        Instance = this;
-    }
-
-    public void Reboot()
+    public static void Reboot()
     {
         string execPath = OS.GetExecutablePath();
         long pid = OS.CreateProcess(execPath, Array.Empty<string>());
 
-        if (pid > 0)
-            GetTree().Quit();
-        else
-            GD.PushError("Failed to restart application.");
+        if (pid != -1)
+        {
+            Process.GetCurrentProcess().Kill();
+        }
     }
 }

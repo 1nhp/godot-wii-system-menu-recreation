@@ -7,7 +7,7 @@ public class ComponentAnimator
     private readonly Control _target;
     private readonly Vector2 _originalPosition;
 
-    private Tween? _tween;
+    private Tween _tween;
 
     public ComponentAnimator(Control target)
     {

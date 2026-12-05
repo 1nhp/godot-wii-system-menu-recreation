@@ -1,71 +1,68 @@
-using Core.Managers;
+using Core.Autoloads;
 using Godot;
-using Utils;
-using WSMR.Core.Managers;
-using WSMR.UI.Components;
-using WSMR.UI.Scenes;
-using WSMR.VFX;
+using VFX;
+using Helpers;
 
 namespace UI.Components;
 
 [GlobalClass]
 public partial class ChannelButton : PopupButtonHandler
 {
-	private ButtonAnimator _animator;
-	private ChannelHover _channelHover;
+    private ButtonAnimator _animator;
+    private ChannelHover _channelHover;
 
-	[Export] private string ClickSound;
+    [Export] private string ClickSound;
 
-	public override void _Ready()
-	{
-		MouseEntered += OnMouseEntered;
-		MouseExited += OnMouseChannelExited;
-		Pressed += OnPressed;
-	}
+    public override void _Ready()
+    {
+        MouseEntered += OnMouseEntered;
+        MouseExited += OnMouseChannelExited;
+        Pressed += OnPressed;
+    }
 
-	public override void _ExitTree()
-	{
-		MouseEntered -= OnMouseEntered;
-		MouseExited -= OnMouseChannelExited;
-		Pressed -= OnPressed;
+    public override void _ExitTree()
+    {
+        MouseEntered -= OnMouseEntered;
+        MouseExited -= OnMouseChannelExited;
+        Pressed -= OnPressed;
 
-		if (GodotObject.IsInstanceValid(_channelHover))
-		{
-			_channelHover.QueueFree();
-			_channelHover = null;
-		}
+        if (GodotObject.IsInstanceValid(_channelHover))
+        {
+            _channelHover.QueueFree();
+            _channelHover = null;
+        }
 
-		base._ExitTree();
-	}
+        base._ExitTree();
+    }
 
-	private void OnMouseEntered()
-	{
-		SoundManager.Instance.PlaySound("ButtonHover");
+    private void OnMouseEntered()
+    {
+        SoundManager.Instance.PlaySound("ButtonHover");
 
-		if (GodotObject.IsInstanceValid(_channelHover))
-		{
-			_channelHover.AnimPlayer.Play("ChannelHover/Show");
-			return;
-		}
+        if (GodotObject.IsInstanceValid(_channelHover))
+        {
+            _channelHover.AnimPlayer.Play("ChannelHover/Show");
+            return;
+        }
 
-		_channelHover = ObjectHelper.Create<ChannelHover>(
-			"ChannelHover",
-			GlobalPosition,
-			GetPath()
-		);
-	}
+        _channelHover = ObjectHelper.Create<ChannelHover>(
+            "ChannelHover",
+            GlobalPosition,
+            GetPath()
+        );
+    }
 
-	private void OnMouseChannelExited()
-	{
-		if (!GodotObject.IsInstanceValid(_channelHover))
-			return;
+    private void OnMouseChannelExited()
+    {
+        if (!IsInstanceValid(_channelHover))
+            return;
 
-		_channelHover.AnimPlayer.Play("ChannelHover/Hide");
-		base.OnMouseExited();
-	}
+        _channelHover.AnimPlayer.Play("ChannelHover/Hide");
+        base.OnMouseExited();
+    }
 
-	private void OnPressed()
-	{
-		SoundManager.Instance.PlaySound(ClickSound);
-	}
+    private void OnPressed()
+    {
+        SoundManager.Instance.PlaySound(ClickSound);
+    }
 }

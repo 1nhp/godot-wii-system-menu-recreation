@@ -21,7 +21,6 @@
 [ext_resource type="Script" uid="uid://c7se48qvur123" path="res://src/UI/Widgets/Clock.cs" id="17_nmh87"]
 [ext_resource type="FontFile" uid="uid://dmvpretuujspn" path="res://Assets/Fonts/Digital-7.ttf" id="17_rvotc"]
 [ext_resource type="Script" uid="uid://dpo2ylay7wsbk" path="res://src/discord_rpc_listener.gd" id="20_tgqo7"]
-[ext_resource type="Script" uid="uid://dt3ho2phlym7d" path="res://src/Core/Handlers/ChannelHandler.cs" id="21_x4cv8"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_tgqo7"]
 shader = ExtResource("15_qroc0")
@@ -378,6 +377,7 @@ theme_override_font_sizes/font_size = 40
 icon = ExtResource("8_wc5hv")
 icon_alignment = 1
 script = ExtResource("13_1tplj")
+ShowPopup = true
 metadata/_custom_type_script = "uid://cdo42w1tganwp"
 
 [node name="WiiButtonShadow" type="TextureRect" parent="Board/LeftButtons/HolderLeft/WiiButton" unique_id=1485494512]
@@ -485,9 +485,7 @@ TimeLabel = NodePath("../../Channels/BG1_Top/Clock/Time")
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1287828994]
 libraries/SystemMenu = ExtResource("14_tgqo7")
 
-[node name="ChannelHandler" type="Node" parent="." unique_id=1945071579 node_paths=PackedStringArray("ChannelGrid")]
-script = ExtResource("21_x4cv8")
-ChannelGrid = NodePath("../Channels/ChannelsContainer/ChannelsGrid")
+[node name="ChannelHandler" type="Node" parent="." unique_id=1945071579]
 
 [node name="Channels" type="CanvasLayer" parent="." unique_id=1098928144]
 layer = 0
