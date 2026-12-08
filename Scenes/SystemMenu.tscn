@@ -212,6 +212,7 @@ theme_override_font_sizes/font_size = 40
 icon = ExtResource("12_6qwiw")
 icon_alignment = 1
 script = ExtResource("13_1tplj")
+ShowPopup = true
 metadata/_custom_type_script = "uid://cdo42w1tganwp"
 
 [node name="WiiMailButtonShadow" type="TextureRect" parent="Board/RightButtons/HolderRight/WiiBoardButton" unique_id=1645587489]
@@ -586,16 +587,13 @@ layout_mode = 3
 anchors_preset = 0
 
 [node name="EmptyChannelsGrid" type="GridContainer" parent="Channels/ChannelsContainer" unique_id=192101523]
-z_index = 1
-layout_mode = 1
-anchors_preset = 4
-anchor_top = 0.5
-anchor_bottom = 0.5
+layout_mode = 0
 offset_left = 100.0
 offset_top = 58.0
 offset_right = 4425.0
-offset_bottom = 554.0
+offset_bottom = 508.0
 grow_vertical = 2
+mouse_filter = 0
 theme_override_constants/h_separation = 11
 theme_override_constants/v_separation = 15
 columns = 16
@@ -745,7 +743,7 @@ layout_mode = 2
 layout_mode = 2
 
 [node name="ChannelsGrid" type="FlowContainer" parent="Channels/ChannelsContainer" unique_id=1246424660]
-z_index = 1
+z_index = 9
 layout_mode = 1
 anchors_preset = 4
 anchor_top = 0.5
@@ -755,9 +753,18 @@ offset_top = 58.0
 offset_right = 4448.0
 offset_bottom = 554.0
 grow_vertical = 2
+mouse_filter = 2
 theme_override_constants/h_separation = 11
 theme_override_constants/v_separation = 15
 vertical = true
+
+[node name="ChannelsGrid2" type="Control" parent="Channels/ChannelsContainer" unique_id=954334561]
+anchors_preset = 0
+offset_left = 100.0
+offset_top = 58.0
+offset_right = 1279.0
+offset_bottom = 503.0
+mouse_filter = 2
 
 [node name="DiscordRPCListener" type="Node" parent="." unique_id=1113007689]
 script = ExtResource("20_tgqo7")

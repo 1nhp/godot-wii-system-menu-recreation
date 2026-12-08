@@ -16,13 +16,15 @@ public partial class ChannelSelectorUI : Node
     [Export] public string CloseAnimationName { get; set; } = "AnimOpen";
     [Export] private TextureRect _window { get; set; }
 
+    [Export] public Vector2 ButtonPosition = new Vector2(0, 0);
+
     public bool Closing;
 
     public override void _Ready()
     {
-        _animPlayer.Play(AnimationName);
         _animPlayer.AnimationFinished += _onAnimationFinished;
         _closeButton.Pressed += _onCloseButtonPressed;
+        _animPlayer.Play(AnimationName);
         CreateChannels();
     }
 
@@ -45,22 +47,22 @@ public partial class ChannelSelectorUI : Node
         }
         else
         {
-            QueueFree();
+            GetParent().QueueFree();
         }
     }
 
     public async void CloseMenu()
     {
+        Closing = true;
         _window.SetMouseBehaviorRecursive(Control.MouseBehaviorRecursiveEnum.Disabled);
         await ToSignal(GetTree().CreateTimer(0.2), SceneTreeTimer.SignalName.Timeout);
-        Closing = true;
         _animPlayer.PlayBackwards(CloseAnimationName);
         await ToSignal(GetTree().CreateTimer(0.5), SceneTreeTimer.SignalName.Timeout);
     }
 
     public void CreateChannels()
     {
-        foreach (var (key, value) in ChannelSelectorLogic.Channels)
+        foreach (var (name, value) in ChannelSelectorLogic.Channels)
         {
             var ChannelSelectorModal = ObjectHelper.Create<Control>("ChannelSelectorModal", new Vector2(0, 0), ChannelsContainer.GetPath());
             var label = ChannelSelectorModal.GetNode<Panel>("Panel").GetNode<Label>("Name");
@@ -68,17 +70,18 @@ public partial class ChannelSelectorUI : Node
             var label3 = ChannelSelectorModal.GetNode<Panel>("Panel").GetNode<Label>("Version");
             var placeButton = ChannelSelectorModal.GetNode<Panel>("Panel").GetNode<CustomButton>("PlaceButton");
             placeButton.SetMeta("channel_path", value.Path);
-            placeButton.Pressed += () => _placeButtonPressed(placeButton);
+            placeButton.Pressed += () => _placeButtonPressed(placeButton, value.Path, name);
 
-            label.Text = key;
+            label.Text = name;
             label2.Text = value.Author;
             label3.Text = value.Version.ToString();
         }
     }
 
-    private void _placeButtonPressed(CustomButton button)
+    private void _placeButtonPressed(CustomButton button, string path, string name)
     {
         CloseMenu();
-        button.Pressed -= () => _placeButtonPressed(button);
+        button.Pressed -= () => _placeButtonPressed(button, name, path);
+        ChannelManager.Instance.LoadAndPlaceChannel(path, name, ButtonPosition);
     }
 }

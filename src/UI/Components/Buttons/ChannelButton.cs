@@ -18,6 +18,7 @@ public partial class ChannelButton : PopupButtonHandler
         MouseEntered += OnMouseEntered;
         MouseExited += OnMouseChannelExited;
         Pressed += OnPressed;
+        base._Ready();
     }
 
     public override void _ExitTree()

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cuhnsf4bba2m2"]
 
 [ext_resource type="Theme" uid="uid://chjaroiurlmde" path="res://Data/Themes/ChannelButton.tres" id="1_a0mge"]
+[ext_resource type="Script" uid="uid://ustpkjxwbekt" path="res://src/UI/Components/Buttons/EmptyChannel.cs" id="2_ku38g"]
 [ext_resource type="Texture2D" uid="uid://cna7ce3q53w3d" path="res://Assets/Sprites/SystemMenu/ChannelOutlineMask.svg" id="3_4rmi6"]
 [ext_resource type="Texture2D" uid="uid://c51ris8i31wvo" path="res://Assets/Sprites/Icons/WiiLogo.svg" id="4_0i6d6"]
 [ext_resource type="Texture2D" uid="uid://wuehhleypg0t" path="res://Assets/Sprites/Scanline.svg" id="5_4rmi6"]
@@ -23,8 +24,15 @@ custom_minimum_size = Vector2(260, 140)
 custom_maximum_size = Vector2(260, 140)
 offset_right = 260.0
 offset_bottom = 140.0
+pivot_offset = Vector2(130, 70)
 offset_transform_enabled = true
+mouse_filter = 1
 theme = ExtResource("1_a0mge")
+script = ExtResource("2_ku38g")
+ClickSound = "Click"
+_popupOffset = Vector2(0, 90)
+PopupText = "Place channel"
+ShowPopup = true
 
 [node name="Mask" type="TextureRect" parent="." unique_id=1313454691]
 self_modulate = Color(0.94369775, 0.9436977, 0.94369763, 1)
@@ -35,7 +43,7 @@ offset_left = 2.0
 offset_top = 2.3931065
 offset_right = 258.15848
 offset_bottom = 134.69234
-pivot_offset = Vector2(127.26755, 60.89238)
+pivot_offset = Vector2(128, 66.606895)
 mouse_filter = 2
 texture = ExtResource("3_4rmi6")
 expand_mode = 1

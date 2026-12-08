@@ -77,7 +77,7 @@ bus = &"Sounds"
 [node name="NotificationOpen" type="AudioStreamPlayer" parent="." unique_id=1685331837]
 stream = ExtResource("6_yvryh")
 volume_db = -3.648
-bus = &"Reverb Low"
+bus = &"Reverb High"
 
 [node name="KeyboardType" type="AudioStreamPlayer" parent="." unique_id=1655310707]
 stream = ExtResource("8_gv4pr")

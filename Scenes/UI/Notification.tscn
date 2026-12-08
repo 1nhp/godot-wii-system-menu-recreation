@@ -10,14 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://ct5eg70axqam" path="res://Assets/Sprites/Buttons/Button_Outline.svg" id="8_uiktq"]
 [ext_resource type="Script" uid="uid://do0n2t8m2p4uo" path="res://src/UI/Components/RecolorableSprite.cs" id="9_vmhrt"]
 
-[node name="Notification" type="Control" unique_id=769442522 node_paths=PackedStringArray("_animPlayer", "_CancelButton", "_ConfirmButton", "_NotificationContainer", "_ButtonsContainer", "_MessageLabel")]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 1
+[node name="Notification" type="CanvasLayer" unique_id=1130615989 node_paths=PackedStringArray("_animPlayer", "_CancelButton", "_ConfirmButton", "_NotificationContainer", "_ButtonsContainer", "_MessageLabel")]
 script = ExtResource("1_tg7bs")
 _animPlayer = NodePath("AnimationPlayer")
 AnimationName = "Notification/AnimOpenBottom"
@@ -32,7 +25,6 @@ _ButtonsContainer = NodePath("NotificationBg/HBoxContainer")
 _MessageLabel = NodePath("NotificationBg/Name")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1786406313]
-layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -44,7 +36,6 @@ color = Color(0, 0, 0, 0)
 libraries/Notification = ExtResource("2_vmhrt")
 
 [node name="NotificationBg" type="TextureRect" parent="." unique_id=730670762]
-layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -58,6 +49,7 @@ grow_horizontal = 2
 grow_vertical = 2
 pivot_offset = Vector2(392, 280)
 offset_transform_enabled = true
+offset_transform_position = Vector2(0, -1000)
 texture = ExtResource("2_tg7bs")
 expand_mode = 1
 

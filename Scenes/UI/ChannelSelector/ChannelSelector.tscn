@@ -20,17 +20,10 @@ script = ExtResource("11_yw3dx")
 [sub_resource type="Resource" id="Resource_yw3dx"]
 script = ExtResource("11_yw3dx")
 
-[node name="ChannelSelector" type="Control" unique_id=769442522]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 1
+[node name="ChannelSelector" type="CanvasLayer" unique_id=1937299790]
+layer = 9
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1786406313]
-layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -42,7 +35,6 @@ color = Color(0, 0, 0, 0)
 libraries/ChannelSelector = ExtResource("1_hxhko")
 
 [node name="Window" type="TextureRect" parent="." unique_id=730670762]
-layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5

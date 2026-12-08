@@ -7,6 +7,7 @@ script = ExtResource("1_gt5kf")
 Object = Dictionary[String, String]({
 "ChannelButton": "res://Scenes/UI/ChannelButton.tscn",
 "ChannelHover": "res://Scenes/Effects/ChannelHover.tscn",
+"ChannelSelector": "res://Scenes/UI/ChannelSelector/ChannelSelector.tscn",
 "ChannelSelectorModal": "res://Scenes/UI/ChannelSelector/ChannelModal.tscn",
 "Notification": "res://Scenes/UI/Notification.tscn",
 "Popup": "res://Scenes/UI/PopupBox.tscn"

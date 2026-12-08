@@ -15,13 +15,9 @@ colors = PackedColorArray(0.11764706, 0.11764706, 0.11764706, 1, 1, 1, 1, 1)
 gradient = SubResource("Gradient_8x6pj")
 width = 1
 
-[node name="ChannelModal" type="Control" unique_id=1696253190]
+[node name="ChannelModal" type="Control" unique_id=1687286228]
 layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+anchors_preset = 0
 
 [node name="Panel" type="Panel" parent="." unique_id=291017765]
 self_modulate = Color(1, 1, 1, 0)

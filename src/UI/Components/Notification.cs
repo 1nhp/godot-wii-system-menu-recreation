@@ -3,7 +3,7 @@ using System;
 using UI.Components;
 using Core.Autoloads;
 
-public partial class Notification : Control
+public partial class Notification : CanvasLayer
 {
 	[Export] private AnimationPlayer _animPlayer { get; set; }
 	[Export] public string AnimationName { get; set; } = "AnimOpen";
@@ -30,7 +30,7 @@ public partial class Notification : Control
 
 	public override void _Ready()
 	{
-		_NotificationContainer.SetMouseBehaviorRecursive(MouseBehaviorRecursiveEnum.Disabled);
+		_NotificationContainer.SetMouseBehaviorRecursive(Control.MouseBehaviorRecursiveEnum.Disabled);
 
 		SoundManager.Instance.PlaySound("NotificationOpen");
 		_animPlayer.Play(AnimationName);
@@ -57,7 +57,7 @@ public partial class Notification : Control
 	{
 		if (!Closing)
 		{
-			_NotificationContainer.SetMouseBehaviorRecursive(MouseBehaviorRecursiveEnum.Enabled);
+			_NotificationContainer.SetMouseBehaviorRecursive(Control.MouseBehaviorRecursiveEnum.Enabled);
 		}
 		else
 		{
@@ -74,7 +74,7 @@ public partial class Notification : Control
 
 	private async void _onButtonPressed(bool response)
 	{
-		_NotificationContainer.SetMouseBehaviorRecursive(MouseBehaviorRecursiveEnum.Disabled);
+		_NotificationContainer.SetMouseBehaviorRecursive(Control.MouseBehaviorRecursiveEnum.Disabled);
 		await ToSignal(GetTree().CreateTimer(0.2), SceneTreeTimer.SignalName.Timeout);
 		_animPlayer.PlayBackwards(CloseAnimationName);
 		await ToSignal(GetTree().CreateTimer(0.5), SceneTreeTimer.SignalName.Timeout);

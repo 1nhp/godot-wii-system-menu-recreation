@@ -16,7 +16,7 @@ public partial class PopupButtonHandler : Button
 	public override void _Ready()
 	{
 		PopupBoxManager = new PopupBoxManager();
-		AddChild(PopupBoxManager); // Required so the node enters the scene tree
+		AddChild(PopupBoxManager);
 		MouseExited += OnMouseExited;
 	}
 
@@ -31,7 +31,8 @@ public partial class PopupButtonHandler : Button
 			}
 			else
 			{
-				PopupBoxManager.Create(GlobalPosition - _popupOffset, PopupText);
+				Vector2 buttonCenter = GlobalPosition + _popupOffset + (Size / 2.0f);
+				PopupBoxManager.Create(buttonCenter, PopupText);
 			}
 		}
 	}
@@ -39,7 +40,8 @@ public partial class PopupButtonHandler : Button
 	public void OnMouseExited()
 	{
 		if (!ShowPopup) return;
-		PopupBoxManager.Remove();
+		Vector2 buttonCenter = GlobalPosition + _popupOffset + (Size / 2.0f);
+		PopupBoxManager.Remove(buttonCenter);
 		_hoverTime = 0;
 	}
 

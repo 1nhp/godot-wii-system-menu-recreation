@@ -38,6 +38,7 @@ SettingsManager="*uid://du7awvvhxewwn"
 Globals="*uid://qvdqr0unu0cc"
 SoundManager="*uid://c1qw1flexg5ji"
 SavingSystem="*uid://bkksimn4fh40p"
+ChannelManager="*uid://b4on714e7kytn"
 
 [display]
 
