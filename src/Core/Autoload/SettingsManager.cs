@@ -4,11 +4,11 @@ namespace Core.Autoloads;
 using Godot.Collections;
 using Utils;
 using Helpers;
+using Core.Autoloads;
 
 public partial class SettingsManager : Node
 {
     public static SettingsManager Instance { get; private set; }
-    public AppSaveData CurrentSettings { get; private set; } = new AppSaveData();
     public Array<string> TexturePacksList { get; private set; } = new();
 
     public override void _Ready()
@@ -17,19 +17,19 @@ public partial class SettingsManager : Node
         LoadAndApplySettings();
     }
 
-    public void LoadSettings() { CurrentSettings = SavingSystem.Load(); }
-    public void SaveSettings() { SavingSystem.Save(CurrentSettings); }
+    public void LoadSettings() { Globals.Savedata = SavingSystem.Load(); }
+    public void SaveSettings() { SavingSystem.Save(Globals.Savedata); }
 
     public void LoadAndApplySettings()
     {
-        CurrentSettings = SavingSystem.Load();
+        Globals.Savedata = SavingSystem.Load();
 
-        Engine.MaxFps = CurrentSettings.FPS;
-        FPSCounter.Instance.Toggle(CurrentSettings.ShowFramerate);
-        IsVsyncEnabled = CurrentSettings.Vsync;
-        IsFullscreenEnabled = CurrentSettings.Fullscreen;
+        Engine.MaxFps = Globals.Savedata.FPS;
+        FPSCounter.Instance.Toggle(Globals.Savedata.ShowFramerate);
+        IsVsyncEnabled = Globals.Savedata.Vsync;
+        IsFullscreenEnabled = Globals.Savedata.Fullscreen;
 
-        ApplyTexturePack(CurrentSettings.CurrentTexturePack);
+        ApplyTexturePack(Globals.Savedata.CurrentTexturePack);
     }
 
     public void FetchTexturePacks()
@@ -67,7 +67,7 @@ public partial class SettingsManager : Node
             // TODO: Move the notification code somewhere else perhaps an
             // SignalBus
             var notification = ObjectHelper.Create<Notification>("Notification", Vector2.Zero, GetTree().CurrentScene.GetPath());
-            notification.Message = "⚠\n Failed to load texture pack \n\n The texture pack that has been checked against, contains code so it was not loaded to keep you safe. \n\n Please download texture packs only from sources you trust.";
+            notification.Message = Tr("notification_message_malicious_pack");
             notification.OneButton = true;
             notification.UpdateUI();
         }

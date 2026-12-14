@@ -3,11 +3,15 @@ using System;
 
 public partial class Clock : Node
 {
-	[Export] public Label DateLabel {get; set;}
-	[Export] public RichTextLabel TimeLabel {get; set;}
+	[Export] public Label DateLabel { get; set; }
+	[Export] public RichTextLabel TimeLabel { get; set; }
+	[Export] public RichTextLabel TimeDot { get; set; }
 
-	public override void _Ready(){
+
+	public override void _Ready()
+	{
 		_UpdateDate();
+		TimeDot.Text = "[pulse freq=2 color=#ffffff00]:[/pulse]";
 	}
 
 	public async void _UpdateDate()

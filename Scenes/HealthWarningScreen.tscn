@@ -41,13 +41,7 @@ theme_override_constants/line_separation = 6
 theme_override_font_sizes/normal_font_size = 42
 theme_override_font_sizes/bold_font_size = 42
 bbcode_enabled = true
-text = "[font_size=58][color=white]⚠[color=white][font_size=44][b]WARNING-HEALTH AND SAFETY[/b][/font_size]
-[font_size=34]
-BEFORE PLAYING, READ YOUR OPERATIONS MANUAL FOR IMPORTANT INFORMATION ABOUT YOUR HEALTH AND SAFETY.
-
-[font_size=27]Also online at[font_size=33]
-www.nintendo.com/healthsafety/
-[font_size=37]"
+text = "health_warning_screen"
 horizontal_alignment = 1
 
 [node name="ContinueText" type="RichTextLabel" parent="." unique_id=1382932172]
@@ -69,7 +63,7 @@ theme_override_constants/line_separation = 6
 theme_override_font_sizes/normal_font_size = 42
 theme_override_font_sizes/bold_font_size = 42
 bbcode_enabled = true
-text = "[font=res://Assets/Fonts/CafeSTD.ttf][pulse freq=2.5 color=#0000]Press  to continue.[/pulse][/font]"
+text = "health_warning_screen_press_a"
 horizontal_alignment = 1
 
 [node name="Screenshot20261007164839" type="Sprite2D" parent="." unique_id=1175543420]

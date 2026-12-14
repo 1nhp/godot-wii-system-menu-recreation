@@ -1,6 +1,8 @@
 using Godot;
 using System.Collections.Generic;
 using Utils;
+using Helpers;
+using UI.Components;
 
 public partial class ChannelSelectorLogic : Node
 {
@@ -11,11 +13,6 @@ public partial class ChannelSelectorLogic : Node
 	{
 		FetchChannels();
 		LoadMetadata();
-
-		foreach (var (key, value) in Channels)
-		{
-			GD.Print($"{key} {value.Author} {value.Version} {value.Path}");
-		}
 	}
 
 	public void FetchChannels()
@@ -73,5 +70,32 @@ public partial class ChannelSelectorLogic : Node
 		}
 
 		return null;
+	}
+
+	public bool PlaceButtonPressed(string name, string author, float version, string path, Vector2 position)
+	{
+		var error = ChannelManager.Instance.LoadAndPlaceChannel(path, name, position);
+		if (error == false)
+		{
+			var notification = ObjectHelper.Create<Notification>("Notification", Vector2.Zero, GetTree().CurrentScene.GetPath());
+			notification.Message = Tr("notification_message_malicious_channel");
+			notification.OneButton = true;
+			notification.UpdateUI();
+		}
+		else
+		{
+			ChannelManager.SaveChannelError saveError = ChannelManager.Instance.SaveChannel(name, author, version, path, position);
+
+			if (saveError == ChannelManager.SaveChannelError.ChannelExists)
+			{
+				var notification = ObjectHelper.Create<Notification>("Notification", Vector2.Zero, GetTree().CurrentScene.GetPath());
+				notification.Message = Tr("notification_message_channel_exists");
+				notification.OneButton = true;
+				notification.UpdateUI();
+				return false;
+			}
+			return true;
+		}
+		return true;
 	}
 }

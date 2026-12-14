@@ -5,7 +5,7 @@
 [ext_resource type="FontFile" uid="uid://cjrava8oc88hk" path="res://Assets/Fonts/CafeSTD.ttf" id="2_tv04y"]
 [ext_resource type="Theme" uid="uid://ddicqe7g5g0qf" path="res://Data/Themes/ToggleButton.tres" id="3_52dow"]
 [ext_resource type="PackedScene" uid="uid://cd2ls8houwwfx" path="res://Scenes/UI/SelectionHighlight.tscn" id="5_45ic8"]
-[ext_resource type="Script" uid="uid://cdo42w1tganwp" path="res://src/UI/Components/CustomButton.cs" id="5_v1h3l"]
+[ext_resource type="Script" uid="uid://cdo42w1tganwp" path="res://src/UI/Components/Buttons/CustomButton.cs" id="5_v1h3l"]
 [ext_resource type="Theme" uid="uid://bnky6d6gnqujx" path="res://Data/Themes/SettingsHeader.tres" id="7_j6drl"]
 [ext_resource type="Theme" uid="uid://bx0rqjc1p5t5b" path="res://Data/Themes/TextGray2.tres" id="8_pioln"]
 [ext_resource type="Theme" uid="uid://b441bir40ui0e" path="res://Data/Themes/Button.tres" id="9_pioln"]
@@ -68,7 +68,7 @@ script = ExtResource("5_v1h3l")
 ClickSound = "ButtonToggled"
 metadata/_custom_type_script = "uid://cdo42w1tganwp"
 
-[node name="Francais" type="Button" parent="Buttons" unique_id=424652781]
+[node name="Русский" type="Button" parent="Buttons" unique_id=424652781]
 custom_minimum_size = Vector2(128, 96)
 layout_mode = 0
 offset_left = -276.0
@@ -81,25 +81,25 @@ theme = ExtResource("3_52dow")
 theme_override_colors/font_color = Color(0.21568628, 0.21568628, 0.21568628, 1)
 theme_override_fonts/font = ExtResource("2_tv04y")
 theme_override_font_sizes/font_size = 40
-text = "Francais"
+text = "Русский"
 script = ExtResource("5_v1h3l")
 ClickSound = "ButtonToggled"
 metadata/_custom_type_script = "uid://cdo42w1tganwp"
 
-[node name="Espanol" type="Button" parent="Buttons" unique_id=984921502]
+[node name="Український" type="Button" parent="Buttons" unique_id=2095077956]
 custom_minimum_size = Vector2(128, 96)
 layout_mode = 0
 offset_left = -276.0
-offset_top = 93.0
+offset_top = 92.0
 offset_right = 316.0
-offset_bottom = 189.0
-pivot_offset = Vector2(296, 47)
+offset_bottom = 188.0
+pivot_offset = Vector2(296, 48)
 offset_transform_enabled = true
 theme = ExtResource("3_52dow")
 theme_override_colors/font_color = Color(0.21568628, 0.21568628, 0.21568628, 1)
 theme_override_fonts/font = ExtResource("2_tv04y")
 theme_override_font_sizes/font_size = 40
-text = "Espanol"
+text = "Український"
 script = ExtResource("5_v1h3l")
 ClickSound = "ButtonToggled"
 metadata/_custom_type_script = "uid://cdo42w1tganwp"
@@ -136,7 +136,7 @@ grow_vertical = 2
 theme = ExtResource("8_pioln")
 theme_override_constants/line_spacing = -5
 theme_override_font_sizes/font_size = 32
-text = "Language"
+text = "SystemSetup03_section_language"
 horizontal_alignment = 1
 
 [node name="Confirm" type="Button" parent="." unique_id=1545983929]
@@ -157,7 +157,7 @@ offset_transform_enabled = true
 theme = ExtResource("9_pioln")
 theme_override_colors/font_color = Color(0.21568628, 0.21568628, 0.21568628, 1)
 theme_override_fonts/font = ExtResource("2_tv04y")
-text = "Confirm"
+text = "confirm_button"
 script = ExtResource("5_v1h3l")
 metadata/_custom_type_script = "uid://cdo42w1tganwp"
 
@@ -177,7 +177,7 @@ theme = ExtResource("9_pioln")
 theme_override_colors/font_color = Color(0.21568628, 0.21568628, 0.21568628, 1)
 theme_override_fonts/font = ExtResource("2_tv04y")
 theme_override_font_sizes/font_size = 40
-text = "Back"
+text = "back_button"
 script = ExtResource("5_v1h3l")
 ClickSound = "ButtonCancel"
 metadata/_custom_type_script = "uid://cdo42w1tganwp"

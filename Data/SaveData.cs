@@ -1,3 +1,8 @@
+using System.Collections.Generic;
+using Godot;
+
+public record Channels(string Author, float Version, string Path, Vector2 Position);
+
 public class AppSaveData
 {
     public int FPS { get; set; } = 60;
@@ -8,5 +13,5 @@ public class AppSaveData
     public int SpriteResolutionSelected { get; set; } = 0;
     public int FrameRateSelected { get; set; } = 0;
     public string CurrentTexturePack { get; set; } = "";
-
+    public Dictionary<string, Channels> Channels { get; set; } = new();
 }

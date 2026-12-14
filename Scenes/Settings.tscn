@@ -1,0 +1,171 @@
+[gd_scene format=3 uid="uid://sfqeojucmjxh"]
+
+[ext_resource type="Script" uid="uid://b35cn1lvtg8ig" path="res://src/UI/Scenes/Settings.cs" id="1_ipgag"]
+[ext_resource type="Texture2D" uid="uid://df7gcy4aa5wy6" path="res://Assets/Sprites/Backgrounds/SetupBG2.svg" id="2_flfri"]
+[ext_resource type="Theme" uid="uid://b441bir40ui0e" path="res://Data/Themes/Button.tres" id="3_mjqtt"]
+[ext_resource type="Theme" uid="uid://bx0rqjc1p5t5b" path="res://Data/Themes/TextGray2.tres" id="6_4scpd"]
+[ext_resource type="Theme" uid="uid://c0eh16o87mhu3" path="res://Data/Themes/TextGray.tres" id="7_ipgag"]
+[ext_resource type="Theme" uid="uid://bnky6d6gnqujx" path="res://Data/Themes/SettingsHeader.tres" id="8_efosg"]
+[ext_resource type="FontFile" uid="uid://cjrava8oc88hk" path="res://Assets/Fonts/CafeSTD.ttf" id="9_r7lrj"]
+[ext_resource type="Script" uid="uid://cdo42w1tganwp" path="res://src/UI/Components/Buttons/CustomButton.cs" id="11_gy1si"]
+[ext_resource type="Script" uid="uid://dpo2ylay7wsbk" path="res://src/discord_rpc_listener.gd" id="21_s0fy2"]
+
+[sub_resource type="Animation" id="Animation_ppjuv"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Back:offset_transform_position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_ipgag"]
+resource_name = "slide_in"
+length = 0.42
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Back:offset_transform_position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.28500003),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 150), Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_646k0"]
+_data = {
+&"RESET": SubResource("Animation_ppjuv"),
+&"slide_in": SubResource("Animation_ipgag")
+}
+
+[node name="Settings" type="Control" unique_id=472227920 node_paths=PackedStringArray("BackButton", "ConfirmButton")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ipgag")
+BackButton = NodePath("Back")
+ConfirmButton = NodePath("Confirm")
+SceneAnimation = 1
+TransitionSpeed = 4.0
+TransitionDelay = 0.0
+BackScene = "uid://dtccr4fh1gyon"
+ConfirmScene = "uid://dtccr4fh1gyon"
+
+[node name="BG" type="TextureRect" parent="." unique_id=811762980]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_flfri")
+expand_mode = 1
+
+[node name="DiscordRPCListener" type="Node" parent="." unique_id=1113007689]
+script = ExtResource("21_s0fy2")
+
+[node name="Confirm" type="Button" parent="." unique_id=2118395031]
+visible = false
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -410.36102
+offset_top = -112.0
+offset_right = -20.0
+offset_bottom = -20.0
+grow_horizontal = 0
+grow_vertical = 0
+pivot_offset = Vector2(195.02777, 48)
+offset_transform_enabled = true
+theme = ExtResource("3_mjqtt")
+theme_override_colors/font_color = Color(0.21568628, 0.21568628, 0.21568628, 1)
+theme_override_fonts/font = ExtResource("9_r7lrj")
+text = "confirm_button"
+script = ExtResource("11_gy1si")
+metadata/_custom_type_script = "uid://cdo42w1tganwp"
+
+[node name="Back" type="Button" parent="." unique_id=1733188855]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = -112.0
+offset_right = 410.36102
+offset_bottom = -20.0
+grow_vertical = 0
+pivot_offset = Vector2(195.02777, 48)
+offset_transform_enabled = true
+theme = ExtResource("3_mjqtt")
+theme_override_colors/font_color = Color(0.21568628, 0.21568628, 0.21568628, 1)
+theme_override_fonts/font = ExtResource("9_r7lrj")
+theme_override_font_sizes/font_size = 40
+text = "back_button"
+script = ExtResource("11_gy1si")
+ClickSound = "ButtonCancel"
+metadata/_custom_type_script = "uid://cdo42w1tganwp"
+
+[node name="Name" type="Label" parent="." unique_id=2039207374]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -577.0
+offset_top = -46.59375
+offset_right = 577.0
+offset_bottom = 46.59375
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+theme = ExtResource("7_ipgag")
+theme_override_constants/line_spacing = -5
+theme_override_fonts/font = ExtResource("9_r7lrj")
+theme_override_font_sizes/font_size = 71
+text = "SCENE NOT IMPLEMENTED YET"
+vertical_alignment = 1
+metadata/_smooth_scroll_default_mouse_filter_set = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2029443100]
+libraries/ = SubResource("AnimationLibrary_646k0")
+
+[node name="Panel" type="Panel" parent="AnimationPlayer" unique_id=1257810755]
+custom_maximum_size = Vector2(592, -1)
+anchors_preset = -1
+anchor_left = 0.00625
+anchor_top = 0.06111111
+anchor_right = 0.46875
+anchor_bottom = 0.12777779
+theme = ExtResource("8_efosg")
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="AnimationPlayer/Panel" unique_id=1044032757]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 8.0
+offset_top = -21.0
+offset_right = 165.0
+offset_bottom = 21.0
+grow_vertical = 2
+theme = ExtResource("6_4scpd")
+theme_override_constants/line_spacing = -5
+theme_override_font_sizes/font_size = 32
+text = "wii_settings"

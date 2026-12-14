@@ -42,5 +42,5 @@ theme_override_colors/font_color = Color(0.4627451, 0.47058824, 0.4627451, 1)
 theme_override_constants/line_spacing = 27
 theme_override_fonts/font = ExtResource("4_mai4m")
 theme_override_font_sizes/font_size = 32
-text = "Select the system language."
+text = "SystemSetup02_instructions"
 horizontal_alignment = 1

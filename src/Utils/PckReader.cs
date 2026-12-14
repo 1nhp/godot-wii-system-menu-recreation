@@ -191,9 +191,12 @@ public static class PckReader
             return new ZipData(ZipData.ReadStatus.LoadFailed);
 
         string[] entryPaths = reader.GetFiles();
-        var files = new List<ZipFileEntry>(entryPaths.Length);
-
-        foreach (string filePath in entryPaths.Where(p => p.EndsWith(".scn", StringComparison.OrdinalIgnoreCase)))
+        var files = new List<ZipFileEntry>(entryPaths.Length)
+        ;
+        foreach (string filePath in entryPaths.Where(p =>
+            p.EndsWith(".scn", StringComparison.OrdinalIgnoreCase) ||
+            p.EndsWith(".tres", StringComparison.OrdinalIgnoreCase) ||
+            p.EndsWith(".tscn", StringComparison.OrdinalIgnoreCase)))
         {
 
             byte[] fileData = reader.ReadFile(filePath);

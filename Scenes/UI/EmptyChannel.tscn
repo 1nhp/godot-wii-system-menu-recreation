@@ -31,7 +31,7 @@ theme = ExtResource("1_a0mge")
 script = ExtResource("2_ku38g")
 ClickSound = "Click"
 _popupOffset = Vector2(0, 90)
-PopupText = "Place channel"
+PopupText = "system_menu_place_channel"
 ShowPopup = true
 
 [node name="Mask" type="TextureRect" parent="." unique_id=1313454691]

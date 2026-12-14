@@ -80,7 +80,7 @@ grow_vertical = 2
 theme = ExtResource("4_vpoqq")
 theme_override_constants/line_spacing = -5
 theme_override_font_sizes/font_size = 32
-text = "Video"
+text = "SystemSetup04_section_video"
 
 [node name="Options" type="Control" parent="." unique_id=1283910873]
 layout_mode = 1
@@ -196,7 +196,7 @@ mouse_filter = 1
 theme = ExtResource("4_vpoqq")
 theme_override_constants/line_spacing = -5
 theme_override_font_sizes/font_size = 27
-text = "V-sync"
+text = "SystemSetup04_setting_vsync"
 metadata/_smooth_scroll_default_mouse_filter_set = true
 
 [node name="FullScreenCheckButton" type="Control" parent="Options/ScrollContainer/VBoxContainer" unique_id=33749885]
@@ -252,7 +252,7 @@ mouse_filter = 1
 theme = ExtResource("4_vpoqq")
 theme_override_constants/line_spacing = -5
 theme_override_font_sizes/font_size = 27
-text = "Fullscreen"
+text = "SystemSetup04_setting_fullscreen"
 metadata/_smooth_scroll_default_mouse_filter_set = true
 
 [node name="ShowFPSCheckButton" type="Control" parent="Options/ScrollContainer/VBoxContainer" unique_id=586415321]
@@ -307,7 +307,7 @@ mouse_filter = 1
 theme = ExtResource("4_vpoqq")
 theme_override_constants/line_spacing = -5
 theme_override_font_sizes/font_size = 27
-text = "Show Framerate"
+text = "SystemSetup04_setting_show_framerate"
 metadata/_smooth_scroll_default_mouse_filter_set = true
 
 [node name="TexturePackOptionButton" type="Control" parent="Options/ScrollContainer/VBoxContainer" unique_id=918783204]
@@ -361,7 +361,7 @@ mouse_filter = 1
 theme = ExtResource("4_vpoqq")
 theme_override_constants/line_spacing = -5
 theme_override_font_sizes/font_size = 27
-text = "Texture Pack"
+text = "SystemSetup04_setting_texture_pack"
 metadata/_smooth_scroll_default_mouse_filter_set = true
 
 [node name="FramerateOption" type="Control" parent="Options/ScrollContainer/VBoxContainer" unique_id=452598608]
@@ -393,7 +393,7 @@ mouse_filter = 1
 theme = ExtResource("4_vpoqq")
 theme_override_constants/line_spacing = -5
 theme_override_font_sizes/font_size = 27
-text = "Framerate"
+text = "SystemSetup04_setting_framerate"
 metadata/_smooth_scroll_default_mouse_filter_set = true
 
 [node name="OptionButton" type="OptionButton" parent="Options/ScrollContainer/VBoxContainer/FramerateOption/TextureRect" unique_id=1042933449]
@@ -526,7 +526,7 @@ offset_transform_enabled = true
 theme = ExtResource("8_vpoqq")
 theme_override_colors/font_color = Color(0.21568628, 0.21568628, 0.21568628, 1)
 theme_override_fonts/font = ExtResource("4_ds5ua")
-text = "Confirm"
+text = "confirm_button"
 script = ExtResource("5_iyd4f")
 metadata/_custom_type_script = "uid://cdo42w1tganwp"
 
@@ -546,7 +546,7 @@ theme = ExtResource("8_vpoqq")
 theme_override_colors/font_color = Color(0.21568628, 0.21568628, 0.21568628, 1)
 theme_override_fonts/font = ExtResource("4_ds5ua")
 theme_override_font_sizes/font_size = 40
-text = "Back"
+text = "back_button"
 script = ExtResource("5_iyd4f")
 ClickSound = "ButtonCancel"
 metadata/_custom_type_script = "uid://cdo42w1tganwp"

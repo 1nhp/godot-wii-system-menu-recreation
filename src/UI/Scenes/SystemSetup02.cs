@@ -4,8 +4,8 @@ using Core.Autoloads;
 public partial class SystemSetup02 : Control
 {
 
-    public async override void _Ready()
-    {
-        await SceneManager.Instance.ChangeScreenFadeScene(3f, "res://Scenes/SystemSetup03.tscn");
-    }
+	public async override void _Ready()
+	{
+		await SceneManager.Instance.ChangeScreenFadeScene(3f, "res://Scenes/SystemSetup03.tscn");
+	}
 }

@@ -7,6 +7,7 @@
 [ext_resource type="AnimationLibrary" uid="uid://bsjn2pe6uhosm" path="res://Data/Animations/PopupBox.res" id="5_btjld"]
 
 [node name="PopupBox" type="CanvasLayer" unique_id=1107503945 node_paths=PackedStringArray("AnimPlayer", "Container", "Title")]
+layer = 99
 script = ExtResource("1_rrup0")
 AnimPlayer = NodePath("AnimationPlayer")
 Container = NodePath("BoxContainer")

@@ -1,41 +1,46 @@
 using Godot;
 namespace UI.Components;
 
-public partial class ArrowButton : Button
+[GlobalClass]
+public partial class ArrowButton : CustomButton
 {
     [Export] public AnimationPlayer _animPlayer;
     [Export] public AnimationPlayer _animPlayer2;
+    [Export] public AnimationPlayer _animPlayer3;
+    [Export] public Label _iconLabel;
 
+    [Export] public string IconText = "+";
     public GDScript ArrowButtonScr;
 
     public override void _Ready()
     {
-        MouseEntered += _onArrowButtonHovered;
-        MouseExited += _onArrowButtonMouseExited;
-        Pressed += _onArrowButtonPressed;
+        MouseEntered += _OnMouseEntered;
+        MouseExited += _OnMouseExited;
+        Pressed += _OnPressed;
 
         ArrowButtonScr = GD.Load<GDScript>("res://Sequences/ArrowButton.gd");
+        _iconLabel.Text = IconText;
+        base._Ready();
     }
 
-    public void _onArrowButtonHovered()
+    public void _OnMouseEntered()
     {
-        ArrowButtonScr.Call("hovered", _animPlayer2);
+        ArrowButtonScr.Call("hovered", _animPlayer2, _animPlayer3);
     }
-    public void _onArrowButtonMouseExited()
+    public void _OnMouseExited()
     {
-        ArrowButtonScr.Call("left", _animPlayer2);
+        ArrowButtonScr.Call("left", _animPlayer2, _animPlayer3);
     }
-    public void _onArrowButtonPressed()
+    public void _OnPressed()
     {
-        ArrowButtonScr.Call("pressed");
+        if (HasBeenPressed)
+            return;
+
+        ArrowButtonScr.Call("pressed", _animPlayer3);
     }
 
     public override void _ExitTree()
     {
-        MouseEntered -= _onArrowButtonHovered;
-        MouseExited -= _onArrowButtonMouseExited;
-        Pressed -= _onArrowButtonPressed;
-
         ArrowButtonScr = null;
     }
 }

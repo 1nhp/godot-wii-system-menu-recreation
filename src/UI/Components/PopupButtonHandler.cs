@@ -18,6 +18,7 @@ public partial class PopupButtonHandler : Button
 		PopupBoxManager = new PopupBoxManager();
 		AddChild(PopupBoxManager);
 		MouseExited += OnMouseExited;
+		Pressed += OnPressed;
 	}
 
 	public override void _Process(double delta)
@@ -32,12 +33,20 @@ public partial class PopupButtonHandler : Button
 			else
 			{
 				Vector2 buttonCenter = GlobalPosition + _popupOffset + (Size / 2.0f);
-				PopupBoxManager.Create(buttonCenter, PopupText);
+				PopupBoxManager.Create(buttonCenter, Tr(PopupText));
 			}
 		}
 	}
 
 	public void OnMouseExited()
+	{
+		if (!ShowPopup) return;
+		Vector2 buttonCenter = GlobalPosition + _popupOffset + (Size / 2.0f);
+		PopupBoxManager.Remove(buttonCenter);
+		_hoverTime = 0;
+	}
+
+	public void OnPressed()
 	{
 		if (!ShowPopup) return;
 		Vector2 buttonCenter = GlobalPosition + _popupOffset + (Size / 2.0f);

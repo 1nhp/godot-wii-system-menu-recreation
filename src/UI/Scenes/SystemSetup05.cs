@@ -27,7 +27,7 @@ public partial class SystemSetup05 : SystemMenuController
 		SoundManager.Instance.PlaySound("Wrong");
 
 		var notification = ObjectHelper.Create<Notification>("Notification", Vector2.Zero, GetTree().CurrentScene.GetPath());
-		notification.Message = "Name must have more than 3 characters";
+		notification.Message = Tr("notification_message_name_too_short");
 		notification._ConfirmButtonText = "OK";
 		notification.OneButton = true;
 		notification.UpdateUI();

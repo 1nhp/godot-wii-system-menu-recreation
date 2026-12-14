@@ -5,6 +5,7 @@ public partial class Globals : Node
 {
 	public static Globals Instance { get; private set; }
 	public ColorsDB Colors { get; set; }
+	public static AppSaveData Savedata { get; set; } = new AppSaveData();
 
 	public override void _Ready()
 	{

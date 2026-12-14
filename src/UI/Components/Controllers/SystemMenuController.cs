@@ -6,71 +6,71 @@ namespace UI.Components.Controllers;
 
 public partial class SystemMenuController : Control
 {
-    [Export] private Button BackButton;
-    [Export] private Button ConfirmButton;
+	[Export] private Button BackButton;
+	[Export] private Button ConfirmButton;
 
-    public enum Transitions
-    {
-        ScreenFade,
-        Fade,
-    }
+	public enum Transitions
+	{
+		ScreenFade,
+		Fade,
+	}
 
-    [Export] public Transitions SceneAnimation;
-    [Export] public float TransitionSpeed { get; set; }
-    [Export] public float TransitionDelay { get; set; } = 0.2f;
+	[Export] public Transitions SceneAnimation;
+	[Export] public float TransitionSpeed { get; set; }
+	[Export] public float TransitionDelay { get; set; } = 0.2f;
 
-    [Export(PropertyHint.File, "*.tscn")]
-    private string BackScene;
+	[Export(PropertyHint.File, "*.tscn")]
+	private string BackScene;
 
-    [Export(PropertyHint.File, "*.tscn")]
-    private string ConfirmScene;
+	[Export(PropertyHint.File, "*.tscn")]
+	private string ConfirmScene;
 
-    private bool _isTransitioning;
+	private bool _isTransitioning;
 
-    public override void _Ready()
-    {
-        BackButton.Pressed += GoBack;
-        ConfirmButton.Pressed += GoForward;
-    }
+	public override void _Ready()
+	{
+		BackButton.Pressed += GoBack;
+		ConfirmButton.Pressed += GoForward;
+	}
 
-    private async void GoForward()
-    {
-        if (_isTransitioning)
-            return;
+	private async void GoForward()
+	{
+		if (_isTransitioning)
+			return;
 
-        _isTransitioning = true;
-        DisableInput();
+		_isTransitioning = true;
+		DisableInput();
 
-        await ChangeScene(ConfirmScene);
-    }
+		await ChangeScene(ConfirmScene);
+	}
 
-    private async void GoBack()
-    {
-        if (_isTransitioning)
-            return;
+	private async void GoBack()
+	{
+		if (_isTransitioning)
+			return;
 
-        _isTransitioning = true;
-        DisableInput();
+		_isTransitioning = true;
+		DisableInput();
 
-        await ChangeScene(BackScene);
-    }
+		await ChangeScene(BackScene);
+	}
 
-    private async Task ChangeScene(string scene)
-    {
-        switch (SceneAnimation)
-        {
-            case Transitions.ScreenFade:
-                await SceneManager.Instance.ChangeScreenFadeScene(TransitionDelay, scene);
-                break;
+	private async Task ChangeScene(string scene)
+	{
+		switch (SceneAnimation)
+		{
+			case Transitions.ScreenFade:
+				await SceneManager.Instance.ChangeScreenFadeScene(TransitionDelay, scene);
+				break;
 
-            case Transitions.Fade:
-                await SceneManager.Instance.ChangeFadeScene(TransitionDelay, scene, TransitionSpeed);
-                break;
-        }
-    }
+			case Transitions.Fade:
+				await SceneManager.Instance.ChangeFadeScene(TransitionDelay, scene, TransitionSpeed);
+				break;
+		}
+	}
 
-    private void DisableInput()
-    {
-        MouseBehaviorRecursive = MouseBehaviorRecursiveEnum.Disabled;
-    }
+	private void DisableInput()
+	{
+		MouseBehaviorRecursive = MouseBehaviorRecursiveEnum.Disabled;
+	}
 }

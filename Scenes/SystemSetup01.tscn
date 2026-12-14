@@ -56,5 +56,5 @@ grow_vertical = 2
 theme = ExtResource("4_7idtn")
 theme_override_constants/line_spacing = -5
 theme_override_font_sizes/font_size = 32
-text = "Press  to continue."
+text = "SystemSetup01_instructions"
 horizontal_alignment = 1

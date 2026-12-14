@@ -25,7 +25,7 @@ public partial class CustomCheckButton : CheckButton
 
     private bool GetSettingValue()
     {
-        var settings = SettingsManager.Instance.CurrentSettings;
+        var settings = Globals.Savedata;
         var property = typeof(AppSaveData).GetProperty(
             Setting,
             BindingFlags.Public | BindingFlags.Instance

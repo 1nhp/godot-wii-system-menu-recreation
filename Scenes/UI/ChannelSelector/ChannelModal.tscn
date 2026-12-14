@@ -114,9 +114,10 @@ theme = ExtResource("2_fx146")
 theme_override_constants/icon_max_width = 64
 theme_override_fonts/font = ExtResource("1_5h08y")
 theme_override_font_sizes/font_size = 29
-text = "Place"
+text = "channel_selector_modal_place_button"
 icon_alignment = 1
 script = ExtResource("3_3xtuc")
+ClickSound = "Click"
 metadata/_custom_type_script = "uid://cdo42w1tganwp"
 metadata/channel_path = ""
 

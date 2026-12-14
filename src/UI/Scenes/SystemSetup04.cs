@@ -62,7 +62,7 @@ public partial class SystemSetup04 : SystemMenuController
 
         int selectedIndex = 0;
         string currentPack =
-            SettingsManager.Instance.CurrentSettings.CurrentTexturePack;
+            Globals.Savedata.CurrentTexturePack;
 
         for (int i = 0; i < SettingsManager.Instance.TexturePacksList.Count; i++)
         {
@@ -82,27 +82,27 @@ public partial class SystemSetup04 : SystemMenuController
 
         HoverController.Register(
             VsyncCheckButton,
-            "Reduces screen tearing at the cost of latency."
+            Tr("SystemSetup04_hovertext_vsync")
         );
 
         HoverController.Register(
             FullScreenCheckButton,
-            "Runs the program in fullscreen mode."
+            Tr("SystemSetup04_hovertext_fullscreen")
         );
 
         HoverController.Register(
             ShowFrameRateCheckButton,
-            "Shows the Framerate in Top-Left corner."
+            Tr("SystemSetup04_hovertext_show_framerate")
         );
 
         HoverController.Register(
             FramerateDropdown,
-            "Change FPS. Lower FPS uses less power but looks less smooth. Higher FPS is smoother but uses more power."
+            Tr("SystemSetup04_hovertext_framerate")
         );
 
         HoverController.Register(
             TexturePackDropdown,
-            "Change sprite resolution. Lower resolutions look blurrier on bigger screens."
+            Tr("SystemSetup04_hovertext_texture_pack")
         );
 
         TexturePackDropdown.ItemSelected += _onTexturePackDropdownItemSelected;
@@ -143,12 +143,12 @@ public partial class SystemSetup04 : SystemMenuController
     {
         var settings = SettingsManager.Instance;
 
-        settings.CurrentSettings.CurrentTexturePack =
+        Globals.Savedata.CurrentTexturePack =
             settings.TexturePacksList[(int)id];
 
         var notification = ObjectHelper.Create<Notification>("Notification", Vector2.Zero, GetTree().CurrentScene.GetPath());
-        notification.Message = "In order for the texture pack to change the app has to be restarted continue?";
-        notification._ConfirmButtonText = "Restart";
+        notification.Message = Tr("notification_message_texture_pack_changed");
+        notification._ConfirmButtonText = Tr("notification_restart_button");
         notification.UpdateUI();
 
         SignalBus.NotificationFinishedEventHandler onFinished = null;
@@ -166,8 +166,8 @@ public partial class SystemSetup04 : SystemMenuController
 
     private void _onFramerateDropdownItemSelected(long id)
     {
-        SettingsManager.Instance.CurrentSettings.FPS = Framerates[id];
-        SettingsManager.Instance.CurrentSettings.FrameRateSelected = (int)id;
+        Globals.Savedata.FPS = Framerates[id];
+        Globals.Savedata.FrameRateSelected = (int)id;
         SettingsManager.Instance.SaveSettings();
         SettingsManager.Instance.LoadAndApplySettings();
     }
@@ -185,21 +185,21 @@ public partial class SystemSetup04 : SystemMenuController
 
     private void _onVsyncCheckButtonToggled(bool toggled)
     {
-        SettingsManager.Instance.CurrentSettings.Vsync = toggled;
+        Globals.Savedata.Vsync = toggled;
         SettingsManager.Instance.SaveSettings();
         SettingsManager.Instance.LoadAndApplySettings();
     }
 
     private void _onFullScreenCheckButtonToggled(bool toggled)
     {
-        SettingsManager.Instance.CurrentSettings.Fullscreen = toggled;
+        Globals.Savedata.Fullscreen = toggled;
         SettingsManager.Instance.SaveSettings();
         SettingsManager.Instance.LoadAndApplySettings();
     }
 
     private void _onFrameRateCheckButtonToggled(bool toggled)
     {
-        SettingsManager.Instance.CurrentSettings.ShowFramerate = toggled;
+        Globals.Savedata.ShowFramerate = toggled;
         SettingsManager.Instance.SaveSettings();
         SettingsManager.Instance.LoadAndApplySettings();
     }

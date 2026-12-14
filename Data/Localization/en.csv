@@ -1,0 +1,39 @@
+key,en
+SystemSetup01_instructions,Press  to continue.
+SystemSetup02_instructions,Select the system language.
+SystemSetup03_section_language,Language
+SystemSetup04_section_video,Video
+SystemSetup04_setting_vsync,V-sync
+SystemSetup04_setting_fullscreen,Fullscreen
+SystemSetup04_setting_show_framerate,Show Framerate
+SystemSetup04_setting_texture_pack,Texture Pack
+SystemSetup04_setting_framerate,Framerate
+SystemSetup04_hovertext_vsync,Reduces screen tearing at the cost of latency.
+SystemSetup04_hovertext_fullscreen,Runs the program in fullscreen mode.
+SystemSetup04_hovertext_show_framerate,Shows the Framerate in Top-Left corner.
+SystemSetup04_hovertext_framerate,Change FPS. Lower FPS uses less power but looks less smooth. Higher FPS is smoother but uses more power.
+SystemSetup04_hovertext_texture_pack,Change texture pack here.
+notification_message_texture_pack_changed,In order for the texture pack to change the app has to be restarted continue?
+notification_message_name_too_short,Name must have more than 3 characters
+notification_message_malicious_pack,"⚠\n Failed to load texture pack \n\n The texture pack that has been checked against, contains code so it was not loaded to keep you safe. \n\n Please download texture packs only from sources you trust."
+notification_message_channel_exists,⚠\n Failed to save channel \n\n the existing channel has been already placed. \n\n Try removing the channel to place it again.
+notification_message_malicious_channel,"⚠\n Failed to load channel pack \n\n The channel pack that has been checked against, contains code so it was not loaded to keep you safe. \n\n Please download channel packs only from sources you trust."
+notification_restart_button,Restart
+back_button,Back
+confirm_button,Confirm
+health_warning_screen,"[font_size=58][color=white]⚠[color=white][font_size=44][b]WARNING-HEALTH AND SAFETY[/b][/font_size]
+[font_size=34]
+BEFORE PLAYING, READ YOUR OPERATIONS MANUAL FOR IMPORTANT INFORMATION ABOUT YOUR HEALTH AND SAFETY.
+
+[font_size=27]Also online at[font_size=33]
+www.nintendo.com/healthsafety/
+[font_size=37]"
+health_warning_screen_press_a,[font=res://Assets/Fonts/CafeSTD.ttf][pulse freq=2.5 color=#0000]Press  to continue.[/pulse][/font]
+system_menu_wii_settings,Wii Settings
+system_menu_wii_mail,Wii Mail
+system_menu_wii_menu,Wii Menu
+system_menu_place_channel,Place channel.
+channel_selector_name,Channel Selector
+channel_selector_help,Select an channel to place.
+channel_selector_modal_place_button,Place
+channel_selector_popup_close,Close menu

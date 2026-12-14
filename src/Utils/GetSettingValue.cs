@@ -6,7 +6,7 @@ public static class GetSettingValue
 {
     public static T Get<T>(string setting)
     {
-        var settings = SettingsManager.Instance.CurrentSettings;
+        var settings = Globals.Savedata;
 
         var property = typeof(AppSaveData).GetProperty(
             setting,

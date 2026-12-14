@@ -21,13 +21,35 @@
 [ext_resource type="Script" uid="uid://c7se48qvur123" path="res://src/UI/Widgets/Clock.cs" id="17_nmh87"]
 [ext_resource type="FontFile" uid="uid://dmvpretuujspn" path="res://Assets/Fonts/Digital-7.ttf" id="17_rvotc"]
 [ext_resource type="Script" uid="uid://dpo2ylay7wsbk" path="res://src/discord_rpc_listener.gd" id="20_tgqo7"]
+[ext_resource type="PackedScene" uid="uid://c5oj76tptrir5" path="res://Scenes/UI/ArrowButton.tscn" id="22_1tplj"]
+[ext_resource type="Texture2D" uid="uid://bq18pq0x6yo2o" path="res://Assets/Sprites/ReferenceImages/Screenshot_20260812_135447.png" id="23_21aue"]
+
+[sub_resource type="Animation" id="Animation_21aue"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Main/ScrollButtonLeft:offset_transform_position_ratio")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(7, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_bq72o"]
+_data = {
+&"RESET": SubResource("Animation_21aue")
+}
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_tgqo7"]
 shader = ExtResource("15_qroc0")
 shader_parameter/mask_texture = ExtResource("3_qroc0")
 shader_parameter/invert = true
 
-[node name="SystemMenu" type="Control" unique_id=472227920 node_paths=PackedStringArray("_BoardButton", "_WiiMenuButton", "ChannelsContainer", "_board", "_channels", "_animPlayer")]
+[node name="SystemMenu" type="Control" unique_id=472227920 node_paths=PackedStringArray("_BoardButton", "_WiiMenuButton", "_WiiSettingsButton", "_ScrollButtonRight", "_ScrollButtonLeft", "ChannelsContainer", "_board", "_channels", "_animPlayer", "_animPlayer2")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -37,10 +59,14 @@ grow_vertical = 2
 script = ExtResource("1_0fbp6")
 _BoardButton = NodePath("Board/RightButtons/HolderRight/WiiBoardButton")
 _WiiMenuButton = NodePath("Board/RightButtons/HolderRight2/WiiMenuButton")
+_WiiSettingsButton = NodePath("Board/LeftButtons/HolderLeft/WiiSettingsButton")
+_ScrollButtonRight = NodePath("Main/ScrollButtonRight")
+_ScrollButtonLeft = NodePath("Main/ScrollButtonLeft")
 ChannelsContainer = NodePath("Channels/ChannelsContainer")
 _board = NodePath("Board")
 _channels = NodePath("Channels")
 _animPlayer = NodePath("AnimationPlayer")
+_animPlayer2 = NodePath("AnimationPlayer2")
 
 [node name="BottomLayout" type="CanvasLayer" parent="." unique_id=1223278689]
 
@@ -212,6 +238,8 @@ theme_override_font_sizes/font_size = 40
 icon = ExtResource("12_6qwiw")
 icon_alignment = 1
 script = ExtResource("13_1tplj")
+_popupOffset = Vector2(0, -60)
+PopupText = "system_menu_wii_mail"
 ShowPopup = true
 metadata/_custom_type_script = "uid://cdo42w1tganwp"
 
@@ -297,6 +325,9 @@ theme_override_font_sizes/font_size = 40
 icon = ExtResource("8_wc5hv")
 icon_alignment = 1
 script = ExtResource("13_1tplj")
+ClickSound = "ButtonCancel"
+_popupOffset = Vector2(0, -60)
+PopupText = "system_menu_wii_menu"
 metadata/_custom_type_script = "uid://cdo42w1tganwp"
 
 [node name="WiiButtonShadow" type="TextureRect" parent="Board/RightButtons/HolderRight2/WiiMenuButton" unique_id=537712908]
@@ -357,7 +388,7 @@ mouse_filter = 2
 texture = ExtResource("11_ekyxc")
 expand_mode = 1
 
-[node name="WiiButton" type="Button" parent="Board/LeftButtons/HolderLeft" unique_id=1125277206]
+[node name="WiiSettingsButton" type="Button" parent="Board/LeftButtons/HolderLeft" unique_id=1125277206]
 show_behind_parent = true
 layout_mode = 1
 anchors_preset = 2
@@ -378,10 +409,12 @@ theme_override_font_sizes/font_size = 40
 icon = ExtResource("8_wc5hv")
 icon_alignment = 1
 script = ExtResource("13_1tplj")
+_popupOffset = Vector2(0, -60)
+PopupText = "system_menu_wii_settings"
 ShowPopup = true
 metadata/_custom_type_script = "uid://cdo42w1tganwp"
 
-[node name="WiiButtonShadow" type="TextureRect" parent="Board/LeftButtons/HolderLeft/WiiButton" unique_id=1485494512]
+[node name="WiiButtonShadow" type="TextureRect" parent="Board/LeftButtons/HolderLeft/WiiSettingsButton" unique_id=1485494512]
 modulate = Color(0.011764706, 0.011764706, 0.011764706, 0.1254902)
 show_behind_parent = true
 layout_mode = 0
@@ -392,7 +425,7 @@ offset_bottom = 125.71509
 texture = ExtResource("10_s8ik8")
 expand_mode = 1
 
-[node name="Outline" type="TextureRect" parent="Board/LeftButtons/HolderLeft/WiiButton" unique_id=694807932]
+[node name="Outline" type="TextureRect" parent="Board/LeftButtons/HolderLeft/WiiSettingsButton" unique_id=694807932]
 modulate = Color(0.34901962, 0.75686276, 0.85490197, 1)
 layout_mode = 0
 offset_right = 120.0
@@ -451,6 +484,9 @@ theme_override_font_sizes/font_size = 40
 icon = ExtResource("8_wc5hv")
 icon_alignment = 1
 script = ExtResource("13_1tplj")
+ClickSound = "ButtonCancel"
+_popupOffset = Vector2(0, -60)
+PopupText = "system_menu_wii_menu"
 metadata/_custom_type_script = "uid://cdo42w1tganwp"
 
 [node name="WiiButtonShadow" type="TextureRect" parent="Board/LeftButtons/HolderLeft2/WiiButton" unique_id=932303130]
@@ -474,16 +510,22 @@ expand_mode = 1
 script = ExtResource("5_1tplj")
 _color = "BackLeftWiiButtonOutline"
 
-[node name="Clock" type="Control" parent="Board" unique_id=226692674 node_paths=PackedStringArray("DateLabel", "TimeLabel")]
+[node name="Clock" type="Control" parent="Board" unique_id=226692674 node_paths=PackedStringArray("DateLabel", "TimeLabel", "TimeDot")]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 script = ExtResource("17_nmh87")
 DateLabel = NodePath("../Date")
-TimeLabel = NodePath("../../Channels/BG1_Top/Clock/Time")
+TimeLabel = NodePath("../../Channels/Clock/Time")
+TimeDot = NodePath("../../Channels/Clock/TimeDot")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1287828994]
+libraries/ = SubResource("AnimationLibrary_bq72o")
+libraries/SystemMenu = ExtResource("14_tgqo7")
+
+[node name="AnimationPlayer2" type="AnimationPlayer" parent="." unique_id=704475875]
+libraries/ = SubResource("AnimationLibrary_bq72o")
 libraries/SystemMenu = ExtResource("14_tgqo7")
 
 [node name="ChannelHandler" type="Node" parent="." unique_id=1945071579]
@@ -518,69 +560,6 @@ grow_horizontal = 2
 grow_vertical = 0
 texture = ExtResource("2_vo4q0")
 expand_mode = 1
-
-[node name="Clock" type="Control" parent="Channels/BG1_Top" unique_id=958534448]
-layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -20.0
-offset_top = 136.0
-offset_right = 20.0
-offset_bottom = 176.0
-grow_horizontal = 2
-grow_vertical = 0
-offset_transform_enabled = true
-
-[node name="Time" type="RichTextLabel" parent="Channels/BG1_Top/Clock" unique_id=2107879419]
-layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -114.99994
-offset_top = -74.8125
-offset_right = 114.99994
-grow_horizontal = 2
-grow_vertical = 0
-mouse_filter = 1
-theme = ExtResource("1_mtrkr")
-theme_override_colors/default_color = Color(0.60784316, 0.60784316, 0.60784316, 1)
-theme_override_fonts/normal_font = ExtResource("17_rvotc")
-theme_override_font_sizes/normal_font_size = 70
-bbcode_enabled = true
-text = "8 17 PM"
-horizontal_alignment = 2
-metadata/_smooth_scroll_default_mouse_filter_set = true
-
-[node name="TimeDot" type="RichTextLabel" parent="Channels/BG1_Top/Clock" unique_id=82093478]
-clip_contents = false
-layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = 4.5
-offset_top = -77.8125
-offset_right = 19.5
-offset_bottom = -3.0
-grow_horizontal = 2
-grow_vertical = 0
-focus_mode = 0
-mouse_filter = 1
-theme = ExtResource("1_mtrkr")
-theme_override_colors/default_color = Color(0.60784316, 0.60784316, 0.60784316, 1)
-theme_override_fonts/normal_font = ExtResource("17_rvotc")
-theme_override_font_sizes/normal_font_size = 83
-bbcode_enabled = true
-text = "[pulse freq=2 color=#ffffff00]:[/pulse]"
-autowrap_mode = 0
-horizontal_alignment = 2
-metadata/_smooth_scroll_default_mouse_filter_set = true
 
 [node name="ChannelsContainer" type="Control" parent="Channels" unique_id=928977385]
 layout_mode = 3
@@ -733,30 +712,14 @@ layout_mode = 2
 [node name="EmptyChannel45" parent="Channels/ChannelsContainer/EmptyChannelsGrid" unique_id=547541589 instance=ExtResource("7_xmc1j")]
 layout_mode = 2
 
-[node name="EmptyChannel46" parent="Channels/ChannelsContainer/EmptyChannelsGrid" unique_id=1715624005 instance=ExtResource("7_xmc1j")]
+[node name="EmptyChannel46" parent="Channels/ChannelsContainer/EmptyChannelsGrid" unique_id=1343510571 instance=ExtResource("7_xmc1j")]
 layout_mode = 2
 
-[node name="EmptyChannel47" parent="Channels/ChannelsContainer/EmptyChannelsGrid" unique_id=1966923306 instance=ExtResource("7_xmc1j")]
+[node name="EmptyChannel47" parent="Channels/ChannelsContainer/EmptyChannelsGrid" unique_id=1379058281 instance=ExtResource("7_xmc1j")]
 layout_mode = 2
 
-[node name="EmptyChannel48" parent="Channels/ChannelsContainer/EmptyChannelsGrid" unique_id=823796384 instance=ExtResource("7_xmc1j")]
+[node name="EmptyChannel48" parent="Channels/ChannelsContainer/EmptyChannelsGrid" unique_id=1609388565 instance=ExtResource("7_xmc1j")]
 layout_mode = 2
-
-[node name="ChannelsGrid" type="FlowContainer" parent="Channels/ChannelsContainer" unique_id=1246424660]
-z_index = 9
-layout_mode = 1
-anchors_preset = 4
-anchor_top = 0.5
-anchor_bottom = 0.5
-offset_left = 100.0
-offset_top = 58.0
-offset_right = 4448.0
-offset_bottom = 554.0
-grow_vertical = 2
-mouse_filter = 2
-theme_override_constants/h_separation = 11
-theme_override_constants/v_separation = 15
-vertical = true
 
 [node name="ChannelsGrid2" type="Control" parent="Channels/ChannelsContainer" unique_id=954334561]
 anchors_preset = 0
@@ -766,5 +729,105 @@ offset_right = 1279.0
 offset_bottom = 503.0
 mouse_filter = 2
 
+[node name="Clock" type="Control" parent="Channels" unique_id=958534448]
+layout_mode = 3
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -132.0
+offset_right = 20.0
+offset_bottom = -92.0
+grow_horizontal = 2
+grow_vertical = 0
+offset_transform_enabled = true
+
+[node name="Time" type="RichTextLabel" parent="Channels/Clock" unique_id=2107879419]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -114.99994
+offset_top = -74.8125
+offset_right = 114.99994
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 1
+theme = ExtResource("1_mtrkr")
+theme_override_colors/default_color = Color(0.60784316, 0.60784316, 0.60784316, 1)
+theme_override_fonts/normal_font = ExtResource("17_rvotc")
+theme_override_font_sizes/normal_font_size = 70
+bbcode_enabled = true
+text = "8 17 PM"
+horizontal_alignment = 2
+metadata/_smooth_scroll_default_mouse_filter_set = true
+
+[node name="TimeDot" type="RichTextLabel" parent="Channels/Clock" unique_id=82093478]
+clip_contents = false
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -15.5
+offset_top = -77.8125
+offset_right = -0.5
+offset_bottom = -3.0
+grow_horizontal = 2
+grow_vertical = 0
+focus_mode = 0
+mouse_filter = 1
+theme = ExtResource("1_mtrkr")
+theme_override_colors/default_color = Color(0.60784316, 0.60784316, 0.60784316, 1)
+theme_override_fonts/normal_font = ExtResource("17_rvotc")
+theme_override_font_sizes/normal_font_size = 83
+bbcode_enabled = true
+autowrap_mode = 0
+horizontal_alignment = 2
+metadata/_smooth_scroll_default_mouse_filter_set = true
+
 [node name="DiscordRPCListener" type="Node" parent="." unique_id=1113007689]
 script = ExtResource("20_tgqo7")
+
+[node name="Main" type="CanvasLayer" parent="." unique_id=1312684944]
+
+[node name="ScrollButtonRight" parent="Main" unique_id=815379647 instance=ExtResource("22_1tplj")]
+process_mode = 3
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -84.0
+offset_top = -122.0
+offset_right = -44.0
+offset_bottom = -52.0
+grow_horizontal = 0
+grow_vertical = 2
+DebounceDelay = 0.2
+
+[node name="ScrollButtonLeft" parent="Main" unique_id=456603513 instance=ExtResource("22_1tplj")]
+process_mode = 4
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 66.0
+offset_top = -122.0
+offset_right = 106.00003
+offset_bottom = -52.0
+grow_vertical = 2
+scale = Vector2(-1, 1)
+offset_transform_position_ratio = Vector2(7, 0)
+IconText = "-"
+DebounceDelay = 0.2
+
+[node name="Screenshot20260812135447" type="Sprite2D" parent="Main" unique_id=1737978005]
+visible = false
+position = Vector2(640, 360)
+scale = Vector2(0.6983088, 0.7192807)
+texture = ExtResource("23_21aue")

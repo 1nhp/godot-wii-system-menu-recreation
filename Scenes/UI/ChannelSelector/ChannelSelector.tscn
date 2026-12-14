@@ -21,7 +21,7 @@ script = ExtResource("11_yw3dx")
 script = ExtResource("11_yw3dx")
 
 [node name="ChannelSelector" type="CanvasLayer" unique_id=1937299790]
-layer = 9
+layer = 10
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1786406313]
 anchors_preset = 15
@@ -29,7 +29,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0, 0, 0, 0)
+color = Color(0, 0, 0, 0.4431373)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=252581629]
 libraries/ChannelSelector = ExtResource("1_hxhko")
@@ -48,7 +48,6 @@ grow_horizontal = 2
 grow_vertical = 2
 pivot_offset = Vector2(392, 280)
 offset_transform_enabled = true
-offset_transform_position = Vector2(0, -1000)
 texture = ExtResource("2_5dnsb")
 expand_mode = 1
 
@@ -112,6 +111,11 @@ theme_override_font_sizes/font_size = 42
 text = "X"
 icon_alignment = 1
 script = ExtResource("5_8x6pj")
+ClickSound = "ButtonCancel"
+_popupOffset = Vector2(0, -50)
+PopupDelay = 0.3
+PopupText = "channel_selector_popup_close"
+ShowPopup = true
 metadata/_custom_type_script = "uid://cdo42w1tganwp"
 metadata/_smooth_scroll_default_mouse_filter_set = true
 
