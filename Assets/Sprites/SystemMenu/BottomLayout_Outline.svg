@@ -1,12 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 260.185 49.519">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1280 82.085">
   <defs>
     <style>
       .cls-1{fill:none;stroke:#ffffff;stroke-width:2;stroke-miterlimit:10}
     </style>
   </defs>
-  <title>BottomBG.svg</title>
-  <g id="Asset_4" data-name="Asset 4">
-    <path d="M1 1 L52.439 1 C52.439 1 70.998 1.272 98.848 19.283 C136.722 43.778 140.239 48.519 173.606 48.519 C206.973 48.519 259.185 48.519 259.185 48.519" class="cls-1"/>
+  <title>Artboard 1</title>
+  <g id="Layer_1" data-name="Layer 1">
+    <path d="M551.15 79.185 L441.343 79.185 C441.343 79.185 401.725 78.743 342.273 49.462 C261.423 9.641 253.915 1.933 182.686 1.933 C111.457 1.933 -0.622 1.933 -0.622 1.933" class="cls-1"/>
+    <path d="M728.85 79.185 L838.657 79.185 C838.657 79.185 878.275 78.743 937.727 49.462 C1018.577 9.641 1026.085 1.933 1097.314 1.933 C1168.543 1.933 1280 1.933 1280 1.933" class="cls-1"/>
+    <line x1="812.374" y1="79.185" x2="551.15" y2="79.185" class="cls-1"/>
   </g>
 </svg>

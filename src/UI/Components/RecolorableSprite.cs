@@ -11,6 +11,14 @@ public partial class RecolorableSprite : TextureRect
 		ReplaceColor(_color);
 	}
 
+	public override void _Process(double delta)
+	{
+		if (Engine.IsEditorHint())
+		{
+			ReplaceColor(_color);
+		}
+	}
+
 	public void ReplaceColor(string colorKey)
 	{
 		if (string.IsNullOrWhiteSpace(colorKey))

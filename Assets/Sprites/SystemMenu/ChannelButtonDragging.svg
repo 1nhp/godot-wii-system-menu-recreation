@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 168 96">
+  <defs>
+    <style>
+      .cls-1{fill:url(#linear-gradient-1)}
+    </style>
+    <linearGradient id="linear-gradient-1" x1="84.038" y1="91.416" x2="84.038" y2="3.628" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#909090"/>
+      <stop offset="0.461" stop-color="#606060"/>
+      <stop offset="0.646" stop-color="#606060"/>
+      <stop offset="0.8376" stop-color="#787878" data-vc-midpoint="0.5412"/>
+      <stop offset="1" stop-color="#909090"/>
+    </linearGradient>
+  </defs>
+  <title>Artboard 1</title>
+  <g id="Layer_1" data-name="Layer 1">
+    <path d="M163.481 77.227 C163.481 77.227 164.595 91.416 154.021 91.416 C146.043 91.416 17.394 91.416 17.394 91.416 C17.394 91.416 3.887 91.416 3.887 77.227 C3.887 66.592 3.887 42.857 3.887 27.966 C3.887 15.642 4.194 6.511 8.375 4.609 C9.713 4 13.683 3.628 15.582 3.628 C26.511 3.628 154.021 3.628 154.021 3.628 C154.021 3.628 161.506 4.609 163.481 13.088 C165.072 19.916 163.481 77.227 163.481 77.227 Z" class="cls-1"/>
+  </g>
+</svg>

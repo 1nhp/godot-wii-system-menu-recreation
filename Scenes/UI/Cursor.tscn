@@ -4,14 +4,12 @@
 [ext_resource type="Shader" uid="uid://dxgqlyyino8la" path="res://src/Shaders/Cursor.gdshader" id="1_2enou"]
 [ext_resource type="Texture2D" uid="uid://b1iy1lycxgqd4" path="res://Assets/Sprites/Cursor/CursorNormalMasked.svg" id="2_1svhy"]
 [ext_resource type="Shader" uid="uid://b0l0p0gns6b33" path="res://src/Shaders/Blur.gdshader" id="2_iah7b"]
-[ext_resource type="Resource" uid="uid://chw2in715lwwx" path="res://Data/CursorColors/Colors.tres" id="2_lofu2"]
+[ext_resource type="Resource" uid="uid://d06v51qxcw2hw" path="res://Data/CursorColors/Colors2.tres" id="2_lofu2"]
 [ext_resource type="FontFile" uid="uid://cjrava8oc88hk" path="res://Assets/Fonts/CafeSTD.ttf" id="3_krj1r"]
-[ext_resource type="Texture2D" uid="uid://b0tol8n2e2eu1" path="res://Assets/Sprites/Cursor/CursorGrabbedMasked.svg" id="4_224k7"]
-[ext_resource type="Texture2D" uid="uid://bamphi70y8iqn" path="res://Assets/Sprites/Cursor/CursorNormal.svg" id="6_yy4vv"]
-[ext_resource type="Texture2D" uid="uid://bcpua88qbbro0" path="res://Assets/Sprites/Cursor/CursorGrabbed.svg" id="7_iah7b"]
-[ext_resource type="AnimationLibrary" uid="uid://bvfv7cp4mgmys" path="res://Data/Animations/CursorDance.res" id="10_3rmu6"]
+[ext_resource type="Texture2D" uid="uid://dvxcxnrvrb743" path="res://Assets/Sprites/Cursor/CursorNormal.svg" id="6_yy4vv"]
 [ext_resource type="Texture2D" uid="uid://cnvs1a6qvma88" path="res://Assets/Sprites/Icons/MusicalNote.svg" id="11_3rmu6"]
-[ext_resource type="AnimationNodeBlendSpace1D" uid="uid://cyy0vg1nm517l" path="res://Data/Animations/CursorDanceBlend1D.tres" id="11_dyora"]
+[ext_resource type="AnimationLibrary" uid="uid://chp28iuotqwi1" path="res://Data/Animations/Cursor.res" id="11_y6xgn"]
+[ext_resource type="AnimationNodeBlendTree" uid="uid://3kt7ubh6iuco" path="res://Data/Animations/CursorAnimationsBlendTree.tres" id="12_jejj3"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_1svhy"]
 shader = ExtResource("2_iah7b")
@@ -48,10 +46,30 @@ colors = PackedColorArray(0, 0, 0, 1, 1, 0, 0, 1, 0.8509804, 1, 0, 1, 0, 0.78431
 [sub_resource type="Gradient" id="Gradient_c3ucm"]
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
 
+[sub_resource type="Animation" id="Animation_3rmu6"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Control:offset_transform_position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_y6xgn"]
+_data = {
+&"RESET": SubResource("Animation_3rmu6")
+}
+
 [node name="Cursor" type="CanvasLayer" unique_id=1101014926]
 layer = 1300
 
-[node name="Control" type="Control" parent="." unique_id=1096586340 node_paths=PackedStringArray("PlayerNumber", "PlayerNumberGrabbed", "CursorSprite", "CursorShadowSprite", "CursorGrabbedSprite", "CursorGrabbedShadowSprite", "DanceAnimation")]
+[node name="Control" type="Control" parent="." unique_id=1096586340 node_paths=PackedStringArray("PlayerNumber", "PlayerNumberGrabbed", "CursorSprite", "CursorShadowSprite", "CursorGrabbedSprite", "CursorGrabbedShadowSprite", "_animationTree")]
 layout_mode = 3
 anchors_preset = 0
 offset_transform_enabled = true
@@ -64,8 +82,9 @@ CursorSprite = NodePath("Cursor")
 CursorShadowSprite = NodePath("Shadow")
 CursorGrabbedSprite = NodePath("CursorGrabbed")
 CursorGrabbedShadowSprite = NodePath("ShadowGrabbed")
-DanceAnimation = NodePath("../DanceAnim/AnimationTree")
-CursorWeight = 32.0
+_animationTree = NodePath("../AnimationTree")
+MoveToCursor = true
+CursorWeight = 30.0
 Colors = ExtResource("2_lofu2")
 Color = "White"
 
@@ -95,7 +114,6 @@ scale = Vector2(0.3345, 0.33450004)
 pivot_offset = Vector2(72.49961, 96.66617)
 mouse_filter = 2
 mouse_behavior_recursive = 1
-texture = ExtResource("4_224k7")
 expand_mode = 1
 
 [node name="Cursor" type="TextureRect" parent="Control" unique_id=137325837]
@@ -144,7 +162,6 @@ scale = Vector2(0.3345, 0.33450004)
 pivot_offset = Vector2(72.49961, 96.66617)
 mouse_filter = 2
 mouse_behavior_recursive = 1
-texture = ExtResource("7_iah7b")
 expand_mode = 1
 
 [node name="Label" type="Label" parent="Control/CursorGrabbed" unique_id=1644607627]
@@ -166,16 +183,8 @@ theme_override_font_sizes/font_size = 89
 text = "1"
 
 [node name="RemoteTransform2D" type="RemoteTransform2D" parent="Control" unique_id=1274757609]
+visible = false
 remote_path = NodePath("../../Node2D")
-
-[node name="DanceAnim" type="AnimationPlayer" parent="." unique_id=1347980016]
-libraries/CursorDance = ExtResource("10_3rmu6")
-
-[node name="AnimationTree" type="AnimationTree" parent="DanceAnim" unique_id=1011559140]
-root_node = NodePath("../..")
-tree_root = ExtResource("11_dyora")
-anim_player = NodePath("..")
-parameters/blend_position = -9.0
 
 [node name="Node2D" type="Node2D" parent="." unique_id=1499973718]
 z_index = -1
@@ -197,3 +206,16 @@ scale_amount_curve = SubResource("Curve_3rmu6")
 color_ramp = SubResource("Gradient_bfg8b")
 color_initial_ramp = SubResource("Gradient_c3ucm")
 hue_variation_max = 0.97
+
+[node name="Anim" type="AnimationPlayer" parent="." unique_id=2021429237]
+deterministic = true
+libraries/ = SubResource("AnimationLibrary_y6xgn")
+libraries/Cursor = ExtResource("11_y6xgn")
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=1312810120]
+tree_root = ExtResource("12_jejj3")
+anim_player = NodePath("../Anim")
+parameters/MoveToChannelBlend/blend_amount = 0.0
+parameters/MoveToChannelTimeSeek/seek_request = -1.0
+parameters/DanceTimeSeek/seek_request = -1.0
+parameters/DanceBlend/blend_amount = 0.0

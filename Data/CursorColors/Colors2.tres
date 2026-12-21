@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="CursorColorsDB" format=3 uid="uid://d06v51qxcw2hw"]
+
+[ext_resource type="Script" uid="uid://cbnmdxqvunsca" path="res://Data/CursorColors/CursorColorsDB.cs" id="11_el33b"]
+
+[resource]
+script = ExtResource("11_el33b")
+ColorsDatabase = Dictionary[String, String]({
+"Black": "res://Data/CursorColors/Black.tres",
+"Blue": "res://Data/CursorColors/Blue.tres",
+"Cyan": "res://Data/CursorColors/Cyan.tres",
+"Green": "res://Data/CursorColors/Green.tres",
+"Magenta": "res://Data/CursorColors/Magenta.tres",
+"Orange": "res://Data/CursorColors/Orange.tres",
+"Pink": "res://Data/CursorColors/Pink.tres",
+"Red": "res://Data/CursorColors/Red.tres"
+})

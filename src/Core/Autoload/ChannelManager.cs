@@ -17,8 +17,10 @@ public partial class ChannelManager : Node
     {
         foreach (var (key, value) in Globals.Savedata.Channels)
         {
-            GD.Print($"{key} {value.Author} {value.Version} {value.Path} {value.Position}");
-            LoadAndPlaceChannel(value.Path, key, value.Position);
+            {
+                GD.Print($"{key} {value.Author} {value.Version} {value.Path} {value.Position}");
+                LoadAndPlaceChannel(key, value.Author, value.Version, value.Path, value.Position, value.id);
+            }
         }
 
         return true;
@@ -31,64 +33,79 @@ public partial class ChannelManager : Node
         ChannelExists
     }
 
-    public SaveChannelError SaveChannel(string key, string author, float version, string path, Vector2 position)
+    public SaveChannelError SaveChannel(string key, string author, float version, string path, Vector2 position, string id, bool Moving = false)
     {
-
         if (path == null)
         {
             GD.PushWarning("ChannelManager: failed to save channel.");
             return SaveChannelError.PathNull;
         }
 
-        if (Globals.Savedata.Channels.ContainsKey(key))
+        if (Globals.Savedata.Channels.ContainsKey(key) && !Moving)
         {
             GD.PushWarning($"ChannelManager: channel with key '{key}' already exists.");
             return SaveChannelError.ChannelExists;
         }
 
-        Globals.Savedata.Channels.Add(key, new Channels(author, version, path, position));
+        Globals.Savedata.Channels[key] = new Channels(author, version, path, position, id); ;
         SavingSystem.Save(Globals.Savedata);
         return SaveChannelError.Success;
     }
 
-    public bool LoadAndPlaceChannel(string path, string name, Vector2 position)
+    public void RemoveChannel(string key)
     {
-        var error = SafePckLoader.LoadZip(path);
+        if (Globals.Savedata.Channels.Remove(key))
+        {
+            SavingSystem.Save(Globals.Savedata);
+        }
+    }
 
-        if (error == false)
+    public bool LoadAndPlaceChannel(string key, string author, float version, string path, Vector2 position, string id)
+    {
+        if (!SafePckLoader.LoadZip(path))
         {
             return false;
         }
 
-        string basePath = "res://Data/Channels/";
-        string[] channels = DirAccess.GetDirectoriesAt(basePath);
+        // Target the specific channel's directory directly
+        string targetDir = "res://Data/Channels/".PathJoin(id);
 
-        foreach (string dirName in channels)
+        if (!DirAccess.DirExistsAbsolute(targetDir))
         {
-            string fullDirPath = basePath.PathJoin(dirName);
-            string[] files = DirAccess.GetFilesAt(fullDirPath);
+            GD.PushError($"Channel directory not found: {targetDir}");
+            return false;
+        }
 
-            var channelButton = ObjectHelper.Create<ChannelButton>(
-                "ChannelButton",
-                position,
-                "/root/SystemMenu/Channels/ChannelsContainer/ChannelsGrid2"
-            );
-            channelButton.Position = position;
-            channelButton.PopupText = name;
-            var mask = channelButton.GetNode("TextureRect");
-
-            foreach (string fileName in files)
+        string[] files = DirAccess.GetFilesAt(targetDir);
+        foreach (string fileName in files)
+        {
+            if (fileName.EndsWith("icon.tscn"))
             {
-                if (fileName.EndsWith("icon.tscn"))
-                {
-                    string fullFilePath = fullDirPath.PathJoin(fileName);
-                    PackedScene channelScene = GD.Load<PackedScene>(fullFilePath);
-                    Node2D channelInstance = channelScene.Instantiate<Node2D>();
-                    mask.AddChild(channelInstance);
-                    return true;
-                }
+                var channelButton = ObjectHelper.Create<ChannelButton>(
+                    "ChannelButton",
+                    position,
+                    "/root/SystemMenu/Channels/ChannelsContainer/ChannelsGrid2"
+                );
+                channelButton.Position = position;
+                channelButton.PopupText = key;
+                channelButton.SetMeta("key", key);
+                channelButton.SetMeta("author", author);
+                channelButton.SetMeta("version", version);
+                channelButton.SetMeta("path", path);
+                channelButton.SetMeta("position", position);
+                channelButton.SetMeta("id", id);
+
+
+                var mask = channelButton.GetNode("TextureRect").GetNode("iconMask");
+
+                string fullFilePath = targetDir.PathJoin(fileName);
+                PackedScene channelScene = GD.Load<PackedScene>(fullFilePath);
+                Node2D channelInstance = channelScene.Instantiate<Node2D>();
+                mask.AddChild(channelInstance);
+                return true;
             }
         }
-        return true;
+
+        return false;
     }
 }

@@ -18,6 +18,7 @@ public partial class SceneManager : Node
     public void ChangeScene(string path)
     {
         var err = GetTree().ChangeSceneToFile(path);
+
         if (err != Error.Ok)
         {
             GD.PrintErr($"SceneManager: failed to change scene to '{path}' ({err})");
@@ -39,11 +40,16 @@ public partial class SceneManager : Node
         await ToSignal(GetTree().CreateTimer(delay), SceneTreeTimer.SignalName.Timeout);
 
         if (ScreenFade.Instance != null)
+        {
             await ScreenFade.Instance.FadeOut();
+        }
         else
             GD.PrintErr("SceneManager: ScreenFade.Instance is null, skipping fade.");
 
         ChangeScene(path);
+        await ToSignal(GetTree().CreateTimer(0.3), SceneTreeTimer.SignalName.Timeout);
+        ScreenFade.Instance.Screen.Texture = null;
+        ScreenFade.Instance.image = null;
     }
 
     public async Task ChangeFadeScene(float delay, string path, float speed = 1)

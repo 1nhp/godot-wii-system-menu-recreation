@@ -34,6 +34,5 @@ public partial class PopupBoxManager : Node
         _popupBoxNode.Container.Position = position - (_popupBoxNode.Container.Size / 2.0f);
 
         _popupBoxNode.AnimPlayer.Play("PopupBox/Hide");
-        _popupBoxNode = null;
     }
 }

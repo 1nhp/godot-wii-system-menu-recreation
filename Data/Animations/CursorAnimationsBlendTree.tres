@@ -1,0 +1,37 @@
+[gd_resource type="AnimationNodeBlendTree" format=3 uid="uid://3kt7ubh6iuco"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_jejj3"]
+animation = &"Cursor/MoveToChannel"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_3rmu6"]
+animation = &"Cursor/Dance"
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_dyora"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_dyora"]
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_3rmu6"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_2jdv3"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_dyora"]
+animation = &"RESET"
+
+[resource]
+graph_offset = Vector2(-255.09424, 59.688793)
+nodes/output/position = Vector2(656, 752)
+nodes/Dance/node = SubResource("AnimationNodeAnimation_3rmu6")
+nodes/Dance/position = Vector2(-224, 160)
+nodes/Animation/node = SubResource("AnimationNodeAnimation_jejj3")
+nodes/Animation/position = Vector2(-304, 528)
+nodes/MoveToChannelBlend/node = SubResource("AnimationNodeBlend2_3rmu6")
+nodes/MoveToChannelBlend/position = Vector2(48, 528)
+nodes/MoveToChannelTimeSeek/node = SubResource("AnimationNodeTimeSeek_2jdv3")
+nodes/MoveToChannelTimeSeek/position = Vector2(256, 528)
+nodes/DanceTimeSeek/node = SubResource("AnimationNodeTimeSeek_dyora")
+nodes/DanceTimeSeek/position = Vector2(144, 160)
+nodes/DanceBlend/node = SubResource("AnimationNodeBlend2_dyora")
+nodes/DanceBlend/position = Vector2(0, 160)
+nodes/Reset/node = SubResource("AnimationNodeAnimation_dyora")
+nodes/Reset/position = Vector2(-224, 336)
+node_connections = [&"output", 0, &"MoveToChannelTimeSeek", &"MoveToChannelBlend", 0, &"DanceTimeSeek", &"MoveToChannelBlend", 1, &"Animation", &"MoveToChannelTimeSeek", 0, &"MoveToChannelBlend", &"DanceTimeSeek", 0, &"DanceBlend", &"DanceBlend", 0, &"Reset", &"DanceBlend", 1, &"Dance"]

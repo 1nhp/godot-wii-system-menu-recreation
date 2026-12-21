@@ -7,6 +7,8 @@ colors = PackedColorArray(1, 1, 1, 1, 0.03529412, 1, 1, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_3gebb"]
 gradient = SubResource("Gradient_ybh31")
+width = 16
+height = 16
 fill_from = Vector2(0.5, 0.6)
 fill_to = Vector2(0.5, 1)
 

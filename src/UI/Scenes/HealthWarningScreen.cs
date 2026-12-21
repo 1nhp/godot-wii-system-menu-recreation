@@ -1,6 +1,7 @@
 using Godot;
 using Core.Autoloads;
-
+using Helpers;
+using UI.Components;
 
 public partial class HealthWarningScreen : Node
 {

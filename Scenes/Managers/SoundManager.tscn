@@ -16,6 +16,11 @@
 [ext_resource type="AudioStream" uid="uid://di42f5m1t8v6k" path="res://Assets/SFX/ScrollChannels.ogg" id="12_spd87"]
 [ext_resource type="AudioStream" uid="uid://cnlvm6eyvlrev" path="res://Assets/SFX/Paper.ogg" id="13_7mc56"]
 [ext_resource type="AudioStream" uid="uid://ca3264137awhr" path="res://Assets/SFX/Wrong.ogg" id="14_rvu3w"]
+[ext_resource type="AudioStream" uid="uid://dys4jehr7ij1w" path="res://Assets/SFX/Result.ogg" id="17_e1cah"]
+[ext_resource type="AudioStream" uid="uid://d36roj53wggw3" path="res://Assets/SFX/ChannelMove.ogg" id="17_ku3k1"]
+[ext_resource type="AudioStream" uid="uid://bpjk68b7sc0la" path="res://Assets/SFX/ChannelMove2.ogg" id="18_paatv"]
+[ext_resource type="AudioStream" uid="uid://dercn6ad6tpbc" path="res://Assets/SFX/ChannelMoved.ogg" id="19_fa705"]
+[ext_resource type="AudioStream" uid="uid://bggxyhteac72g" path="res://Assets/SFX/Dragging.ogg" id="20_fa705"]
 
 [node name="SoundManager" type="Node2D" unique_id=1483975434]
 script = ExtResource("1_6mkid")
@@ -25,74 +30,120 @@ stream = ExtResource("1_i85mc")
 volume_db = -4.0
 max_polyphony = 4
 bus = &"Reverb High"
+playback_type = 1
 
 [node name="ButtonCancel" type="AudioStreamPlayer" parent="." unique_id=1892865023]
 stream = ExtResource("3_3tmmh")
 volume_db = -4.0
 max_polyphony = 4
 bus = &"Reverb High"
+playback_type = 1
 
 [node name="ButtonHover" type="AudioStreamPlayer" parent="." unique_id=1863555994]
 stream = ExtResource("3_whrjf")
 volume_db = -4.0
-max_polyphony = 4
-bus = &"Reverb Low"
+bus = &"Sounds"
+playback_type = 1
 
 [node name="ButtonToggled" type="AudioStreamPlayer" parent="." unique_id=121023662]
 stream = ExtResource("4_tnyth")
 bus = &"Reverb Low"
+playback_type = 1
 
 [node name="PopupMenuOpen" type="AudioStreamPlayer" parent="." unique_id=1095081721]
 stream = ExtResource("6_u4vlf")
 volume_db = -8.587
-bus = &"Reverb Low"
+bus = &"Reverb High"
+playback_type = 1
 
 [node name="PopupMenuClose" type="AudioStreamPlayer" parent="." unique_id=455601348]
 stream = ExtResource("7_8hcwa")
 volume_db = -8.587
 bus = &"Reverb High"
+playback_type = 1
 
 [node name="PopupBox" type="AudioStreamPlayer" parent="." unique_id=1435603751]
 stream = ExtResource("8_55mqs")
 volume_db = -8.587
 bus = &"Reverb High"
+playback_type = 1
 
 [node name="KeyboardSpace" type="AudioStreamPlayer" parent="." unique_id=340827969]
 stream = ExtResource("8_soayk")
 volume_db = -11.158
 bus = &"Reverb Low"
+playback_type = 1
 
 [node name="KeyboardCantType" type="AudioStreamPlayer" parent="." unique_id=1281378901]
 stream = ExtResource("9_hlo8y")
 bus = &"Reverb Low"
+playback_type = 1
 
 [node name="Click" type="AudioStreamPlayer" parent="." unique_id=1326810732]
 stream = ExtResource("5_qns2u")
 bus = &"Sounds"
+playback_type = 1
 
 [node name="ScrollChannels" type="AudioStreamPlayer" parent="." unique_id=767916924]
 stream = ExtResource("12_spd87")
 bus = &"Sounds"
+playback_type = 1
 
 [node name="NotificationOpen" type="AudioStreamPlayer" parent="." unique_id=1685331837]
 stream = ExtResource("6_yvryh")
 volume_db = -3.648
 bus = &"Reverb High"
+playback_type = 1
 
 [node name="KeyboardType" type="AudioStreamPlayer" parent="." unique_id=1655310707]
 stream = ExtResource("8_gv4pr")
 volume_db = -11.859
 max_polyphony = 4
 bus = &"Reverb Low"
+playback_type = 1
 
 [node name="Paper" type="AudioStreamPlayer" parent="." unique_id=368220309]
 stream = ExtResource("13_7mc56")
 volume_db = -11.859
 max_polyphony = 4
 bus = &"Reverb Low"
+playback_type = 1
 
 [node name="Wrong" type="AudioStreamPlayer" parent="." unique_id=1750942736]
 stream = ExtResource("14_rvu3w")
 volume_db = -5.737
 max_polyphony = 4
 bus = &"Reverb Low"
+playback_type = 1
+
+[node name="Result" type="AudioStreamPlayer" parent="." unique_id=901716938]
+stream = ExtResource("17_e1cah")
+volume_db = -5.737
+max_polyphony = 4
+bus = &"Reverb Low"
+playback_type = 1
+
+[node name="ChannelMove" type="AudioStreamPlayer" parent="." unique_id=1069336805]
+stream = ExtResource("17_ku3k1")
+volume_db = -5.737
+bus = &"Sounds"
+playback_type = 1
+
+[node name="ChannelMove2" type="AudioStreamPlayer" parent="." unique_id=1504942276]
+stream = ExtResource("18_paatv")
+volume_db = -5.737
+bus = &"Sounds"
+playback_type = 1
+
+[node name="ChannelMoved" type="AudioStreamPlayer" parent="." unique_id=471946359]
+stream = ExtResource("19_fa705")
+volume_db = -5.737
+bus = &"Sounds"
+playback_type = 1
+
+[node name="Dragging" type="AudioStreamPlayer2D" parent="." unique_id=923914268]
+stream = ExtResource("20_fa705")
+volume_db = -2.242
+panning_strength = 3.0
+bus = &"Sounds"
+playback_type = 1

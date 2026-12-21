@@ -3,10 +3,127 @@
 [ext_resource type="Theme" uid="uid://chjaroiurlmde" path="res://Data/Themes/ChannelButton.tres" id="1_24ynk"]
 [ext_resource type="Script" uid="uid://cng03e0288wlv" path="res://src/UI/Components/Buttons/ChannelButton.cs" id="2_j8abg"]
 [ext_resource type="Texture2D" uid="uid://cna7ce3q53w3d" path="res://Assets/Sprites/SystemMenu/ChannelOutlineMask.svg" id="3_0kwix"]
+[ext_resource type="Texture2D" uid="uid://d3ifhcw2q76pc" path="res://Assets/Sprites/SystemMenu/ChannelButtonDragging.svg" id="4_j8abg"]
+[ext_resource type="Texture2D" uid="uid://6kstyj8wax46" path="res://Assets/Sprites/SystemMenu/ChannelButtonDragging_outline.svg" id="5_0kwix"]
 
-[node name="ChannelButton" type="Button" unique_id=1808544510]
-custom_minimum_size = Vector2(260, 140)
-custom_maximum_size = Vector2(260, 140)
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0kwix"]
+
+[sub_resource type="Animation" id="Animation_qw4i2"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TextureRect/Line:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("TextureRect/Line:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("TextureRect/iconMask:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("TextureRect/iconMask:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_og8gn"]
+_data = {
+&"RESET": SubResource("Animation_qw4i2")
+}
+
+[sub_resource type="Animation" id="Animation_0kwix"]
+resource_name = "Moved"
+length = 0.7
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TextureRect/Line:modulate")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.08462591, 0.5, 0.6333333),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("TextureRect/Line:scale")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.033333335, 0.06666667, 0.1, 0.19999999, 0.38104013),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0.805, 0.805), Vector2(1.075, 1.075), Vector2(1.092, 0.741), Vector2(1.075, 0.265), Vector2(13.805, 0.265), Vector2(13.805, 4.915)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("TextureRect/iconMask:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.44936207),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("TextureRect/iconMask:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.49449772, 0.6251197),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_qw4i2"]
+_data = {
+&"Moved": SubResource("Animation_0kwix")
+}
+
+[node name="ChannelButton" type="Button" unique_id=1808544510 node_paths=PackedStringArray("DraggingTexture2D", "IconMask", "AnimPlayer", "Line", "_visibleOnScreenNotifier")]
+custom_minimum_size = Vector2(265, 145)
+custom_maximum_size = Vector2(265, 145)
 offset_right = 260.0
 offset_bottom = 140.0
 pivot_offset = Vector2(130, 70)
@@ -15,22 +132,104 @@ offset_transform_visual_only = false
 theme = ExtResource("1_24ynk")
 script = ExtResource("2_j8abg")
 ClickSound = "Click"
+DraggingTexture2D = NodePath("Dragging")
+IconMask = NodePath("TextureRect")
+AnimPlayer = NodePath("AnimationPlayer")
+Line = NodePath("TextureRect/Line")
+_visibleOnScreenNotifier = NodePath("VisibleOnScreenNotifier2D")
 _popupOffset = Vector2(0, 90)
 PopupText = "channel_name"
 ShowPopup = true
 metadata/_custom_type_script = "uid://cng03e0288wlv"
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=350292228]
-modulate = Color(0.8, 0.8, 0.8, 1)
-self_modulate = Color(0.8509804, 0.8509804, 0.8509804, 1)
+self_modulate = Color(0.8, 0.8, 0.8, 1)
 clip_children = 2
 clip_contents = true
 layout_mode = 0
-offset_left = 2.2081013
-offset_top = 2.3931065
-offset_right = 258.15848
-offset_bottom = 134.69234
-pivot_offset = Vector2(127.7919, 66.606895)
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 264.0
+offset_bottom = 144.0
+pivot_offset = Vector2(128, 66.606895)
 mouse_filter = 2
 texture = ExtResource("3_0kwix")
 expand_mode = 1
+
+[node name="iconMask" type="Node2D" parent="TextureRect" unique_id=822211379]
+z_as_relative = false
+
+[node name="Line" type="ColorRect" parent="TextureRect" unique_id=2049079804]
+modulate = Color(1, 1, 1, 0)
+visibility_layer = 512
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -12.25
+offset_top = -57.5
+offset_right = 12.25
+offset_bottom = 57.5
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(10.25, 59.5)
+mouse_filter = 2
+mouse_behavior_recursive = 1
+
+[node name="Dragging" type="TextureRect" parent="." unique_id=1310859257]
+visible = false
+self_modulate = Color(0, 1.428098, 1.783454, 0.8901961)
+z_index = 9
+material = SubResource("ShaderMaterial_0kwix")
+layout_mode = 0
+offset_left = 19.542847
+offset_top = 20.0
+offset_right = 230.74287
+offset_bottom = 132.0
+pivot_offset = Vector2(127.7919, 66.606895)
+mouse_filter = 2
+texture = ExtResource("4_j8abg")
+expand_mode = 1
+
+[node name="Shadow" type="TextureRect" parent="Dragging" unique_id=26337353]
+self_modulate = Color(0, 0, 0, 0.18039216)
+z_index = -1
+material = SubResource("ShaderMaterial_0kwix")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 8.408661
+offset_bottom = 12.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(127.7919, 66.606895)
+mouse_filter = 2
+texture = ExtResource("4_j8abg")
+expand_mode = 1
+
+[node name="Outline" type="TextureRect" parent="Dragging" unique_id=1865965981]
+material = SubResource("ShaderMaterial_0kwix")
+clip_contents = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(127.7919, 66.606895)
+mouse_filter = 2
+texture = ExtResource("5_0kwix")
+expand_mode = 1
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=455723001]
+rect = Rect2(0, 0, 260, 135)
+show_rect = false
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1507223199]
+libraries/ = SubResource("AnimationLibrary_og8gn")
+libraries/ChannelButton = SubResource("AnimationLibrary_qw4i2")

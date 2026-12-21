@@ -3,64 +3,81 @@
 [ext_resource type="Theme" uid="uid://chjaroiurlmde" path="res://Data/Themes/ChannelButton.tres" id="1_a0mge"]
 [ext_resource type="Script" uid="uid://ustpkjxwbekt" path="res://src/UI/Components/Buttons/EmptyChannel.cs" id="2_ku38g"]
 [ext_resource type="Texture2D" uid="uid://cna7ce3q53w3d" path="res://Assets/Sprites/SystemMenu/ChannelOutlineMask.svg" id="3_4rmi6"]
-[ext_resource type="Texture2D" uid="uid://c51ris8i31wvo" path="res://Assets/Sprites/Icons/WiiLogo.svg" id="4_0i6d6"]
+[ext_resource type="Texture2D" uid="uid://dhspgwsi6hy6i" path="res://Assets/Sprites/Icons/WiiLogo.svg" id="4_0i6d6"]
 [ext_resource type="Texture2D" uid="uid://wuehhleypg0t" path="res://Assets/Sprites/Scanline.svg" id="5_4rmi6"]
 [ext_resource type="AnimationLibrary" uid="uid://dllghpymeoltt" path="res://Data/Animations/EmptyChannel.res" id="5_ku38g"]
+[ext_resource type="Texture2D" uid="uid://ykffm01ce2m1" path="res://Assets/Sprites/SystemMenu/ChannelNoise_1.png" id="6_dsrk3"]
 
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_4rmi6"]
-noise_type = 5
-frequency = 0.5947
-fractal_type = 0
-fractal_octaves = 1
-fractal_lacunarity = 0.0
-fractal_gain = 0.0
-fractal_ping_pong_strength = 39.175
+[sub_resource type="Animation" id="Animation_dsrk3"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Mask/Noise:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("6_dsrk3")]
+}
 
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_0i6d6"]
-noise = SubResource("FastNoiseLite_4rmi6")
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_qh0j8"]
+_data = {
+&"RESET": SubResource("Animation_dsrk3")
+}
 
-[node name="EmptyChannel" type="Button" unique_id=953266128]
-custom_minimum_size = Vector2(260, 140)
-custom_maximum_size = Vector2(260, 140)
-offset_right = 260.0
-offset_bottom = 140.0
+[node name="EmptyChannel" type="Button" unique_id=953266128 node_paths=PackedStringArray("_visibleOnScreenNotifier")]
+custom_minimum_size = Vector2(265, 145)
+custom_maximum_size = Vector2(265, 145)
+offset_right = 265.0
+offset_bottom = 145.0
 pivot_offset = Vector2(130, 70)
 offset_transform_enabled = true
 mouse_filter = 1
 theme = ExtResource("1_a0mge")
 script = ExtResource("2_ku38g")
 ClickSound = "Click"
+_visibleOnScreenNotifier = NodePath("VisibleOnScreenNotifier2D")
 _popupOffset = Vector2(0, 90)
 PopupText = "system_menu_place_channel"
 ShowPopup = true
 
 [node name="Mask" type="TextureRect" parent="." unique_id=1313454691]
 self_modulate = Color(0.94369775, 0.9436977, 0.94369763, 1)
-clip_children = 2
-clip_contents = true
+clip_children = 1
 layout_mode = 0
-offset_left = 2.0
-offset_top = 2.3931065
-offset_right = 258.15848
-offset_bottom = 134.69234
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 264.0
+offset_bottom = 144.0
 pivot_offset = Vector2(128, 66.606895)
 mouse_filter = 2
+mouse_behavior_recursive = 1
 texture = ExtResource("3_4rmi6")
 expand_mode = 1
 
-[node name="BG" type="TextureRect" parent="Mask" unique_id=1911774707]
-modulate = Color(0.90881085, 0.908811, 0.90881073, 1)
-self_modulate = Color(0.94369775, 0.9436977, 0.94369763, 1)
-clip_contents = true
+[node name="Noise" type="TextureRect" parent="Mask" unique_id=1453415982]
+modulate = Color(1, 1, 1, 0.1764706)
+layout_mode = 0
+offset_left = -10.208101
+offset_top = -6.3931065
+offset_right = 274.0
+offset_bottom = 147.0
+texture = ExtResource("6_dsrk3")
+expand_mode = 1
+
+[node name="BG" type="ColorRect" parent="Mask" unique_id=1548535103]
+modulate = Color(0.9411765, 0.9411765, 0.9411765, 1)
 layout_mode = 0
 offset_left = -3.2081013
 offset_top = -6.3931065
-offset_right = 258.15848
-offset_bottom = 134.69232
+offset_right = 269.0
+offset_bottom = 141.0
 pivot_offset = Vector2(127.26755, 60.89238)
 mouse_filter = 2
-texture = ExtResource("3_4rmi6")
-expand_mode = 1
+color = Color(0.88453114, 0.88453114, 0.88453114, 0.7490196)
 
 [node name="WiiLogo2" type="TextureRect" parent="Mask" unique_id=530600708]
 modulate = Color(0.9019608, 0.9019608, 0.9019608, 0.18039216)
@@ -82,23 +99,18 @@ expand_mode = 1
 [node name="Sprite2D" type="Sprite2D" parent="Mask" unique_id=100981750]
 modulate = Color(1, 1, 1, 0.2901961)
 texture_repeat = 2
-position = Vector2(128.5, 52.122536)
+position = Vector2(128.5, 23.321493)
 scale = Vector2(26.9, 3.144737)
 texture = ExtResource("5_4rmi6")
 region_enabled = true
 region_rect = Rect2(-0.08588219, -0.09438896, 10.085882, 76.54889)
 
-[node name="Noise" type="TextureRect" parent="Mask" unique_id=1453415982]
-modulate = Color(0.9372549, 0.9372549, 0.9372549, 0.05882353)
-layout_mode = 0
-offset_left = -10.208101
-offset_top = -6.3931065
-offset_right = 264.7919
-offset_bottom = 191.60689
-texture = SubResource("NoiseTexture2D_0i6d6")
-expand_mode = 1
-
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=148861709]
+libraries/ = SubResource("AnimationLibrary_qh0j8")
 libraries/EmptyChannel = ExtResource("5_ku38g")
 autoplay = &"EmptyChannel/new_animation"
 speed_scale = 0.3
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=826567316]
+rect = Rect2(0, 0, 260, 135)
+show_rect = false

@@ -38,6 +38,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+focus_mode = 2
 texture = ExtResource("2_y42p8")
 expand_mode = 3
 
@@ -209,7 +210,7 @@ theme_override_font_sizes/font_size = 28
 text = "Random name"
 script = ExtResource("6_pnmq5")
 ClickSound = "Click"
-DebounceDelay = 0
+DebounceDelay = 0.0
 metadata/_custom_type_script = "uid://cdo42w1tganwp"
 
 [node name="Back" type="Button" parent="." unique_id=1791071433]

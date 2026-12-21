@@ -3,34 +3,50 @@ using System;
 
 public partial class Clock : Node
 {
-	[Export] public Label DateLabel { get; set; }
-	[Export] public RichTextLabel TimeLabel { get; set; }
-	[Export] public RichTextLabel TimeDot { get; set; }
+    [Export] public Label DateLabel { get; set; }
+    [Export] public RichTextLabel TimeLabel { get; set; }
+    [Export] public bool TimeOnly { get; set; }
+    [Export] public bool DateOnly { get; set; }
 
+    public override void _Ready()
+    {
+        if (TimeOnly && DateLabel != null)
+        {
+            DateLabel.QueueFree();
+            DateLabel = null;
+        }
 
-	public override void _Ready()
-	{
-		_UpdateDate();
-		TimeDot.Text = "[pulse freq=2 color=#ffffff00]:[/pulse]";
-	}
+        if (DateOnly && TimeLabel != null)
+        {
+            TimeLabel.QueueFree();
+            TimeLabel = null;
+        }
 
-	public async void _UpdateDate()
-	{
-		while (true)
-		{
-			DateTime now = DateTime.Now;
+        UpdateClockLoop();
+    }
 
-			string formattedDate = now.ToString("MMM d/d");
-			string time = now.ToString("h mm");
-			string amPm = now.ToString("tt");
+    private async void UpdateClockLoop()
+    {
+        while (IsInstanceValid(this))
+        {
+            DateTime now = DateTime.Now;
 
-			DateLabel.Text = formattedDate;
-			TimeLabel.Text = $"{time} [font_size=30]{amPm}[/font_size]";
+            if (!TimeOnly && DateLabel != null)
+            {
+                DateLabel.Text = now.ToString("ddd, MMM d");
+            }
 
-			await ToSignal(
-				GetTree().CreateTimer(60),
-				SceneTreeTimer.SignalName.Timeout
-			);
-		}
-	}
+            if (!DateOnly && TimeLabel != null)
+            {
+                string hour = now.ToString("%h");
+                string minute = now.ToString("mm");
+                string amPm = now.ToString("tt");
+
+                TimeLabel.Text = $"[font glyph_spacing=5]{hour}[pulse freq=2 color=#ffffff00]:[/pulse]{minute}[/font][font_size=36] {amPm}[/font_size]";
+            }
+
+            double secondsUntilNextMinute = 60.0 - now.Second - (now.Millisecond / 1000.0);
+            await ToSignal(GetTree().CreateTimer(secondsUntilNextMinute), SceneTreeTimer.SignalName.Timeout);
+        }
+    }
 }

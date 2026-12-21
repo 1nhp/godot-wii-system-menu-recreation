@@ -2,10 +2,9 @@
 
 [ext_resource type="FontFile" uid="uid://cjrava8oc88hk" path="res://Assets/Fonts/CafeSTD.ttf" id="1_6n8qx"]
 [ext_resource type="Texture2D" uid="uid://c1kf7615yg05o" path="res://Assets/Sprites/Buttons/Button.svg" id="2_pwsjh"]
-[ext_resource type="Texture2D" uid="uid://lhjnqf1dhb88" path="res://Assets/Sprites/Buttons/Arrow.svg" id="3_pwsjh"]
+[ext_resource type="Texture2D" uid="uid://dp48pvl2jo6c" path="res://Assets/Sprites/Buttons/Arrow.svg" id="3_pwsjh"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1mj67"]
-texture = ExtResource("3_pwsjh")
 modulate_color = Color(0.5409905, 0.5409905, 0.5409905, 1)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_mlnp3"]

@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using Godot;
 
-public record Channels(string Author, float Version, string Path, Vector2 Position);
+public record Channels(string Author, float Version, string Path, Vector2 Position, string id);
 
 public class AppSaveData
 {

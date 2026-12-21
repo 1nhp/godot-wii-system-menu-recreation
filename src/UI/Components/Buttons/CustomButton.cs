@@ -15,6 +15,12 @@ public partial class CustomButton : PopupButtonHandler
 	public float DebounceDelay = 1.1f;
 	[Export]
 	public bool HasBeenPressed;
+
+	[Export]
+	public float HoverDebounceDelay = 0f;
+	[Export]
+	public bool HasBeenHovered;
+
 	[Export]
 	public bool Animate = true;
 
@@ -39,13 +45,22 @@ public partial class CustomButton : PopupButtonHandler
 		base._ExitTree();
 	}
 
-	private void _OnMouseEntered()
+	private async void _OnMouseEntered()
 	{
 		if (HasBeenPressed)
 			return;
+		if (HasBeenHovered)
+			return;
 
+		HasBeenHovered = true;
 		SoundManager.Instance.PlaySound("ButtonHover");
 		if (Animate) _animator.PlayAnim(ButtonAnimator.Animations.Hover);
+
+		await ToSignal(
+			GetTree().CreateTimer(HoverDebounceDelay),
+			SceneTreeTimer.SignalName.Timeout
+		);
+		HasBeenHovered = false;
 	}
 
 	private void _OnMouseExited()

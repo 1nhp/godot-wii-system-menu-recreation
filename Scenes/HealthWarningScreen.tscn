@@ -2,7 +2,6 @@
 
 [ext_resource type="Theme" uid="uid://c0hdjlwwjhvjv" path="res://Data/Themes/TextWhite.tres" id="1_1ll8h"]
 [ext_resource type="Script" uid="uid://n6dmlwy84w5f" path="res://src/UI/Scenes/HealthWarningScreen.cs" id="1_yrej2"]
-[ext_resource type="Texture2D" uid="uid://c8ept70v3x6it" path="res://Assets/Sprites/ReferenceImages/Screenshot_20261007_164839.png" id="2_rl150"]
 
 [node name="HealthWarningScreen" type="Control" unique_id=923748723 node_paths=PackedStringArray("ContinueTextLabel")]
 layout_mode = 3
@@ -70,4 +69,3 @@ horizontal_alignment = 1
 visible = false
 position = Vector2(640, 360)
 scale = Vector2(0.6666666, 0.71784645)
-texture = ExtResource("2_rl150")

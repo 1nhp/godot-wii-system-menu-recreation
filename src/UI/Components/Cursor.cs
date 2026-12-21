@@ -7,14 +7,14 @@ public partial class Cursor : Control
     [Export] private Label PlayerNumber { get; set; }
     [Export] private Label PlayerNumberGrabbed { get; set; }
 
-
     [Export] private TextureRect CursorSprite { get; set; }
     [Export] private TextureRect CursorShadowSprite { get; set; }
 
     [Export] private TextureRect CursorGrabbedSprite { get; set; }
     [Export] private TextureRect CursorGrabbedShadowSprite { get; set; }
-    [Export] private AnimationTree DanceAnimation { get; set; }
-    [Export] private bool Dancing { get; set; }
+    [Export] private AnimationTree _animationTree { get; set; }
+    [Export] public bool Animating { get; set; }
+    [Export] public bool MoveToCursor { get; set; }
 
     [Export] public float CursorWeight { get; set; } = 26f;
 
@@ -24,20 +24,42 @@ public partial class Cursor : Control
     public static Cursor Instance { get; set; }
 
     [Export] public CursorColorsDB Colors { get; set; }
+    [Export] public CursorColorData ColorResource;
     [Export] public string Color { get; set; }
 
-    public override void _Ready()
+    [Export] public bool CanAnimate { get; set; }
+
+
+    public async override void _Ready()
     {
         Instance = this;
         Input.MouseMode = Input.MouseModeEnum.Hidden;
         Position = GetViewport().GetMousePosition();
         ReplaceColor(Color);
+
+        await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+        SceneManager.Instance.SceneChanged += _onSceneChanged;
     }
 
     private Vector2 _mouseDelta;
 
-    public override void _Input(InputEvent @event)
+    public async override void _Input(InputEvent @event)
     {
+        if (@event is InputEventMouseButton mouseEvent && mouseEvent.Pressed)
+        {
+            await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+            Control focusedControl = GetViewport().GuiGetFocusOwner();
+
+            if (focusedControl != null && focusedControl.Name == "LineEdit")
+            {
+                CanAnimate = false;
+            }
+            else
+            {
+                CanAnimate = true;
+            }
+        }
+
         if (@event is InputEventMouseMotion motion)
         {
             _mouseDelta = motion.Relative;
@@ -47,49 +69,65 @@ public partial class Cursor : Control
             _mouseDelta = Vector2.Zero;
         }
 
-        if (@event.IsActionPressed("cursor_dance") && !@event.IsEcho())
+        if (@event.IsActionPressed("cursor_dance") && !@event.IsEcho() && CanAnimate)
         {
-            ToggleDance();
+            ToggleAnimation("Dance");
         }
     }
 
-    private Tween _danceTween;
-
-    private void ToggleDance()
+    private Tween _animTween;
+    public void ToggleAnimation(string animationName = "Dance")
     {
         SoundManager.Instance.PlaySound("Click");
-        Dancing = !Dancing;
+        Animating = !Animating;
 
-        _danceTween?.Kill();
+        _animTween?.Kill();
 
-        _danceTween = CreateTween();
-        _danceTween.TweenProperty(
-                DanceAnimation,
-                "parameters/blend_position",
-                Dancing ? 1f : -1f,
+        _animTween = CreateTween();
+        _animTween.TweenProperty(_animationTree,
+                "parameters/" + animationName + "Blend/blend_amount",
+                Animating ? 1f : 0f,
                 0.25f
             ).SetTrans(Tween.TransitionType.Quad)
             .SetEase(Tween.EaseType.InOut);
+
+
+        float blendVal = (float)_animationTree.Get("parameters/" + animationName + "Blend/blend_amount");
+        if (blendVal < 0.1)
+        {
+            _animationTree.Set("parameters/" + animationName + "TimeSeek/seek_request", 0.0);
+        }
     }
 
     public override void _Process(double delta)
     {
-        Position = Position.Lerp(GetViewport().GetMousePosition(), CursorWeight * (float)delta);
+        if (MoveToCursor)
+        {
+            Position = Position.Lerp(GetViewport().GetMousePosition(), CursorWeight * (float)delta);
+        }
         _holding = Input.IsActionPressed("mouse_left");
 
         if (_holding)
         {
             CursorGrabbedSprite.Show();
+            CursorGrabbedSprite.Texture = GD.Load<Texture2D>("res://Assets/Sprites/Cursor/CursorGrabbed.svg");
             CursorGrabbedShadowSprite.Show();
+            CursorGrabbedShadowSprite.Texture = GD.Load<Texture2D>("res://Assets/Sprites/Cursor/CursorGrabbedMasked.svg");
             CursorSprite.Hide();
+            CursorSprite.Texture = null;
             CursorShadowSprite.Hide();
+            CursorShadowSprite.Texture = null;
         }
         else
         {
             CursorGrabbedSprite.Hide();
+            CursorGrabbedSprite.Texture = null;
             CursorGrabbedShadowSprite.Hide();
+            CursorGrabbedShadowSprite.Texture = null;
             CursorSprite.Show();
+            CursorSprite.Texture = GD.Load<Texture2D>("res://Assets/Sprites/Cursor/CursorNormal.svg");
             CursorShadowSprite.Show();
+            CursorShadowSprite.Texture = GD.Load<Texture2D>("res://Assets/Sprites/Cursor/CursorNormalMasked.svg");
         }
 
         _targetRotation = _holding
@@ -101,15 +139,36 @@ public partial class Cursor : Control
 
     public void ReplaceColor(string color)
     {
-        var colorData = Colors[color];
+        var colorPath = Colors[color];
+        if (colorPath == null) return;
 
-        SetCursorShader(CursorSprite, colorData);
-        SetCursorShader(CursorGrabbedSprite, colorData);
+        var newColor = ResourceLoader.Load<CursorColorData>(colorPath, "", ResourceLoader.CacheMode.Ignore);
 
-        PlayerNumber.AddThemeColorOverride("font_color", colorData.TextColor);
-        PlayerNumberGrabbed.AddThemeColorOverride("font_color", colorData.TextColor);
+        SetCursorShader(CursorSprite, newColor);
+        SetCursorShader(CursorGrabbedSprite, newColor);
+
+        PlayerNumber.AddThemeColorOverride("font_color", newColor.TextColor);
+        PlayerNumberGrabbed.AddThemeColorOverride("font_color", newColor.TextColor);
     }
 
+    public void UnloadColor()
+    {
+        ColorResource.Gradient = null;
+        ColorResource = null;
+    }
+
+    private void _onSceneChanged(Node newScene)
+    {
+        UnloadColor();
+    }
+
+    private static void ClearCursorShader(TextureRect cursor)
+    {
+        if (cursor.Material is not ShaderMaterial shaderMaterial)
+            return;
+
+        shaderMaterial.SetShaderParameter("gradient_texture", default);
+    }
 
     private static void SetCursorShader(TextureRect cursor, CursorColorData color)
     {

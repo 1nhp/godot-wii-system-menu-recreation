@@ -25,12 +25,14 @@ public partial class ArrowButton : CustomButton
 
     public void _OnMouseEntered()
     {
+        if (HasBeenHovered) return;
         ArrowButtonScr.Call("hovered", _animPlayer2, _animPlayer3);
     }
     public void _OnMouseExited()
     {
         ArrowButtonScr.Call("left", _animPlayer2, _animPlayer3);
     }
+
     public void _OnPressed()
     {
         if (HasBeenPressed)
@@ -42,5 +44,9 @@ public partial class ArrowButton : CustomButton
     public override void _ExitTree()
     {
         ArrowButtonScr = null;
+
+        MouseEntered -= _OnMouseEntered;
+        MouseExited -= _OnMouseExited;
+        Pressed -= _OnPressed;
     }
 }

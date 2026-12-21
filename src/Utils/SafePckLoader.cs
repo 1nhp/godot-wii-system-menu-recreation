@@ -57,7 +57,8 @@ public static class SafePckLoader
                 return false;
             }
 
-            if (entry.FileContent.Contains("GDScript") || entry.FileContent.Contains("_func"))
+            if (!string.IsNullOrEmpty(entry.FileContent) &&
+                (entry.FileContent.Contains("GDScript") || entry.FileContent.Contains("func "))) // Note: GDScript uses "func ", not "_func"
             {
                 GD.PushWarning($"Blocked pack '{zipPath}': and its scene files contains script ({entry.Path}) and is malicious");
                 return false;

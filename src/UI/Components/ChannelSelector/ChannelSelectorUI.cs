@@ -70,7 +70,7 @@ public partial class ChannelSelectorUI : Node
             var label3 = ChannelSelectorModal.GetNode<Panel>("Panel").GetNode<Label>("Version");
             var placeButton = ChannelSelectorModal.GetNode<Panel>("Panel").GetNode<CustomButton>("PlaceButton");
             placeButton.SetMeta("channel_path", value.Path);
-            placeButton.Pressed += () => _placeButtonPressed(name, value.Author, value.Version, value.Path);
+            placeButton.Pressed += () => _placeButtonPressed(name, value.Author, value.Version, value.Path, value.id);
 
             label.Text = name;
             label2.Text = value.Author;
@@ -78,9 +78,9 @@ public partial class ChannelSelectorUI : Node
         }
     }
 
-    private void _placeButtonPressed(string name, string author, float version, string path)
+    private void _placeButtonPressed(string name, string author, float version, string path, string id)
     {
-        var error = ChannelSelectorLogic.PlaceButtonPressed(name, author, version, path, ButtonPosition);
+        var error = ChannelSelectorLogic.PlaceButtonPressed(name, author, version, path, ButtonPosition, id);
         if (error == true)
         {
             CloseMenu();

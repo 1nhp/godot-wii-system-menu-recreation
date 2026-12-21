@@ -1,53 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!-- Created with Inkscape (http://www.inkscape.org/) -->
-
-<svg
-   width="33.1436mm"
-   height="48.991764mm"
-   viewBox="0 0 33.143601 48.991764"
-   version="1.1"
-   id="svg1"
-   xml:space="preserve"
-   inkscape:export-filename="Cursor.svg"
-   inkscape:export-xdpi="96"
-   inkscape:export-ydpi="96"
-   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
-   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
-   xmlns="http://www.w3.org/2000/svg"
-   xmlns:svg="http://www.w3.org/2000/svg"><sodipodi:namedview
-     id="namedview1"
-     pagecolor="#ffffff"
-     bordercolor="#000000"
-     borderopacity="0.25"
-     inkscape:showpageshadow="2"
-     inkscape:pageopacity="0.0"
-     inkscape:pagecheckerboard="0"
-     inkscape:deskcolor="#d1d1d1"
-     inkscape:document-units="mm"
-     inkscape:zoom="4.0164221"
-     inkscape:cx="254.33084"
-     inkscape:cy="403.71753"
-     inkscape:window-width="1920"
-     inkscape:window-height="1006"
-     inkscape:window-x="0"
-     inkscape:window-y="0"
-     inkscape:window-maximized="1"
-     inkscape:current-layer="layer1"
-     showguides="false"><inkscape:page
-       x="0"
-       y="0"
-       width="33.1436"
-       height="48.991764"
-       id="page2"
-       margin="0"
-       bleed="0" /></sodipodi:namedview><defs
-     id="defs1" /><g
-     inkscape:label="Layer 1"
-     inkscape:groupmode="layer"
-     id="layer1"
-     style="display:inline"
-     transform="translate(-5.4579299,-4.7609578)"><path
-       style="display:inline;opacity:1;fill:#ffffff;fill-opacity:1;stroke:#000000;stroke-width:2.6;stroke-miterlimit:6;stroke-dasharray:none;stroke-opacity:1"
-       d="M 33.029939,52.452723 H 15.708567 c 0,0 -0.473001,-3.47621 -1.328472,-4.95793 -1.760808,-3.04981 -5.6468903,-3.10199 -7.0752243,-5.79524 -0.876594,-1.6529 -0.411692,-2.74485 -0.508511,-5.58979 -0.06776,-1.99113 0.01871,-4.03129 0.508511,-5.213772 0.912496,-2.202966 4.3718443,-5.302437 4.3718443,-5.302437 v 8.525889 -8.525889 -14.570493 c 0,0 -0.06649,-1.3340491 0.291131,-2.0635711 0.694335,-1.416391 2.163306,-2.90384 3.740721,-2.898517 1.563828,0.0053 3.00541,1.49201 3.689022,2.898517 0.326362,0.671477 0.296439,2.2232941 0.296439,2.2232941 v 15.982428 c 0,0 1.022996,-5.815292 3.220747,-5.755829 2.231289,0.06037 3.096793,-0.172081 2.949126,6.011932 -0.124372,-5.575282 3.339671,-6.210159 5.663964,-2.96332 l 0.490926,2.96332 c 0,0 0.778147,-4.710007 2.569601,-4.720372 1.852277,-0.01072 2.713139,4.849563 2.713139,4.849563 v 14.149047 c -0.255634,2.68017 -3.005236,3.29554 -3.759521,5.33658 -0.628669,1.70113 -0.512071,5.41659 -0.512071,5.41659 z"
-       id="path1"
-       sodipodi:nodetypes="ccssssczscscsccacccaccac" /></g></svg>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 93.95 138.874">
+  <defs>
+    <style>
+      .cls-1{fill:#ffffff;stroke:#000000;stroke-width:7.37;stroke-miterlimit:6}
+    </style>
+  </defs>
+  <title>CursorNormal.svg</title>
+  <g id="Layer_1" data-name="Layer 1">
+    <path id="path1" d="M78.157 135.189 L29.057 135.189 C29.057 135.189 27.716 125.335 25.291 121.135 C20.3 112.49 9.284 112.342 5.235 104.708 C2.751 100.022 4.068 96.927 3.794 88.863 C3.602 83.219 3.847 77.435 5.235 74.084 C7.822 67.839 17.628 59.053 17.628 59.053 L17.628 83.221 L17.628 59.053 L17.628 17.751 C17.628 17.751 17.44 13.969 18.453 11.901 C20.421 7.886 24.586 3.67 29.057 3.685 C33.49 3.7 37.576 7.914 39.514 11.901 C40.439 13.805 40.354 18.204 40.354 18.204 L40.354 63.508 C40.354 63.508 43.254 47.024 49.484 47.192 C55.809 47.364 58.262 46.705 57.844 64.234 C57.491 48.43 67.31 46.63 73.899 55.834 L75.291 64.234 C75.291 64.234 77.496 50.883 82.575 50.853 C87.825 50.823 90.265 64.6 90.265 64.6 L90.265 104.708 C89.541 112.305 81.747 114.05 79.608 119.835 C77.826 124.657 78.157 135.189 78.157 135.189 Z" class="cls-1"/>
+  </g>
+</svg>

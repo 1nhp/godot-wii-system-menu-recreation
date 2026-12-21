@@ -14,17 +14,24 @@ public partial class SoundManager : Node
         NodePath node,
         float minPitch = 1f,
         float maxPitch = 1f,
-        bool randomPitch = false)
+        bool randomPitch = false,
+        bool oneSound = false)
     {
         var soundNode = GetNodeOrNull(node);
 
         switch (soundNode)
         {
             case AudioStreamPlayer player:
+                if (player.Playing && oneSound == true)
+                    return;
+
                 Play(player, minPitch, maxPitch, randomPitch);
                 break;
 
             case AudioStreamPlayer2D player2D:
+                if (player2D.Playing && oneSound == true)
+                    return;
+
                 Play(player2D, minPitch, maxPitch, randomPitch);
                 break;
         }
@@ -38,11 +45,54 @@ public partial class SoundManager : Node
         {
             case AudioStreamPlayer player:
                 player.Stop();
-                GD.Print("aa shit");
                 break;
 
             case AudioStreamPlayer2D player2D:
                 player2D.Stop();
+                break;
+        }
+    }
+
+    public void ChangeSoundPosition(NodePath node, float position)
+    {
+        var soundNode = GetNodeOrNull(node);
+
+        switch (soundNode)
+        {
+            case AudioStreamPlayer player:
+                player.Seek(position);
+                break;
+
+            case AudioStreamPlayer2D player2D:
+                player2D.Seek(position);
+                break;
+        }
+    }
+
+    public void ChangeSound2DPosition(NodePath node, Vector2 position)
+    {
+        var soundNode = GetNodeOrNull(node);
+
+        switch (soundNode)
+        {
+            case AudioStreamPlayer2D player2D:
+                player2D.GlobalPosition = position;
+                break;
+        }
+    }
+
+    public void ChangeSoundVolume(NodePath node, float volume)
+    {
+        var soundNode = GetNodeOrNull(node);
+
+        switch (soundNode)
+        {
+            case AudioStreamPlayer player:
+                player.VolumeLinear = volume;
+                break;
+
+            case AudioStreamPlayer2D player2D:
+                player2D.VolumeLinear = volume;
                 break;
         }
     }
