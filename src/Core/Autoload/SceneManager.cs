@@ -3,6 +3,7 @@ using Godot;
 using VFX;
 namespace Core.Autoloads;
 
+
 public partial class SceneManager : Node
 {
     public static SceneManager Instance { get; private set; }

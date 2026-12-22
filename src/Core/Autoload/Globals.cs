@@ -46,6 +46,9 @@ public partial class Globals : Node
             GetTree().CurrentScene.GetPath()
         );
         channelButton.QueueFree();
+
+        var Confetti = ObjectHelper.Create<Control>("Confetti", Vector2.Zero, GetTree().CurrentScene.GetPath());
+        Confetti.QueueFree();
     }
 
 }

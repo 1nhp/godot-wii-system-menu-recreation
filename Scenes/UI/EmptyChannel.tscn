@@ -99,7 +99,7 @@ expand_mode = 1
 [node name="Sprite2D" type="Sprite2D" parent="Mask" unique_id=100981750]
 modulate = Color(1, 1, 1, 0.2901961)
 texture_repeat = 2
-position = Vector2(128.5, 23.321493)
+position = Vector2(128.5, 37.933716)
 scale = Vector2(26.9, 3.144737)
 texture = ExtResource("5_4rmi6")
 region_enabled = true

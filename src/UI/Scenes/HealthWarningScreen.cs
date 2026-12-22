@@ -2,6 +2,7 @@ using Godot;
 using Core.Autoloads;
 using Helpers;
 using UI.Components;
+using System;
 
 public partial class HealthWarningScreen : Node
 {
@@ -16,6 +17,13 @@ public partial class HealthWarningScreen : Node
         _tween = CreateTween();
         _tween.TweenProperty(ContinueTextLabel, "modulate:a", 1, 0.4);
         _canContinue = true;
+
+        DateTime today = DateTime.Now;
+
+        if (today.Month == 12 && today.Day == 23 && !Globals.Savedata.BirthdayWished)
+        {
+            SoundManager.Instance.PlaySound("ButtonToggled");
+        }
     }
 
     public async override void _Input(InputEvent @event)

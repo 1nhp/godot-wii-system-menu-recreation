@@ -21,6 +21,8 @@
 [ext_resource type="AudioStream" uid="uid://bpjk68b7sc0la" path="res://Assets/SFX/ChannelMove2.ogg" id="18_paatv"]
 [ext_resource type="AudioStream" uid="uid://dercn6ad6tpbc" path="res://Assets/SFX/ChannelMoved.ogg" id="19_fa705"]
 [ext_resource type="AudioStream" uid="uid://bggxyhteac72g" path="res://Assets/SFX/Dragging.ogg" id="20_fa705"]
+[ext_resource type="AudioStream" uid="uid://caluq42btgfx1" path="res://Assets/SFX/FireworkExplosion.ogg" id="22_4speu"]
+[ext_resource type="AudioStream" uid="uid://ujawox4opl0f" path="res://Assets/SFX/FireworkSparkle.ogg" id="23_m86ol"]
 
 [node name="SoundManager" type="Node2D" unique_id=1483975434]
 script = ExtResource("1_6mkid")
@@ -146,4 +148,18 @@ stream = ExtResource("20_fa705")
 volume_db = -2.242
 panning_strength = 3.0
 bus = &"Sounds"
+playback_type = 1
+
+[node name="Firework" type="AudioStreamPlayer2D" parent="." unique_id=1857754347]
+stream = ExtResource("22_4speu")
+volume_db = -10.339
+max_polyphony = 99
+panning_strength = 3.0
+bus = &"Reverb Low"
+playback_type = 1
+
+[node name="FireworkSparkle" type="AudioStreamPlayer" parent="." unique_id=1887843018]
+stream = ExtResource("23_m86ol")
+volume_db = -10.339
+bus = &"Reverb Low"
 playback_type = 1

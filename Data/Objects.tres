@@ -5,10 +5,13 @@
 [resource]
 script = ExtResource("1_gt5kf")
 Object = Dictionary[String, String]({
+"BirthdayAge": "res://Scenes/Effects/BirthdayAge.tscn",
+"BirthdayConfetti": "res://Scenes/Effects/BirthdayConfetti.tscn",
 "ChannelButton": "res://Scenes/UI/ChannelButton.tscn",
 "ChannelHover": "res://Scenes/Effects/ChannelHover.tscn",
 "ChannelSelector": "res://Scenes/UI/ChannelSelector/ChannelSelector.tscn",
 "ChannelSelectorModal": "res://Scenes/UI/ChannelSelector/ChannelModal.tscn",
+"Confetti": "res://Scenes/Effects/Confetti.tscn",
 "Notification": "res://Scenes/UI/Notification.tscn",
 "Popup": "res://Scenes/UI/PopupBox.tscn"
 })

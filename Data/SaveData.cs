@@ -14,4 +14,5 @@ public class AppSaveData
     public int FrameRateSelected { get; set; } = 0;
     public string CurrentTexturePack { get; set; } = "";
     public Dictionary<string, Channels> Channels { get; set; } = new();
+    public bool BirthdayWished { get; set; } = false;
 }

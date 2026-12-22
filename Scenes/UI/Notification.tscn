@@ -10,8 +10,8 @@
 [ext_resource type="Texture2D" uid="uid://ct5eg70axqam" path="res://Assets/Sprites/Buttons/Button_Outline.svg" id="8_uiktq"]
 [ext_resource type="Script" uid="uid://do0n2t8m2p4uo" path="res://src/UI/Components/RecolorableSprite.cs" id="9_vmhrt"]
 
-[node name="Notification" type="CanvasLayer" unique_id=1130615989 node_paths=PackedStringArray("_animPlayer", "_CancelButton", "_ConfirmButton", "_NotificationContainer", "_ButtonsContainer", "_MessageLabel")]
-layer = 10
+[node name="Notification" type="CanvasLayer" unique_id=1130615989 node_paths=PackedStringArray("_animPlayer", "CancelButton", "ConfirmButton", "_NotificationContainer", "_ButtonsContainer", "_MessageLabel")]
+layer = 3
 script = ExtResource("1_tg7bs")
 _animPlayer = NodePath("AnimationPlayer")
 AnimationName = "Notification/AnimOpenBottom"
@@ -19,8 +19,8 @@ CloseAnimationName = "Notification/AnimOpen"
 Message = "The Wii is a video game console released in 2006 by Nintendo and manufactured by foxconn, its main gimmick was the Wiimote with motion controls and a vibrant system menu."
 _CancelButtonText = "Back"
 _ConfirmButtonText = "OK"
-_CancelButton = NodePath("NotificationBg/HBoxContainer/Cancel")
-_ConfirmButton = NodePath("NotificationBg/HBoxContainer/OK")
+CancelButton = NodePath("NotificationBg/HBoxContainer/Cancel")
+ConfirmButton = NodePath("NotificationBg/HBoxContainer/OK")
 _NotificationContainer = NodePath("NotificationBg")
 _ButtonsContainer = NodePath("NotificationBg/HBoxContainer")
 _MessageLabel = NodePath("NotificationBg/Name")
@@ -137,6 +137,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+pivot_offset = Vector2(180, 44)
 texture = ExtResource("8_uiktq")
 expand_mode = 1
 script = ExtResource("9_vmhrt")

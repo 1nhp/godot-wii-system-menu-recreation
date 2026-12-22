@@ -32,7 +32,6 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-scale = Vector2(0.8, 0.8)
 pivot_offset = Vector2(128, 72)
 mouse_filter = 2
 script = ExtResource("1_6eq1i")

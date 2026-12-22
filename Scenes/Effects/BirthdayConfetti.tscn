@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://crh8h6uc0i0hm"]
+
+[ext_resource type="Script" uid="uid://dy2466acfy4d3" path="res://src/VFX/Particle.cs" id="1_x0da3"]
+
+[sub_resource type="Gradient" id="Gradient_as4eq"]
+interpolation_color_space = 1
+offsets = PackedFloat32Array(0.13531353, 0.26072606, 0.38613862, 0.5049505, 0.64356434, 0.83828384, 1)
+colors = PackedColorArray(1, 0.42352942, 1, 1, 1, 0, 0, 1, 0, 1, 0, 1, 0.40392157, 0, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 0, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_tux58"]
+gradient = SubResource("Gradient_as4eq")
+width = 12
+
+[sub_resource type="Curve" id="Curve_2veyj"]
+_data = [Vector2(0, 0.69117653), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveXYZTexture" id="CurveXYZTexture_47hub"]
+curve_y = SubResource("Curve_2veyj")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_as4eq"]
+emission_shape_scale = Vector3(700, 500, 1)
+emission_shape = 3
+emission_box_extents = Vector3(1, 1, 1)
+direction = Vector3(0, 0, 0)
+directional_velocity_min = 199.99998
+directional_velocity_max = 199.99998
+directional_velocity_curve = SubResource("CurveXYZTexture_47hub")
+use_rotation_velocity_3d = true
+rotation_velocity_3d_min = Vector3(5.16, 14.265, 3.13)
+rotation_velocity_3d_max = Vector3(46.245, 330.005, 123)
+gravity = Vector3(0, 0, 0)
+use_scale_3d = true
+scale_3d_min = Vector3(10, 10, 0)
+scale_3d_max = Vector3(10, 10, 0)
+scale_min = 0.0
+color_initial_ramp = SubResource("GradientTexture1D_tux58")
+anim_speed_max = 16.0
+
+[node name="BirthdayConfetti" type="CanvasLayer" unique_id=1039843978]
+layer = 3
+script = ExtResource("1_x0da3")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=473394252]
+position = Vector2(592, -504)
+emitting = false
+amount = 328
+lifetime = 28.290000000000003
+one_shot = true
+visibility_rect = Rect2(-2000, 0, 9999, 9999)
+process_material = SubResource("ParticleProcessMaterial_as4eq")

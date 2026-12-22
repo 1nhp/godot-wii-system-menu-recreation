@@ -2,6 +2,7 @@ using Core.Autoloads;
 using UI.Components;
 using Godot;
 using Helpers;
+using System;
 
 namespace UI.Scenes;
 
@@ -21,8 +22,12 @@ public partial class SystemMenu : Node
 
     [Export] private AnimationPlayer _animPlayer { get; set; }
     [Export] private AnimationPlayer _animPlayer2 { get; set; }
+    [Export] private AnimationPlayer _animPlayer3 { get; set; }
 
     [Export] public ChannelHandler _channelHandler;
+
+    public int month = 12;
+    public int birthday = 23;
 
     private Tween _channelsTween;
 
@@ -45,9 +50,58 @@ public partial class SystemMenu : Node
         _ScrollButtonRight.MouseEntered += () => _onScrollButtonEntered(_ScrollButtonRight, true);
         _ScrollButtonRight.MouseExited += () => _onScrollButtonExited();
 
+        CheckForBirthday();
 
         var files = DirAccess.GetFilesAt("res://Data/Channels/sonic_unleashed");
         GD.Print(files);
+    }
+
+
+    // Time flies huh... its 8 hours left before i turn 17..
+    // IMPLETMENTED: BIRTHDAY COMPLIMENT WITH VFX (HARDCODED FOR NOW BUT MANN)
+
+    public async void CheckForBirthday()
+    {
+        DateTime today = DateTime.Now;
+
+        if (today.Month == 12 && today.Day == 23 && !Globals.Savedata.BirthdayWished)
+        {
+            MusicManager.Instance.ChangeMusicVolume("WiiTheme", 0);
+            MusicManager.Instance.PlayMusic("Birthday");
+
+            ObjectHelper.Create<CanvasLayer>("BirthdayAge", Vector2.Zero, GetTree().CurrentScene.GetPath());
+            ObjectHelper.Create<Particle>("BirthdayConfetti", Vector2.Zero, GetTree().CurrentScene.GetPath());
+
+            Globals.Savedata.BirthdayWished = true;
+            SavingSystem.Save(Globals.Savedata);
+
+            await ToSignal(GetTree().CreateTimer(7), SceneTreeTimer.SignalName.Timeout);
+            var notification = ObjectHelper.Create<Notification>("Notification", Vector2.Zero, GetTree().CurrentScene.GetPath());
+            notification.Message = Tr("notification_developer_birthday");
+            notification.OneButton = true;
+            notification._ConfirmButtonText = Tr("notification_birthday_button");
+            notification.UpdateUI();
+
+            notification.ConfirmButton.Pressed += () =>
+            {
+                ObjectHelper.Create<Particle>(
+                    "Confetti",
+                    notification.ConfirmButton.GlobalPosition + (notification.ConfirmButton.Size / 2f),
+                    GetTree().CurrentScene.GetPath()
+                );
+            };
+
+            MusicManager.Instance.OnMusicFinished += (id) =>
+            {
+                if (id != "Birthday") return;
+                MusicManager.Instance.ChangeMusicVolume("WiiTheme", 1, true);
+            };
+        }
+        else
+        {
+            Globals.Savedata.BirthdayWished = false;
+            SavingSystem.Save(Globals.Savedata);
+        }
     }
 
     private void _onScrollButtonRightPressed() { ScrollChannels(770, true); }
@@ -135,10 +189,12 @@ public partial class SystemMenu : Node
         if (right)
         {
             _animPlayer.PlayBackwards("SystemMenu/Scrolling");
+            _animPlayer3.Play("SystemMenu/BottomLayoutScrollingRight");
         }
         else
         {
             _animPlayer.Play("SystemMenu/Scrolling");
+            _animPlayer3.PlayBackwards("SystemMenu/BottomLayoutScrollingLeft");
         }
 
         SoundManager.Instance.PlaySound("ScrollChannels");

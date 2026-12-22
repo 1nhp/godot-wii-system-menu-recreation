@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://b4qafd6coplg8"]
+
+[ext_resource type="Script" uid="uid://bab7bbm1g7eon" path="res://src/VFX/BirthdayAge.cs" id="1_4l4nc"]
+[ext_resource type="Theme" uid="uid://c0eh16o87mhu3" path="res://Data/Themes/TextGray.tres" id="1_nny8x"]
+[ext_resource type="AnimationLibrary" uid="uid://bsdpt6acnyf3t" path="res://Data/Animations/BirthdayAge.res" id="3_i0tg6"]
+
+[node name="BirthdayAge" type="CanvasLayer" unique_id=1925486769]
+layer = 3
+script = ExtResource("1_4l4nc")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=273510081]
+layer = 5
+
+[node name="Control" type="Control" parent="CanvasLayer" unique_id=779499082]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(640, 352)
+mouse_filter = 2
+mouse_behavior_recursive = 1
+
+[node name="Age" type="Label" parent="CanvasLayer/Control" unique_id=1472148999]
+z_index = 99
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -176.0
+offset_top = -167.34375
+offset_right = 176.0
+offset_bottom = 167.34375
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(176, 167.34375)
+theme = ExtResource("1_nny8x")
+theme_override_font_sizes/font_size = 230
+text = "17"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="YrsOld" type="Label" parent="CanvasLayer/Control" unique_id=838071209]
+z_index = 99
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -584.0
+offset_right = 584.0
+offset_bottom = 334.6875
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(576, 184)
+theme = ExtResource("1_nny8x")
+theme_override_font_sizes/font_size = 200
+text = "Years old"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=614211899]
+libraries/ = ExtResource("3_i0tg6")
+autoplay = &"BirthdayAge"

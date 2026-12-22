@@ -16,8 +16,8 @@ public partial class Notification : CanvasLayer
     [Export] public string _CancelButtonText { get; set; }
     [Export] public string _ConfirmButtonText { get; set; }
 
-    [Export] private CustomButton _CancelButton { get; set; }
-    [Export] private CustomButton _ConfirmButton { get; set; }
+    [Export] public CustomButton CancelButton { get; set; }
+    [Export] public CustomButton ConfirmButton { get; set; }
     [Export] private TextureRect _NotificationContainer { get; set; }
     [Export] private FlowContainer _ButtonsContainer { get; set; }
 
@@ -42,18 +42,18 @@ public partial class Notification : CanvasLayer
         _onCancelPressed = () => _onButtonPressed(false);
         _onConfirmPressed = () => _onButtonPressed(true);
 
-        _CancelButton.Pressed += _onCancelPressed;
-        _ConfirmButton.Pressed += _onConfirmPressed;
+        CancelButton.Pressed += _onCancelPressed;
+        ConfirmButton.Pressed += _onConfirmPressed;
         UpdateUI();
     }
 
     public void UpdateUI()
     {
         _MessageLabel.Text = Message;
-        _CancelButton.Text = _CancelButtonText;
-        _ConfirmButton.Text = _ConfirmButtonText;
+        CancelButton.Text = _CancelButtonText;
+        ConfirmButton.Text = _ConfirmButtonText;
 
-        if (OneButton) _CancelButton.Visible = false;
+        if (OneButton) CancelButton.Visible = false;
         if (NoButtons) _ButtonsContainer.Visible = false;
     }
 
@@ -71,8 +71,8 @@ public partial class Notification : CanvasLayer
 
     public override void _ExitTree()
     {
-        _CancelButton.Pressed -= _onCancelPressed;
-        _ConfirmButton.Pressed -= _onConfirmPressed;
+        CancelButton.Pressed -= _onCancelPressed;
+        ConfirmButton.Pressed -= _onConfirmPressed;
         _animPlayer.AnimationFinished -= _onAnimationFinished;
     }
 

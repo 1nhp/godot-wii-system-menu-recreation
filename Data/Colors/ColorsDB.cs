@@ -4,11 +4,11 @@ using Godot.Collections;
 
 public partial class ColorsDB : Resource
 {
-	[Export]
-	public Dictionary<string, ColorsData> ColorsDatabase { get; set; } = new();
+    [Export]
+    public Dictionary<string, ColorsData> ColorsDatabase { get; set; } = new();
 
-	public ColorsData this[string key]
-	{
-		get => ColorsDatabase.TryGetValue(key, out var color) ? color : null;
-	}
+    public ColorsData this[string key]
+    {
+        get => ColorsDatabase.TryGetValue(key, out var color) ? color : null;
+    }
 }

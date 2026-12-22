@@ -18,6 +18,8 @@ notification_message_name_too_short,Name must have more than 3 characters
 notification_message_malicious_pack,"⚠\n Failed to load texture pack \n\n The texture pack that has been checked against, contains code so it was not loaded to keep you safe. \n\n Please download texture packs only from sources you trust."
 notification_message_channel_exists,⚠\n Failed to save channel \n\n the existing channel has been already placed. \n\n Try removing the channel to place it again.
 notification_message_malicious_channel,"⚠\n Failed to load channel pack \n\n The channel pack that has been checked against, contains code so it was not loaded to keep you safe. \n\n Please download channel packs only from sources you trust."
+notification_developer_birthday,It's Developer's: GlitchyZulfur4 birthday today! 
+notification_birthday_button,Happy birthday!
 notification_restart_button,Restart
 back_button,Back
 confirm_button,Confirm
