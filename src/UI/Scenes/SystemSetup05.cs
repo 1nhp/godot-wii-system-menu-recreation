@@ -14,10 +14,11 @@ public partial class SystemSetup05 : SystemMenuController
 
 	public override void _Ready()
 	{
-		base._Ready();
+        base._Ready();
+
 		RandomNameButton.Pressed += _onRandomNameButtonPressed;
 		ProfileNameField.TextChanged += _onProfileNameFieldUpdated;
-		NextButton.FocusEntered += _onNextButtonDisabledPressed;
+		NextButton.Pressed += _onNextButtonDisabledPressed;
 		Globals.Instance.LoadResources();
 	}
 

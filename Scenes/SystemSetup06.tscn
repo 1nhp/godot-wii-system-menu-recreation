@@ -6,10 +6,10 @@
 [ext_resource type="Theme" uid="uid://bx0rqjc1p5t5b" path="res://Data/Themes/TextGray2.tres" id="4_550fo"]
 [ext_resource type="FontFile" uid="uid://cjrava8oc88hk" path="res://Assets/Fonts/CafeSTD.ttf" id="4_gt187"]
 [ext_resource type="Theme" uid="uid://b441bir40ui0e" path="res://Data/Themes/Button.tres" id="5_5hup4"]
-[ext_resource type="Script" uid="uid://cdo42w1tganwp" path="res://src/UI/Components/CustomButton.cs" id="6_8klar"]
+[ext_resource type="Script" uid="uid://cdo42w1tganwp" path="res://src/UI/Components/Buttons/CustomButton.cs" id="6_8klar"]
 [ext_resource type="Texture2D" uid="uid://ckdr1lhii8b5o" path="res://Assets/Sprites/Buttons/ToggleButton.svg" id="7_pvb7e"]
 [ext_resource type="Theme" uid="uid://cslta5wrvd8wo" path="res://Data/Themes/CheckButton.tres" id="10_mfv22"]
-[ext_resource type="Script" uid="uid://dm2mf2juu0drg" path="res://src/UI/Components/CustomOptionButton.cs" id="11_54gsq"]
+[ext_resource type="Script" uid="uid://dm2mf2juu0drg" path="res://src/UI/Components/Buttons/CustomOptionButton.cs" id="11_54gsq"]
 
 [node name="SystemSetup06" type="Control" unique_id=371917464 node_paths=PackedStringArray("CursorColorDropdown", "BackButton", "ConfirmButton")]
 layout_mode = 3

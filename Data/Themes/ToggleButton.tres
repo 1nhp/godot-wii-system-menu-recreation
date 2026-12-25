@@ -4,7 +4,6 @@
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1mj67"]
 texture = ExtResource("1_fmws3")
-region_rect = Rect2(0, 0, 2012, 378)
 modulate_color = Color(0.5409905, 0.5409905, 0.5409905, 1)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_mlnp3"]
@@ -17,7 +16,7 @@ texture = ExtResource("1_fmws3")
 
 [resource]
 Button/colors/font_color = Color(0.21568628, 0.21568628, 0.21568628, 1)
-Button/colors/font_disabled_color = Color(0.875, 0.875, 0.875, 0.5)
+Button/colors/font_disabled_color = Color(0, 0, 0, 0.7372549)
 Button/colors/font_focus_color = Color(0.21568628, 0.21568628, 0.21568628, 1)
 Button/colors/font_hover_color = Color(0.21568628, 0.21568628, 0.21568628, 1)
 Button/colors/font_hover_pressed_color = Color(0.21568628, 0.21568628, 0.21568628, 1)

@@ -77,7 +77,7 @@ public partial class ChannelSelectorLogic : Node
         var error = ChannelManager.Instance.LoadAndPlaceChannel(name, author, version, path, position, id);
         if (error == false)
         {
-            var notification = ObjectHelper.Create<Notification>("Notification", Vector2.Zero, GetTree().CurrentScene.GetPath());
+            var notification = ObjectHelper.Create<Notification>("Notification", Vector2.Zero, "/root/");
             notification.Message = Tr("notification_message_malicious_channel");
             notification.OneButton = true;
             notification.UpdateUI();
@@ -88,7 +88,7 @@ public partial class ChannelSelectorLogic : Node
 
             if (saveError == ChannelManager.SaveChannelError.ChannelExists)
             {
-                var notification = ObjectHelper.Create<Notification>("Notification", Vector2.Zero, GetTree().CurrentScene.GetPath());
+                var notification = ObjectHelper.Create<Notification>("Notification", Vector2.Zero, "/root/");
                 notification.Message = Tr("notification_message_channel_exists");
                 notification.OneButton = true;
                 notification.UpdateUI();

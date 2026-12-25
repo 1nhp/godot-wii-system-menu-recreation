@@ -21,7 +21,7 @@ script = ExtResource("11_yw3dx")
 script = ExtResource("11_yw3dx")
 
 [node name="ChannelSelector" type="CanvasLayer" unique_id=1937299790]
-layer = 10
+layer = 3
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1786406313]
 anchors_preset = 15

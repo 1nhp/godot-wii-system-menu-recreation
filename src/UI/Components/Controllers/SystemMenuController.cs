@@ -1,6 +1,7 @@
 using Godot;
 using System.Threading.Tasks;
 using Core.Autoloads;
+using UI.Scenes;
 
 namespace UI.Components.Controllers;
 
@@ -15,9 +16,11 @@ public partial class SystemMenuController : Control
 		Fade,
 	}
 
-	[Export] public Transitions SceneAnimation;
+    [Export] public Transitions SceneAnimation;
+    [Export] public Node Root;
 	[Export] public float TransitionSpeed { get; set; }
 	[Export] public float TransitionDelay { get; set; } = 0.2f;
+	[Export] private bool _toggleSystemMenu { get; set; } = false;
 
 	[Export(PropertyHint.File, "*.tscn")]
 	private string BackScene;
@@ -52,7 +55,12 @@ public partial class SystemMenuController : Control
 		_isTransitioning = true;
 		DisableInput();
 
-		await ChangeScene(BackScene);
+        await ChangeScene(BackScene);
+
+        if(_toggleSystemMenu){
+            SystemMenu.Instance.ToggleMenu(true);
+            Root.QueueFree();
+        }
 	}
 
 	private async Task ChangeScene(string scene)

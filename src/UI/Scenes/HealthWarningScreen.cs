@@ -2,7 +2,9 @@ using Godot;
 using Core.Autoloads;
 using Helpers;
 using UI.Components;
+using UI.Scenes;
 using System;
+using VFX;
 
 public partial class HealthWarningScreen : Node
 {
@@ -33,7 +35,9 @@ public partial class HealthWarningScreen : Node
             _debounce = false;
             SoundManager.Instance.PlaySound("Click");
             ContinueTextLabel.Visible = false;
-            await SceneManager.Instance.ChangeFadeScene(0, "res://Scenes/SystemMenu.tscn", 4);
+            await FadeTransition.Instance.Fade(4f);
+            SystemMenu.Instance.StartMenu();
+            QueueFree();
         }
     }
 }

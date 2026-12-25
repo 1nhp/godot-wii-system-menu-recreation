@@ -12,7 +12,7 @@ public partial class SystemSetup01 : Control
 		{
 			_debounce = true;
 			SoundManager.Instance.PlaySound("ButtonDecide");
-			await SceneManager.Instance.ChangeScreenFadeScene(1f, "res://Scenes/SystemSetup02.tscn");
+			await SceneManager.Instance.ChangeScreenFadeScene(1f, "res://Scenes/SystemSetup03.tscn");
 		}
 	}
 }

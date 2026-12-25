@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" data-vc-generated-classes="cls:1" viewBox="0 0 1280 118.192">
+  <defs>
+    <style>
+      .cls-1{fill:url(#linear-gradient-1)}
+    </style>
+    <linearGradient id="linear-gradient-1" x1="529.063" y1="485.465" x2="529.063" y2="-369.596" gradientUnits="userSpaceOnUse">
+      <stop offset="0.348" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="0.369" stop-color="#000000" stop-opacity="0.4"/>
+      <stop offset="0.542" stop-color="#ffffff" stop-opacity="0.1"/>
+      <stop offset="0.5655" stop-color="#ffffff" stop-opacity="0.55" data-vc-midpoint="0.87"/>
+      <stop offset="0.569" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#ffffff"/>
+    </linearGradient>
+  </defs>
+  <title>Artboard 1</title>
+  <g id="Layer_1" data-name="Layer 1">
+    <path d="M436.114 91.185 C412.359 86.901 265.367 59.096 265.367 59.096 L184.139 59.894 L-0.06 59.894 L-0.122 1.933 L182.686 1.933 C253.915 1.933 261.423 9.641 342.273 49.462 C401.725 78.743 441.343 79.185 441.343 79.185 L838.657 79.185 L879.485 71.947 C895.287 67.594 915.066 60.623 937.727 49.462 C1018.577 9.641 1026.085 1.933 1097.314 1.933 L1274.441 1.933 L1278.953 1.133 L1278.956 1.933 L1280 1.933 L1278.958 2.573 L1280 15.4 L1098.57 22.376 L1027.433 31.221 L884.617 91.185 L884.617 91.185 C884.617 91.185 582.162 90.288 436.114 91.185" class="cls-1"/>
+  </g>
+</svg>

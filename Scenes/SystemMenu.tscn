@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://be7r6cpov4bwb" path="res://src/UI/Scenes/SystemMenu.cs" id="1_0fbp6"]
 [ext_resource type="Texture2D" uid="uid://df8tfk2hfick" path="res://Assets/Sprites/SystemMenu/SystemMenuBG.svg" id="2_vo4q0"]
 [ext_resource type="Texture2D" uid="uid://dur0lccph8cfk" path="res://Assets/Sprites/SystemMenu/BottomLayout_Mask.png" id="3_qroc0"]
+[ext_resource type="Texture2D" uid="uid://kw3ydsesm68c" path="res://Assets/Sprites/SystemMenu/BottomBG_Gradient.svg" id="4_1tplj"]
 [ext_resource type="Script" uid="uid://do0n2t8m2p4uo" path="res://src/UI/Components/RecolorableSprite.cs" id="5_1tplj"]
 [ext_resource type="Theme" uid="uid://tyv6axn4j1tc" path="res://Data/Themes/CircleButton.tres" id="6_wc5hv"]
 [ext_resource type="FontFile" uid="uid://cjrava8oc88hk" path="res://Assets/Fonts/CafeSTD.ttf" id="7_wc5hv"]
@@ -132,6 +133,42 @@ tracks/8/keys = {
 "update": 0,
 "values": [Vector2(0, 0)]
 }
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Board/Gradient:offset_transform_position")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Board/Gradient:offset_transform_position_ratio")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Board/Gradient2:offset_transform_position_ratio")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_bq72o"]
 _data = {
@@ -143,13 +180,14 @@ shader = ExtResource("15_qroc0")
 shader_parameter/mask_texture = ExtResource("3_qroc0")
 shader_parameter/invert = true
 
-[node name="SystemMenu" type="Control" unique_id=472227920 node_paths=PackedStringArray("_BoardButton", "_WiiMenuButton", "_WiiSettingsButton", "_ScrollButtonRight", "_ScrollButtonLeft", "ChannelsContainer", "_board", "_channels", "_animPlayer", "_animPlayer2", "_animPlayer3", "_channelHandler")]
+[node name="SystemMenu" type="Control" unique_id=472227920 node_paths=PackedStringArray("_BoardButton", "_WiiMenuButton", "_WiiSettingsButton", "_ScrollButtonRight", "_ScrollButtonLeft", "ChannelsContainer", "ChannelsGrid", "EmptyChannelsGrid", "_board", "_channels", "_main", "_bottomalyout", "_animPlayer", "_animPlayer2", "_animPlayer3", "_channelHandler")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+focus_mode = 2
 script = ExtResource("1_0fbp6")
 _BoardButton = NodePath("Board/RightButtons/HolderRight/WiiBoardButton")
 _WiiMenuButton = NodePath("Board/RightButtons/HolderRight2/WiiMenuButton")
@@ -157,8 +195,12 @@ _WiiSettingsButton = NodePath("Board/LeftButtons/HolderLeft/WiiSettingsButton")
 _ScrollButtonRight = NodePath("Main/ScrollButtonRight")
 _ScrollButtonLeft = NodePath("Main/ScrollButtonLeft")
 ChannelsContainer = NodePath("Channels/ChannelsContainer")
+ChannelsGrid = NodePath("Channels/ChannelsContainer/ChannelsGrid2")
+EmptyChannelsGrid = NodePath("Channels/ChannelsContainer/EmptyChannelsGrid")
 _board = NodePath("Board")
 _channels = NodePath("Channels")
+_main = NodePath("Main")
+_bottomalyout = NodePath("BottomLayout")
 _animPlayer = NodePath("AnimationPlayer")
 _animPlayer2 = NodePath("AnimationPlayer2")
 _animPlayer3 = NodePath("AnimationPlayer3")
@@ -217,6 +259,38 @@ grow_vertical = 2
 texture = ExtResource("16_qroc0")
 expand_mode = 3
 
+[node name="Gradient" type="TextureRect" parent="Board" unique_id=865840836]
+modulate = Color(1, 1, 1, 0.45882353)
+custom_minimum_size = Vector2(0, 80)
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -200.0
+offset_bottom = -83.0
+grow_horizontal = 2
+grow_vertical = 0
+offset_transform_enabled = true
+texture = ExtResource("4_1tplj")
+expand_mode = 1
+
+[node name="Gradient2" type="TextureRect" parent="Board" unique_id=1260024852]
+modulate = Color(1, 1, 1, 0.45882353)
+custom_minimum_size = Vector2(0, 80)
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1280.0
+offset_top = -200.0
+offset_right = 1280.0
+offset_bottom = -83.0
+grow_horizontal = 2
+grow_vertical = 0
+offset_transform_enabled = true
+texture = ExtResource("4_1tplj")
+expand_mode = 1
+
 [node name="RightButtons" type="Control" parent="Board" unique_id=1527786549]
 layout_mode = 3
 anchors_preset = 3
@@ -268,6 +342,7 @@ grow_horizontal = 0
 grow_vertical = 0
 pivot_offset = Vector2(60, 60)
 offset_transform_enabled = true
+focus_mode = 0
 theme = ExtResource("6_wc5hv")
 theme_override_colors/font_color = Color(0.21568628, 0.21568628, 0.21568628, 1)
 theme_override_constants/icon_max_width = 64
@@ -354,6 +429,7 @@ grow_vertical = 0
 rotation = 3.1415927
 pivot_offset = Vector2(60, 60)
 offset_transform_enabled = true
+focus_mode = 0
 theme = ExtResource("6_wc5hv")
 theme_override_colors/font_color = Color(0.21568628, 0.21568628, 0.21568628, 1)
 theme_override_constants/icon_max_width = 51
@@ -437,6 +513,7 @@ offset_bottom = -29.000427
 grow_vertical = 0
 pivot_offset = Vector2(60, 60)
 offset_transform_enabled = true
+focus_mode = 0
 theme = ExtResource("6_wc5hv")
 theme_override_colors/font_color = Color(0.21568628, 0.21568628, 0.21568628, 1)
 theme_override_constants/icon_max_width = 51
@@ -569,7 +646,7 @@ libraries/SystemMenu = ExtResource("14_tgqo7")
 libraries/ = SubResource("AnimationLibrary_bq72o")
 libraries/SystemMenu = ExtResource("14_tgqo7")
 
-[node name="ChannelHandler" type="Control" parent="." unique_id=1578680078 node_paths=PackedStringArray("ChannelsGrid", "EmptyChannelsGrid")]
+[node name="ChannelHandler" type="Control" parent="." unique_id=1578680078 node_paths=PackedStringArray("ChannelsGrid", "EmptyChannelsGrid", "SystemMenu")]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -581,13 +658,16 @@ mouse_behavior_recursive = 2
 script = ExtResource("14_1tplj")
 ChannelsGrid = NodePath("../Channels/ChannelsContainer/ChannelsGrid2")
 EmptyChannelsGrid = NodePath("../Channels/ChannelsContainer/EmptyChannelsGrid")
+SystemMenu = NodePath("..")
 
 [node name="Channels" type="CanvasLayer" parent="." unique_id=1098928144]
 layer = 0
 
 [node name="BGMask" type="TextureRect" parent="Channels" unique_id=1200167438]
+clip_children = 2
 z_index = -1
 material = SubResource("ShaderMaterial_tgqo7")
+clip_contents = true
 anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
@@ -640,6 +720,12 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+focus_neighbor_top = NodePath("EmptyChannelsGrid")
+focus_neighbor_bottom = NodePath(".")
+focus_next = NodePath("EmptyChannelsGrid")
+focus_previous = NodePath("ChannelsGrid2")
+focus_mode = 2
+focus_behavior_recursive = 2
 mouse_filter = 2
 
 [node name="EmptyChannelsGrid" type="GridContainer" parent="Channels/ChannelsContainer" unique_id=192101523]
@@ -653,6 +739,7 @@ offset_top = -301.0
 offset_right = 4426.0
 offset_bottom = 149.0
 grow_vertical = 2
+focus_mode = 2
 mouse_filter = 0
 theme_override_constants/h_separation = 6
 theme_override_constants/v_separation = 6
@@ -846,6 +933,13 @@ offset_top = -301.0
 offset_right = 4431.0
 offset_bottom = 149.0
 grow_vertical = 2
+focus_neighbor_left = NodePath("..")
+focus_neighbor_top = NodePath("..")
+focus_neighbor_right = NodePath("..")
+focus_neighbor_bottom = NodePath("..")
+focus_next = NodePath("..")
+focus_previous = NodePath("..")
+focus_mode = 2
 mouse_filter = 2
 
 [node name="Screenshot20260812135447" type="Sprite2D" parent="Channels" unique_id=1737978005]
@@ -860,9 +954,9 @@ anchors_preset = 7
 anchor_top = 1.0
 anchor_bottom = 1.0
 offset_left = -33.27002
-offset_top = -202.64001
+offset_top = -194.64001
 offset_right = 110.72998
-offset_bottom = -50.640015
+offset_bottom = -42.640015
 grow_vertical = 0
 offset_transform_enabled = true
 mouse_filter = 2
@@ -884,11 +978,11 @@ offset_right = -44.0
 offset_bottom = -52.0
 grow_horizontal = 0
 grow_vertical = 2
-DebounceDelay = 0.2
-HoverDebounceDelay = 1.0
+DebounceDelay = 0.3
+HoverDebounceDelay = 0.0
 
 [node name="ScrollButtonLeft" parent="Main" unique_id=456603513 instance=ExtResource("22_1tplj")]
-process_mode = 4
+process_mode = 3
 anchors_preset = 4
 anchor_top = 0.5
 anchor_bottom = 0.5
@@ -900,5 +994,5 @@ grow_vertical = 2
 scale = Vector2(-1, 1)
 offset_transform_position_ratio = Vector2(7, 0)
 IconText = "-"
-DebounceDelay = 0.2
-HoverDebounceDelay = 1.0
+DebounceDelay = 0.3
+HoverDebounceDelay = 0.0

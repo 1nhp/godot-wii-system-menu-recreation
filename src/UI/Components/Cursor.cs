@@ -39,6 +39,7 @@ public partial class Cursor : Control
 
         await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
         SceneManager.Instance.SceneChanged += _onSceneChanged;
+
     }
 
     private Vector2 _mouseDelta;
@@ -73,7 +74,41 @@ public partial class Cursor : Control
         {
             ToggleAnimation("Dance");
         }
+
+        if (@event.IsActionPressed("a", allowEcho: false) || @event.IsActionReleased("a"))
+        {
+            Vector2 canvasPos = GetGlobalTransformWithCanvas().Origin;
+            Vector2 windowPos = GetViewport().GetFinalTransform() * canvasPos;
+
+            var clickEvent = new InputEventMouseButton
+            {
+                ButtonIndex = MouseButton.Left,
+                Pressed = @event.IsActionPressed("a"),
+                Position = windowPos,
+                GlobalPosition = windowPos
+            };
+
+            Input.ParseInputEvent(clickEvent);
+        }
+
+        if (@event.IsActionPressed("b", allowEcho: false) || @event.IsActionReleased("b"))
+        {
+            Vector2 canvasPos = GetGlobalTransformWithCanvas().Origin;
+            Vector2 windowPos = GetViewport().GetFinalTransform() * canvasPos;
+
+            var clickEvent = new InputEventMouseButton
+            {
+                ButtonIndex = MouseButton.Right,
+                Pressed = @event.IsActionPressed("b"),
+                Position = windowPos,
+                GlobalPosition = windowPos
+            };
+
+            Input.ParseInputEvent(clickEvent);
+        }
+
     }
+
 
     private Tween _animTween;
     public void ToggleAnimation(string animationName = "Dance")
@@ -101,10 +136,27 @@ public partial class Cursor : Control
 
     public override void _Process(double delta)
     {
+        // Move cursor with controller
+        float speed = 600.0f;
+        Vector2 inputDir = Input.GetVector("cursor_left", "cursor_right", "cursor_up", "cursor_down");
+
+        if (inputDir != Vector2.Zero)
+        {
+            Viewport viewport = GetViewport();
+            Vector2 currentPos = viewport.GetMousePosition();
+            Vector2 nextPos = currentPos + inputDir * speed * (float)delta;
+
+            Rect2 visibleRect = viewport.GetVisibleRect();
+            nextPos = nextPos.Clamp(Vector2.Zero, visibleRect.Size);
+            viewport.WarpMouse(nextPos);
+        }
+
+
         if (MoveToCursor)
         {
             Position = Position.Lerp(GetViewport().GetMousePosition(), CursorWeight * (float)delta);
         }
+
         _holding = Input.IsActionPressed("mouse_left");
 
         if (_holding)

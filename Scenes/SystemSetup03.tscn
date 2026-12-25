@@ -9,6 +9,7 @@
 [ext_resource type="Theme" uid="uid://bnky6d6gnqujx" path="res://Data/Themes/SettingsHeader.tres" id="7_j6drl"]
 [ext_resource type="Theme" uid="uid://bx0rqjc1p5t5b" path="res://Data/Themes/TextGray2.tres" id="8_pioln"]
 [ext_resource type="Theme" uid="uid://b441bir40ui0e" path="res://Data/Themes/Button.tres" id="9_pioln"]
+[ext_resource type="Theme" uid="uid://c0hdjlwwjhvjv" path="res://Data/Themes/TextWhite.tres" id="10_qrgj5"]
 
 [node name="SystemSetup03" type="Control" unique_id=371917464 node_paths=PackedStringArray("Buttons", "_highlight", "BackButton", "ConfirmButton")]
 layout_mode = 3
@@ -60,6 +61,7 @@ offset_right = 316.0
 offset_bottom = -52.0
 pivot_offset = Vector2(296, 49)
 offset_transform_enabled = true
+focus_mode = 0
 theme = ExtResource("3_52dow")
 theme_override_colors/font_color = Color(0.21568628, 0.21568628, 0.21568628, 1)
 theme_override_font_sizes/font_size = 40
@@ -77,10 +79,12 @@ offset_right = 316.0
 offset_bottom = 68.0
 pivot_offset = Vector2(296, 48)
 offset_transform_enabled = true
+focus_mode = 0
 theme = ExtResource("3_52dow")
 theme_override_colors/font_color = Color(0.21568628, 0.21568628, 0.21568628, 1)
 theme_override_fonts/font = ExtResource("2_tv04y")
 theme_override_font_sizes/font_size = 40
+disabled = true
 text = "Русский"
 script = ExtResource("5_v1h3l")
 ClickSound = "ButtonToggled"
@@ -95,10 +99,12 @@ offset_right = 316.0
 offset_bottom = 188.0
 pivot_offset = Vector2(296, 48)
 offset_transform_enabled = true
+focus_mode = 0
 theme = ExtResource("3_52dow")
 theme_override_colors/font_color = Color(0.21568628, 0.21568628, 0.21568628, 1)
 theme_override_fonts/font = ExtResource("2_tv04y")
 theme_override_font_sizes/font_size = 40
+disabled = true
 text = "Український"
 script = ExtResource("5_v1h3l")
 ClickSound = "ButtonToggled"
@@ -154,6 +160,7 @@ grow_horizontal = 0
 grow_vertical = 0
 pivot_offset = Vector2(195.02777, 48)
 offset_transform_enabled = true
+focus_mode = 0
 theme = ExtResource("9_pioln")
 theme_override_colors/font_color = Color(0.21568628, 0.21568628, 0.21568628, 1)
 theme_override_fonts/font = ExtResource("2_tv04y")
@@ -173,6 +180,7 @@ offset_bottom = -20.0
 grow_vertical = 0
 pivot_offset = Vector2(195.02777, 48)
 offset_transform_enabled = true
+focus_mode = 0
 theme = ExtResource("9_pioln")
 theme_override_colors/font_color = Color(0.21568628, 0.21568628, 0.21568628, 1)
 theme_override_fonts/font = ExtResource("2_tv04y")
@@ -181,3 +189,23 @@ text = "back_button"
 script = ExtResource("5_v1h3l")
 ClickSound = "ButtonCancel"
 metadata/_custom_type_script = "uid://cdo42w1tganwp"
+
+[node name="Label" type="Label" parent="." unique_id=1661241462]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -378.0
+offset_top = -240.0
+offset_right = 378.0
+offset_bottom = -198.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("10_qrgj5")
+theme_override_constants/line_spacing = 27
+theme_override_fonts/font = ExtResource("2_tv04y")
+theme_override_font_sizes/font_size = 32
+text = "SystemSetup02_instructions"
+horizontal_alignment = 1

@@ -22,6 +22,7 @@ public partial class CustomOptionButton : OptionButton
 
         MouseEntered += OnMouseEntered;
         MouseExited += OnMouseExited;
+
         Pressed += OnPressed;
         ItemSelected += OnItemSelected;
 

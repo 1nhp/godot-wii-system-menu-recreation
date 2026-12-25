@@ -33,6 +33,7 @@ public partial class PopupButtonHandler : Button
             else
             {
                 buttonCenter = GlobalPosition + _popupOffset + (Size / 2.0f);
+                if (buttonCenter == null) return;
                 PopupBoxManager.Create(buttonCenter, Tr(PopupText));
             }
         }

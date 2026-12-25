@@ -48,7 +48,7 @@ public partial class ButtonAnimator : Node
             case Animations.Stretch:
                 _tween.SetTrans(Tween.TransitionType.Back);
                 _target.OffsetTransformPivot = new Vector2(-30,0);
-                
+
                 _tween.TweenProperty(
                     _target,
                     "offset_transform_scale",
@@ -58,7 +58,7 @@ public partial class ButtonAnimator : Node
                     ),
                     0.1f
                 );
-                
+
                 _tween.TweenProperty(
                     _target,
                     "offset_transform_scale",
@@ -68,7 +68,7 @@ public partial class ButtonAnimator : Node
                     ),
                     0.06f
                 );
-                
+
                 _tween.TweenProperty(
                     _target,
                     "offset_transform_scale",
@@ -79,11 +79,11 @@ public partial class ButtonAnimator : Node
                 await ToSignal(_tween, Tween.SignalName.Finished);
                 _target.OffsetTransformPivot = Vector2.Zero;
                 break;
-            
+
             case Animations.StretchOut:
                 _tween.SetTrans(Tween.TransitionType.Back);
                 _target.OffsetTransformPivot = new Vector2(30,0);
-                
+
                 _tween.TweenProperty(
                     _target,
                     "offset_transform_scale",
@@ -93,7 +93,7 @@ public partial class ButtonAnimator : Node
                     ),
                     0.1f
                 );
-                
+
                 _tween.TweenProperty(
                     _target,
                     "offset_transform_scale",
@@ -103,7 +103,7 @@ public partial class ButtonAnimator : Node
                     ),
                     0.06f
                 );
-                
+
                 _tween.TweenProperty(
                     _target,
                     "offset_transform_scale",
@@ -114,7 +114,7 @@ public partial class ButtonAnimator : Node
                 await ToSignal(_tween, Tween.SignalName.Finished);
                 _target.OffsetTransformPivot = Vector2.Zero;
                 break;
-            
+
             case Animations.HoverOut:
                 _tween.TweenProperty(
                     _target,
@@ -127,7 +127,7 @@ public partial class ButtonAnimator : Node
             case Animations.Click:
                 _tween.TweenProperty(
                     _target,
-                    "modulate",
+                    "self_modulate",
                     new Color(3f, 3f, 3f),
                     0
                 );
@@ -151,7 +151,7 @@ public partial class ButtonAnimator : Node
 
                 _tween.Parallel().TweenProperty(
                     _target,
-                    "modulate",
+                    "self_modulate",
                     new Color(1f, 1f, 1f),
                     0.3f
                 );

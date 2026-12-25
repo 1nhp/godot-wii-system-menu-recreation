@@ -64,6 +64,7 @@ _data = {
 }
 
 [node name="FadeTransition" type="CanvasLayer" unique_id=361956833 node_paths=PackedStringArray("_animationPlayer")]
+layer = 5
 script = ExtResource("1_ns2gd")
 _animationPlayer = NodePath("AnimationPlayer")
 

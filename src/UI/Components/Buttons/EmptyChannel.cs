@@ -3,6 +3,7 @@ using Godot;
 using Core.Autoloads;
 using UI.Managers;
 using VFX;
+using UI.Scenes;
 
 namespace UI.Components;
 

@@ -30,6 +30,7 @@ public partial class HoverTextController : Node
         control.MouseEntered += entered;
         control.MouseExited += exited;
 
+
         _handlers[control] = (entered, exited);
     }
 

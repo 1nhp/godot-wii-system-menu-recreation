@@ -23,7 +23,7 @@ script = ExtResource("9_iyd4f")
 [sub_resource type="Resource" id="Resource_iyd4f"]
 script = ExtResource("9_iyd4f")
 
-[node name="SystemSetup04" type="Control" unique_id=371917464 node_paths=PackedStringArray("HoverController", "HoverText", "VsyncCheckButton", "FullScreenCheckButton", "ShowFrameRateCheckButton", "TexturePackDropdown", "ScreenResolutionDropdown", "FramerateDropdown", "BackButton", "ConfirmButton")]
+[node name="SystemSetup04" type="Control" unique_id=371917464 node_paths=PackedStringArray("HoverController", "HoverText", "VsyncCheckButton", "FullScreenCheckButton", "ShowFrameRateCheckButton", "TexturePackDropdown", "ScreenResolutionDropdown", "FramerateDropdown", "OptionsContainer", "BackButton", "ConfirmButton")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -39,6 +39,7 @@ ShowFrameRateCheckButton = NodePath("Options/ScrollContainer/VBoxContainer/ShowF
 TexturePackDropdown = NodePath("Options/ScrollContainer/VBoxContainer/TexturePackOptionButton/TextureRect/OptionButton")
 ScreenResolutionDropdown = NodePath("Options/ScrollContainer/VBoxContainer/ScreenResolutionOptionButton/TextureRect/OptionButton")
 FramerateDropdown = NodePath("Options/ScrollContainer/VBoxContainer/FramerateOption/TextureRect/OptionButton")
+OptionsContainer = NodePath("Options")
 BackButton = NodePath("Back")
 ConfirmButton = NodePath("Confirm")
 TransitionSpeed = 1.0
@@ -128,6 +129,7 @@ offset_right = 235.5
 offset_bottom = 92.0
 grow_horizontal = 2
 grow_vertical = 2
+follow_focus = true
 scroll_hint_mode = 3
 tile_scroll_hint = true
 script = ExtResource("8_ds5ua")

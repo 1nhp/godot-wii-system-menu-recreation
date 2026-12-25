@@ -47,7 +47,7 @@ _data = {
 &"slide_in": SubResource("Animation_ipgag")
 }
 
-[node name="Settings" type="Control" unique_id=472227920 node_paths=PackedStringArray("BackButton", "ConfirmButton")]
+[node name="Settings" type="Control" unique_id=472227920 node_paths=PackedStringArray("BackButton", "ConfirmButton", "Root")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -58,9 +58,10 @@ script = ExtResource("1_ipgag")
 BackButton = NodePath("Back")
 ConfirmButton = NodePath("Confirm")
 SceneAnimation = 1
+Root = NodePath(".")
 TransitionSpeed = 4.0
 TransitionDelay = 0.0
-BackScene = "uid://dtccr4fh1gyon"
+_toggleSystemMenu = true
 ConfirmScene = "uid://dtccr4fh1gyon"
 
 [node name="BG" type="TextureRect" parent="." unique_id=811762980]

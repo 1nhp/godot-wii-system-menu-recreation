@@ -9,7 +9,6 @@ script = ExtResource("1_g2nir")
 
 [node name="WiiTheme" type="AudioStreamPlayer" parent="." unique_id=1957363689]
 stream = ExtResource("2_j7yns")
-volume_db = -12.683
 max_polyphony = 4
 bus = &"Music"
 playback_type = 1

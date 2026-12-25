@@ -30,7 +30,6 @@ public partial class CustomButton : PopupButtonHandler
 	public override void _Ready()
 	{
 		_animator = new ButtonAnimator(this);
-
 		MouseEntered += _OnMouseEntered;
 		MouseExited += _OnMouseExited;
 		Pressed += _OnPressed;
@@ -85,5 +84,16 @@ public partial class CustomButton : PopupButtonHandler
 			SceneTreeTimer.SignalName.Timeout
 		);
 		HasBeenPressed = false;
+	}
+
+	public override void _GuiInput(InputEvent @event)
+	{
+		if (Disabled && @event is InputEventMouseButton mouseEvent)
+		{
+			if (mouseEvent.ButtonIndex == MouseButton.Left && mouseEvent.Pressed)
+			{
+				SoundManager.Instance.PlaySound("Wrong");
+			}
+		}
 	}
 }

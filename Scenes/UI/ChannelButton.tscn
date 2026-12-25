@@ -3,65 +3,40 @@
 [ext_resource type="Theme" uid="uid://chjaroiurlmde" path="res://Data/Themes/ChannelButton.tres" id="1_24ynk"]
 [ext_resource type="Script" uid="uid://cng03e0288wlv" path="res://src/UI/Components/Buttons/ChannelButton.cs" id="2_j8abg"]
 [ext_resource type="Texture2D" uid="uid://cna7ce3q53w3d" path="res://Assets/Sprites/SystemMenu/ChannelOutlineMask.svg" id="3_0kwix"]
-[ext_resource type="Texture2D" uid="uid://d3ifhcw2q76pc" path="res://Assets/Sprites/SystemMenu/ChannelButtonDragging.svg" id="4_j8abg"]
-[ext_resource type="Texture2D" uid="uid://6kstyj8wax46" path="res://Assets/Sprites/SystemMenu/ChannelButtonDragging_outline.svg" id="5_0kwix"]
+[ext_resource type="AnimationLibrary" uid="uid://cevokok7tochx" path="res://Data/Animations/ChannelButton.res" id="4_j8abg"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_0kwix"]
 
-[sub_resource type="Animation" id="Animation_qw4i2"]
-length = 0.001
+[sub_resource type="Animation" id="Animation_j8abg"]
+resource_name = "DraggingSpriteHide"
+length = 0.13333334
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("TextureRect/Line:modulate")
-tracks/0/interp = 1
+tracks/0/path = NodePath("Dragging:modulate")
+tracks/0/interp = 2
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(0, 0.13333334),
+"transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Color(1, 1, 1, 0)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("TextureRect/Line:scale")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(1, 1)]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("TextureRect/iconMask:visible")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [true]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("TextureRect/iconMask:modulate")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Color(1, 1, 1, 1)]
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
 }
 
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_og8gn"]
-_data = {
-&"RESET": SubResource("Animation_qw4i2")
+[sub_resource type="Animation" id="Animation_24ynk"]
+resource_name = "GreyedOut"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TextureRect:modulate")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(0.54901963, 0.54901963, 0.54901963, 1)]
 }
 
 [sub_resource type="Animation" id="Animation_0kwix"]
@@ -118,10 +93,12 @@ tracks/3/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_qw4i2"]
 _data = {
+&"DraggingSpriteHide": SubResource("Animation_j8abg"),
+&"GreyedOut": SubResource("Animation_24ynk"),
 &"Moved": SubResource("Animation_0kwix")
 }
 
-[node name="ChannelButton" type="Button" unique_id=1808544510 node_paths=PackedStringArray("DraggingTexture2D", "IconMask", "AnimPlayer", "Line", "_visibleOnScreenNotifier")]
+[node name="ChannelButton" type="Button" unique_id=1808544510 node_paths=PackedStringArray("DraggingTexture2D", "IconMask", "AnimPlayer", "AnimPlayer2", "AnimPlayer3", "Line", "_visibleOnScreenNotifier")]
 custom_minimum_size = Vector2(265, 145)
 custom_maximum_size = Vector2(265, 145)
 offset_right = 260.0
@@ -129,12 +106,15 @@ offset_bottom = 140.0
 pivot_offset = Vector2(130, 70)
 offset_transform_enabled = true
 offset_transform_visual_only = false
+focus_mode = 0
 theme = ExtResource("1_24ynk")
 script = ExtResource("2_j8abg")
 ClickSound = "Click"
 DraggingTexture2D = NodePath("Dragging")
 IconMask = NodePath("TextureRect")
 AnimPlayer = NodePath("AnimationPlayer")
+AnimPlayer2 = NodePath("AnimationPlayer2")
+AnimPlayer3 = NodePath("AnimationPlayer3")
 Line = NodePath("TextureRect/Line")
 _visibleOnScreenNotifier = NodePath("VisibleOnScreenNotifier2D")
 _popupOffset = Vector2(0, 90)
@@ -188,9 +168,8 @@ offset_left = 19.542847
 offset_top = 20.0
 offset_right = 230.74287
 offset_bottom = 132.0
-pivot_offset = Vector2(127.7919, 66.606895)
+pivot_offset = Vector2(100.45715, 55)
 mouse_filter = 2
-texture = ExtResource("4_j8abg")
 expand_mode = 1
 
 [node name="Shadow" type="TextureRect" parent="Dragging" unique_id=26337353]
@@ -209,7 +188,6 @@ grow_horizontal = 2
 grow_vertical = 2
 pivot_offset = Vector2(127.7919, 66.606895)
 mouse_filter = 2
-texture = ExtResource("4_j8abg")
 expand_mode = 1
 
 [node name="Outline" type="TextureRect" parent="Dragging" unique_id=1865965981]
@@ -223,7 +201,6 @@ grow_horizontal = 2
 grow_vertical = 2
 pivot_offset = Vector2(127.7919, 66.606895)
 mouse_filter = 2
-texture = ExtResource("5_0kwix")
 expand_mode = 1
 
 [node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=455723001]
@@ -231,5 +208,13 @@ rect = Rect2(0, 0, 260, 135)
 show_rect = false
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1507223199]
-libraries/ = SubResource("AnimationLibrary_og8gn")
+libraries/ = ExtResource("4_j8abg")
+libraries/ChannelButton = SubResource("AnimationLibrary_qw4i2")
+
+[node name="AnimationPlayer2" type="AnimationPlayer" parent="." unique_id=717223588]
+libraries/ = ExtResource("4_j8abg")
+libraries/ChannelButton = SubResource("AnimationLibrary_qw4i2")
+
+[node name="AnimationPlayer3" type="AnimationPlayer" parent="." unique_id=408118178]
+libraries/ = ExtResource("4_j8abg")
 libraries/ChannelButton = SubResource("AnimationLibrary_qw4i2")

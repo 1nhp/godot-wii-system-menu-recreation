@@ -16,6 +16,8 @@ public partial class ChannelButton : PopupButtonHandler
     [Export] public TextureRect DraggingTexture2D;
     [Export] public TextureRect IconMask;
     [Export] public AnimationPlayer AnimPlayer;
+    [Export] public AnimationPlayer AnimPlayer2;
+    [Export] public AnimationPlayer AnimPlayer3;
     [Export] public ColorRect Line;
 
     [Export] private VisibleOnScreenNotifier2D _visibleOnScreenNotifier;
@@ -23,6 +25,7 @@ public partial class ChannelButton : PopupButtonHandler
     [Export] public bool EmptyChannelActive = true;
     [Export] public bool ShowChannelHover = true;
     public int SlotIndex { get; set; }
+    public bool Dragging = false;
 
     public async override void _Ready()
     {
@@ -34,14 +37,12 @@ public partial class ChannelButton : PopupButtonHandler
         _visibleOnScreenNotifier.ScreenEntered += _onScreenEntered;
         _visibleOnScreenNotifier.ScreenExited += _onScreenExited;
 
-        ToggleDraggingSprite(false);
     }
 
     public void ToggleDraggingSprite(bool visible)
     {
         if (!visible)
         {
-            DraggingTexture2D.Visible = false;
             DraggingTexture2D.Texture = null;
             DraggingTexture2D.GetNode<TextureRect>("Shadow").Texture = null;
             DraggingTexture2D.GetNode<TextureRect>("Outline").Texture = null;
@@ -54,6 +55,7 @@ public partial class ChannelButton : PopupButtonHandler
         }
         else
         {
+            DraggingTexture2D.Modulate = new Color(1, 1, 1);
             DraggingTexture2D.Visible = true;
             DraggingTexture2D.Texture = GD.Load<Texture2D>("res://Assets/Sprites/SystemMenu/ChannelButtonDragging.svg");
             DraggingTexture2D.GetNode<TextureRect>("Shadow").Texture = GD.Load<Texture2D>("res://Assets/Sprites/SystemMenu/ChannelButtonDragging.svg");

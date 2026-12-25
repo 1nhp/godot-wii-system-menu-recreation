@@ -66,7 +66,7 @@ public partial class SettingsManager : Node
         {
             // TODO: Move the notification code somewhere else perhaps an
             // SignalBus
-            var notification = ObjectHelper.Create<Notification>("Notification", Vector2.Zero, GetTree().CurrentScene.GetPath());
+            var notification = ObjectHelper.Create<Notification>("Notification", Vector2.Zero, "/root/");
             notification.Message = Tr("notification_message_malicious_pack");
             notification.OneButton = true;
             notification.UpdateUI();

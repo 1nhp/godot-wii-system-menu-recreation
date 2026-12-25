@@ -11,6 +11,7 @@ namespace Helpers
     {
         [Export] Control ChannelsGrid;
         [Export] Control EmptyChannelsGrid;
+        [Export] SystemMenu SystemMenu;
 
         public static ChannelHandler Instance { get; private set; }
 
@@ -68,7 +69,6 @@ namespace Helpers
         public async override void _Ready()
         {
             await ToSignal(GetTree().CreateTimer(1), SceneTreeTimer.SignalName.Timeout);
-            CheckEmptyChannelState();
             Instance = this;
         }
 
@@ -89,16 +89,6 @@ namespace Helpers
                 {
                     emptySlot.MouseBehaviorRecursive = MouseBehaviorRecursiveEnum.Enabled;
                 }
-            }
-
-            {
-                if (!Input.IsActionPressed("channel_drag") || !Input.IsActionPressed("channel_drag_modifier"))
-                {
-                    EndDrag();
-                    return;
-                }
-
-                UpdateDrag();
             }
 
             foreach (Node node in channels)
@@ -124,9 +114,12 @@ namespace Helpers
 
             foreach (ChannelButton child in ChannelsGrid.GetChildren())
             {
-                child.GetNode<TextureRect>("TextureRect").Modulate = new Color(1, 1, 1);
-                child.ShowPopup = true;
-                child.ShowChannelHover = true;
+                if (!child.Dragging)
+                {
+                    child.AnimPlayer2.PlayBackwards("ChannelButton/GreyedOut");
+                    child.ShowPopup = true;
+                    child.ShowChannelHover = true;
+                }
             }
 
             foreach (EmptyChannel child in EmptyChannelsGrid.GetChildren())
@@ -137,6 +130,7 @@ namespace Helpers
 
             CoolDown(0.7f);
             IsDragging = false;
+            _draggedControl.Dragging = false;
             _draggedControl = null;
         }
 
@@ -148,6 +142,8 @@ namespace Helpers
                 _draggedControl.GlobalPosition.X - 10 + (_draggedControl.Size.X / 2.0f),
                 _draggedControl.GlobalPosition.Y - 30 + (_draggedControl.Size.Y / 2.0f)
             );
+
+
         }
 
         public async Task CoolDown(float delay = 1)
@@ -166,15 +162,17 @@ namespace Helpers
                 return;
 
             _draggedControl = channelBtn;
+            _draggedControl.Dragging = true;
             _originalPosition = channelBtn.Position;
             channelBtn.PopupBoxManager.Remove(channelBtn.buttonCenter);
 
-
             foreach (ChannelButton child in ChannelsGrid.GetChildren())
             {
-                child.ShowPopup = false;
-                child.ShowChannelHover = false;
-                child.GetNode<TextureRect>("TextureRect").Modulate = new Color(0.5f, 0.5f, 0.5f);
+                if (!child.Dragging) {
+                    child.ShowPopup = false;
+                    child.ShowChannelHover = false;
+                    child.AnimPlayer2.Play("ChannelButton/GreyedOut");
+                };
             }
 
             foreach (EmptyChannel child in EmptyChannelsGrid.GetChildren())
@@ -186,9 +184,15 @@ namespace Helpers
             channelBtn.MouseBehaviorRecursive = MouseBehaviorRecursiveEnum.Disabled;
             channelBtn.ToggleDraggingSprite(true);
             channelBtn.EmptyChannelActive = true;
+            CheckEmptyChannelState();
 
-            _dragOffset = channelBtn.GlobalPosition - GetGlobalMousePosition();
+            _dragOffset = -(_draggedControl.Size / 2.0f);
+
             IsDragging = true;
+            _draggedControl.TopLevel = true;
+
+            //HACKK!! Change dragged control's GlobalPosition being changed by lerp first
+            _draggedControl.GlobalPosition = GetGlobalMousePosition() + _dragOffset;
 
             Cursor.Instance.MoveToCursor = false;
             SoundManager.Instance.PlaySound("ChannelMove");
@@ -218,6 +222,7 @@ namespace Helpers
 
             if (_hoveredControl2 is EmptyChannel emptySlot)
             {
+                _draggedControl.TopLevel = false;
                 _draggedControl.GlobalPosition = emptySlot.GlobalPosition;
                 ChannelManager.Instance.SaveChannel(
                     key: _draggedControl.GetMeta("key").AsString(),
@@ -230,6 +235,7 @@ namespace Helpers
                 );
 
                 channelBtn.SlotIndex = emptySlot.GetIndex();
+                GD.Print(channelBtn.SlotIndex);
                 channelBtn.AnimPlayer.Stop();
                 channelBtn.AnimPlayer.Play("ChannelButton/Moved");
 
@@ -238,6 +244,7 @@ namespace Helpers
             }
             else
             {
+                _draggedControl.TopLevel = false;
                 _draggedControl.Position = _originalPosition;
                 SoundManager.Instance.PlaySound("Wrong");
                 CoolDown(4f);

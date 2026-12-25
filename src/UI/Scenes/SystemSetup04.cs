@@ -20,6 +20,9 @@ public partial class SystemSetup04 : SystemMenuController
     [Export] public CustomOptionButton ScreenResolutionDropdown { get; set; }
     [Export] public CustomOptionButton FramerateDropdown { get; set; }
 
+    [Export] public Control OptionsContainer { get; set; }
+
+
     private readonly Dictionary<Control, (Action entered, Action exited)> _hoverHandlers = new();
 
     private static readonly Vector2I[] ScreenResolutions =

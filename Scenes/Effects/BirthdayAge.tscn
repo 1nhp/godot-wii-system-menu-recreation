@@ -5,11 +5,11 @@
 [ext_resource type="AnimationLibrary" uid="uid://bsdpt6acnyf3t" path="res://Data/Animations/BirthdayAge.res" id="3_i0tg6"]
 
 [node name="BirthdayAge" type="CanvasLayer" unique_id=1925486769]
-layer = 3
 script = ExtResource("1_4l4nc")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=273510081]
 layer = 5
+visible = false
 
 [node name="Control" type="Control" parent="CanvasLayer" unique_id=779499082]
 layout_mode = 3
